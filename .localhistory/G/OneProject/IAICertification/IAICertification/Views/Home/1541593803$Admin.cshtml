@@ -1,0 +1,101 @@
+﻿@model IAICertification.ViewModels.Home.AdminViewModel
+@{
+    ViewBag.Title = "Admin";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Halaman Utama
+}
+
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">Dashboard</h3>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div class="row">
+
+                <div class="col-lg-6">
+                    <div class="panel panel-success">
+                        <div class="panel-body" style="padding-bottom: 10px; margin: 0">
+                            <div style="display: inline-block">
+                                <h3>Pembuatan Soal</h3>
+                                Total Deadline H-10
+                            </div>
+                            <div style="display: inline-block; float: right">
+                                <h1>@Model.CaseMakingCount</h1>
+                            </div>
+                        </div>
+                        <div class="panel-footer">
+                            <a href="@Url.Action("CaseMaking", "Home")">Lihat</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="panel panel-success">
+                        <div class="panel-body" style="padding-bottom: 10px; margin: 0">
+                            <div style="display: inline-block">
+                                <h3>Review Soal</h3>
+                                Total Deadline H-10
+                            </div>
+                            <div style="display: inline-block; float: right">
+                                <h1>@Model.CaseReviewCount</h1>
+                            </div>
+                        </div>
+                        <div class="panel-footer">
+                            <a href="@Url.Action("CaseReview", "Home")">Lihat</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="panel panel-success">
+                        <div class="panel-body" style="padding-bottom: 10px; margin: 0">
+                            <div style="display: inline-block">
+                                <h3>Koreksi Ujian</h3>
+                                Total Deadline H-10
+                            </div>
+                            <div style="display: inline-block; float: right">
+                                <h1>@Model.ExamMarkingCount</h1>
+                            </div>
+                        </div>
+                        <div class="panel-footer">
+                            <a href="@Url.Action("ExamMarking", "Home")">Lihat</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="panel panel-success">
+                        <div class="panel-body" style="padding-bottom: 10px; margin: 0">
+                            <div style="display: inline-block">
+                                <h3>Pengawas Ujian</h3>
+                                Total Deadline
+                            </div>
+                            <div style="display: inline-block; float: right">
+                                <h1>@Model.ExamProctorCount</h1>
+                            </div>
+                        </div>
+                        <div class="panel-footer">
+                            <a href="@Url.Action("ExamProctor", "Home")">Lihat</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/Scripts/backend-script.js"></script>
+}

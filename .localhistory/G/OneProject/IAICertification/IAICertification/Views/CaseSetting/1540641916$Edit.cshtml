@@ -1,0 +1,199 @@
+﻿@model IAICertification.ViewModels.CaseSetting.EditViewModel
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Pengaturan Soal
+}
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">Ubah Pengaturan Soal</h3>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body">
+            @foreach (var item1 in Model.CaseSettings)
+            {
+                using (Html.BeginForm("Create", "CaseSetting", FormMethod.Post))
+                {
+                    @Html.Hidden("Id", item1.Id)
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        @Html.Label("CertificationId", "Sertifikasi", new { @class = "u-control-label" })
+                                    </div>
+                                    <div class="col-lg-9">
+                                        @Html.DropDownList("CertificationId", new SelectList(Model.Certifications, "Id", "Name", item1.Course.CertificationId), "Pilih Sertifikasi", new { @class = "form-control", @validationName = "Sertifikasi" })
+                                        <span class="red-text" type="error-msg" for="CertificationId"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        @Html.Label("PassingGrade", "Passing Grade", new { @class = "u-control-label" })
+                                    </div>
+                                    <div class="col-lg-9">
+                                        @Html.TextBox("PassingGrade", item1.PassingGrade, new { @class = "form-control", @type = "number", @validationName = "Angka minimal lulus", @compare = 0 })
+                                        <span class="red-text" type="error-msg" for="PassingGrade"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        @Html.Label("CourseId", "Subjek Ujian", new { @class = "u-control-label" })
+                                    </div>
+                                    <div class="col-lg-9">
+                                        @Html.DropDownList("CourseId", new SelectList(item1.Course.Certification.Courses, "Id", "Name", item1.CourseId), "Pilih Subjek Ujian", new { @class = "form-control", @validationName = "Subjek ujian" })
+                                        <span class="red-text" type="error-msg" for="CourseId"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="u-panel" name="duration">
+                        <div class="row">
+                            @foreach (var item in Model.CaseTypes)
+                            {
+                                var caseSetting = item1.CaseSettingDetails.Where(x => x.CaseTypeId == item.Id).FirstOrDefault();
+                                <div class="col-lg-6 u-panel-item">
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <div class="form-group">
+                                                @Html.CheckBox(item.Id.ToString(), (caseSetting == null ? false : true), new { @class = "form-control" }) @item.Name
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-4">
+                                            <div class="form-group">
+                                                <div class="input-group">
+                                                    @Html.TextBox("Percentage", caseSetting == null ? "0" : (caseSetting.Duration * 100 / item1.CaseSettingDetails.Sum(x => x.Duration)).ToString(), new { @type = "number", @class = "form-control", @disabled = "disabled" })
+                                                    <span class="input-group-addon">%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="form-group">
+                                                <div class="input-group">
+                                                    @Html.TextBox("CaseCount", caseSetting == null ? "0" : caseSetting.CaseSettingDetailDifficulties.Sum(x => x.CaseCount).ToString(), new { @type = "number", @class = "form-control", @disabled = "disabled" })
+                                                    <span class="input-group-addon">Soal</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="form-group">
+                                                <div class="input-group">
+                                                    <input name="Duration" type="number" class="form-control" value="@(caseSetting == null ? "0" : caseSetting.Duration.ToString())" @(caseSetting == null ? "disabled" : "") />
+                                                    <span class="input-group-addon">Menit</span>
+                                                </div>
+                                                <span class="red-text" type="error-msg-manual" for="Duration"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <span class="red-text" type="error-msg" for="CaseType"></span>
+                    </div>
+
+                    <div class="u-panel" name="level">
+                        @Html.DropDownList("TemplateDifficultyLevel", new SelectList(Model.CaseDifficulties, "Id", "Name"), "Pilih Tingkat Kesulitan", new { @class = "form-control hidden" })
+                        @foreach (var item in Model.CaseTypes)
+                        {
+                            var caseSetting = item1.CaseSettingDetails.Where(x => x.CaseTypeId == item.Id).FirstOrDefault();
+                            <div class="u-panel-item @(caseSetting == null ? "hidden" : "")" name="@item.Id.ToString()">
+                                <div class="form-group">
+                                    <ul class="nav nav-tabs">
+                                        <li class="active"><a to="tutor">@item.Name</a></li>
+                                    </ul>
+                                </div>
+                                <div class="row-container">
+                                    <div class="row">
+                                        <div class="col-lg-4">
+                                            <div class="form-group">
+                                                @Html.Label("DifficultyLevel", "Level", new { @class = "control-label" })
+                                                @Html.DropDownList("DifficultyLevel", new SelectList(Model.CaseDifficulties.Where(x => caseSetting == null ? true : caseSetting.CaseSettingDetailDifficulties.Where(y => y.CaseDifficultyId == x.Id).Count() <= 0).ToList(), "Id", "Name"), "Pilih Tingkat Kesulitan", new { @class = "form-control", @validationName = "Tingkat kesulitan" })
+                                                <span class="red-text" type="error-msg" for="DifficultyLevel"></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="form-group">
+                                                @Html.Label("CaseCount", "Jumlah Soal", new { @class = "control-label" })
+                                                @Html.TextBox("CaseCount", "0", new { @class = "form-control", @type = "number", @min = 0, @compare = 1, @validationName = "Jumlah soal" })
+                                                <span class="red-text" type="error-msg" for="CaseCount"></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="form-group">
+                                                <label class="control-label"></label>
+                                                <button type="button" class="form-control btn btn-danger" btn-type="save">Simpan</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <table class="table" name="difficultyTable@(item.Id)" class="@(caseSetting == null ? "" : "must-exists")" validationName="Soal">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Level</th>
+                                                        <th>Jumlah Soal</th>
+                                                        <th>Hapus</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @if (caseSetting != null)
+                                                    {
+                                                        foreach (var item2 in caseSetting.CaseSettingDetailDifficulties)
+                                                        {
+                                                            <tr>
+                                                                <td><input type="hidden" value="@item2.CaseDifficultyId"><span>@Model.CaseDifficulties.Where(x => x.Id == item2.CaseDifficultyId).FirstOrDefault().Name</span></td>
+                                                                <td>@item2.CaseCount</td>
+                                                                <td>
+                                                                    <div class="btn-group">
+                                                                        <i class="btn fa fa-edit"></i>
+                                                                        <i class="btn fa fa-trash"></i>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        }
+                                                    }
+                                                </tbody>
+                                            </table>
+                                            <span class="red-text" type="error-msg" for="difficultyTable@(item.Id)"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr />
+                        }
+                    </div>
+
+                    <div class="panel-button-group">
+                        <button type="submit" class="btn btn-danger">Simpan</button>
+                        <button type="button" class="btn btn-default" btn-type="back">Kembali</button>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/CaseSetting/script.js"></script>
+    <script src="~/Scripts/CaseSetting/edit-script.js"></script>
+}

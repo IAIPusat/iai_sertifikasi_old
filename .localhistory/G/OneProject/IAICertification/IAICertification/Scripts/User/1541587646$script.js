@@ -1,0 +1,32 @@
+﻿function formSubmit(type) {
+    $('form').on('submit', function (e) {
+        e.preventDefault();
+
+        var errors = validate(this, {
+            'UserName': 'required',
+            'Email': 'required',
+            'Password': 'required'
+        });
+
+        setErrorMsg(this, errors);
+
+        var formData = new FormData(this);
+
+        $(this).find('.role table').DataTable().rows().every(function (index) {
+            var item = $(this.node()).children();
+            var id = $(item[0]).find('input').val();
+
+            for (var i = 0; i < 4; i++) {
+                formData.set('UserMenuAccesses[' + i + '].MenuId', );
+                formData.set('UserMenuAccesses[' + i + '].AccessId', );
+            }
+        });
+
+        submit(errors, {
+            url: '/MembershipType/' + type,
+            data: formData,
+            type: 'post',
+            confirm: true
+        });
+    });
+}

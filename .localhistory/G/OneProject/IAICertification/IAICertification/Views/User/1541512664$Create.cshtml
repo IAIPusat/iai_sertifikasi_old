@@ -1,0 +1,111 @@
+﻿
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Add New Admin
+}
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">Add New Admin</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            <div class="row">
+                @using (Html.BeginForm("", "", FormMethod.Post, new { id = "form" }))
+                {
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        @Html.Label("CertificationId", "Sertifikasi")
+                                    </div>
+                                    <div class="col-md-10">
+                                        @Html.DropDownList("CertificationId", new SelectList(new List<string>(), "Id", "Name"), "Pilih Sertifikasi", new { @class = "form-control", @id = "Certification", @validationName = "Sertifikasi" })
+                                        <span class="red-text" type="error-msg" for="CertificationId"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        @Html.Label("ValidFrom", "Tanggal Mulai Efektif")
+                                    </div>
+                                    <div class="col-lg-10">
+                                        <div class="input-group date">
+                                            <input id="ValidFrom" name="ValidFrom" type="datetime" class="form-control" compare="ValidTo" validationName="Tanggal mulai efektif" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                        <span class="red-text" type="error-msg" for="ValidFrom"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        @Html.Label("ValidTo", "Tanggal Akhir Efektif")
+                                    </div>
+                                    <div class="col-lg-10">
+                                        <div class="input-group date">
+                                            <input id="ValidTo" name="ValidTo" type="datetime" class="form-control" compare="ValidFrom" validationName="Tanggal akhir efektif" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                        <span class="red-text" type="error-msg" for="ValidTo"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div name="cost" class="u-panel">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <table class="table must-exists" data-cost="3" validationName="Daftar Biaya" name="costTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Subjek Ujian</th>
+                                            <th>Jenis Kepesertaan</th>
+                                            <th>Status Kepesertaan</th>
+                                            <th>Biaya</th>
+                                            <th>Hapus</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                                <span class="red-text" type="error-msg" for="costTable"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-button-group">
+                        <button type="submit" class="btn btn-danger">Simpan</button>
+                        <button type="button" class="btn btn-default" btn-type="back">Kembali</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/General/index-script.js"></script>
+    <script src="~/Scripts/User/management-script.js"></script>
+}
+
+

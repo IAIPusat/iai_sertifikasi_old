@@ -1,0 +1,45 @@
+﻿@model IAICertification.ViewModels.ExamSchedule.DetailLocationViewModel;
+    @{
+        ViewBag.Title = "DetailLocation";
+        Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+    }
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3 class="panel-title">Lihat Peserta</h3>
+        </div>
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-lg-12">
+                    <table class="table group">
+                        <thead>
+                            <tr>
+                                <th>@Html.CheckBox("select-all")</th>
+                                <th>Nomor Peserta Ujian</th>
+                                <th>Nama Peserta</th>
+                                <th>Email Peserta</th>
+                                <th>Tambahan Waktu</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var j in Model.ExamScheduleLocation.ExamScheduleRegistrationDetails)
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.Hidden("DetailId", j.Id)
+                                        @Html.CheckBox("select")
+                                    </td>
+                                    <td>@Model.GetExamMemberId(j.ExamScheduleRegistration.MemberId, j.ExamScheduleLocation.ExamSchedule.Course.CertificationId)</td>
+                                    <td>@Model.GetMember(j.ExamScheduleRegistration.MemberId).Name</td>
+                                    <td>@j.ExamScheduleRegistration.MemberId</td>
+                                    <td>@(j.TimeExtensions.Count > 0 ? j.TimeExtensions.FirstOrDefault().ExtendTime : 0) Menit</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <span class="red-text" type="error-msg" for="locationTable"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+

@@ -1,0 +1,76 @@
+﻿@model FrontEnd.ViewModels.Home.Index.IndexViewModel
+@using FrontEnd.Constants;
+@{
+    ViewBag.Title = "Halaman Utama";
+}
+
+<div class="panel">
+    <div class="panel-header">
+        <h3 class="panel-title">IAI Sertifikasi</h3>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            @if ((string)Session[Key.LOGIN_TYPE] == Key.MEMBER)
+            {
+            <div class="col-lg-12">
+                <h4>Jadwal Ujian Terdaftar</h4>
+                <hr />
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Tanggal Ujian</th>
+                            <th>Sertifikasi</th>
+                            <th>Subjek Ujian</th>
+                            <th>Wilayah</th>
+                            <th>Lokasi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.RegisteredExamSchedule)
+                        {
+                        <tr>
+                            <td>@item.ExamSchedule.ExamDate.ToShortDateString()</td>
+                            <td>@item.ExamSchedule.Course.Certification.Name</td>
+                            <td>@item.ExamSchedule.Course.Name</td>
+                            <td>@Model.GetRegionName(item.Location.RegionId)</td>
+                            <td>@item.Location.Name</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-lg-12">
+                <hr />
+            </div>
+            <div class="col-lg-12">
+                <h4>Jadwal Ujian Tersedia</h4>
+                <hr />
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Tanggal Ujian</th>
+                            <th>Sertifikasi</th>
+                            <th>Subjek Ujian</th>
+                            <th>Wilayah</th>
+                            <th>Lokasi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.AvailableExamSchedule)
+                        {
+                        <tr>
+                            <td>@item.ExamSchedule.ExamDate.ToShortDateString()</td>
+                            <td>@item.ExamSchedule.Course.Certification.Name</td>
+                            <td>@item.ExamSchedule.Course.Name</td>
+                            <td>@Model.GetRegionName(item.Location.RegionId)</td>
+                            <td>@item.Location.Name</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+                <a href="@Url.Action("Create", "ExamSchedule")" class="btn btn-primary">Registrasi</a>
+            </div>
+            }
+        </div>
+    </div>
+</div>

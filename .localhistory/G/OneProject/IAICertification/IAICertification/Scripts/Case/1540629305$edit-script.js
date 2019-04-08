@@ -1,0 +1,548 @@
+﻿$(document).ready(function () {
+    function addAnswer() {
+        var container = $('form .choiceAnswer');
+        var last = container.children('.choice-container').last().clone();
+        var lastContent = last.find('.input-group-addon').first();
+        lastContent.html(String.fromCharCode(lastContent.html().trim().charCodeAt(0) + 1) + "");
+
+        var span = last.find('.input-group-addon').last();
+        span.removeClass("btn-plus");
+        span.addClass("btn-close");
+
+        var iconSpan = last.find('.input-group-addon').last().find('i');
+        iconSpan.attr('class', 'fa fa-close');
+
+        var radioSpan = $(last.find('.input-group-addon').get(1)).find('input');
+        radioSpan.attr('value', container.children('.choice-container').length * -1);
+
+        var inputText = last.find('input[type="text"]');
+        inputText.attr('name', 'Case.CaseChoices[' + container.children('.choice-container').length + '].Answer');
+
+        var inputHidden = last.find('input[type="hidden"]');
+        inputHidden.attr('name', 'Case.CaseChoices[' + container.children('.choice-container').length + '].Id');
+        inputHidden.val(-1);
+
+        inputHidden = last.find('input[type="file"]').parent().find('input[type="hidden"]');
+        inputHidden.attr('name', 'Case.CaseChoices[' + container.children('.choice-container').length + '].AnswerImage');
+
+        var img = last.find('img').parent().addClass('hidden');
+
+        inputText.val('');
+        inputHidden.val('');
+        last.find('input[type="radio"]').attr('checked', false);
+        last.find('.red-text').attr('for', 'Case.CaseChoices[' + container.children('.choice-container').length + '].Answer');
+
+        container.append('<br />');
+        container.append(last);
+    }
+
+    function validateChoice(errors) {
+        $.each($('form input[case-type="choice"]'), function (index, value) {
+            if ($(value).val().trim() == '') {
+                errors[$(value).attr('name')] = 'Jawaban tidak boleh kosong';
+            }
+        });
+
+        return errors;
+    }
+
+    //$('#saveAll').on('click', function () {
+    //    var form = $(this).parents('form')[0];
+    //    var formData = new FormData(form);
+
+    //    //formData.append('Case.Id', $('#CaseDetail').val());
+    //    formData.set('Case.Question', $('<div />').text(CKEDITOR.instances['Case'].getData()).html());
+
+    //    submit({}, {
+    //        url: '/Case/Edit',
+    //        type: 'post',
+    //        data: formData,
+    //        confirm: true
+    //    });
+
+    //    //var request = new XMLHttpRequest();
+    //    //request.open("POST", "/Case/Edit");
+    //    //request.send(formData);
+    //    //request.onload = function () {
+    //    //    if (this.response == "success") {
+    //    //        window.location.href = '/Case/Index';
+    //    //    }
+    //    //}
+    //});
+
+    $('form').on('submit', function (e) {
+        e.preventDefault();
+
+        var errors = validate(this, {
+            'Silabus': 'selected',
+            'Case.Reference': 'selected',
+            'Case.SyllabusSubMaterialId': 'selected',
+            'Case.CaseDifficultyId': 'selected'
+        });
+
+        errors = validateCKEditor(errors, this);
+
+        var caseType = $('.editForm').find('input[type="hidden"][name="CaseType"]').val().trim().toLowerCase();
+        if (caseType == 'pilihan ganda')
+            errors = validateChoice(errors);
+        else if (caseType.toLowerCase() == 'isian' && $('input[name="Case.Answer"]').val().trim() == '')
+            errors['Case.Answer'] = 'Jawaban tidak boleh kosong';
+        else if (caseType.toLowerCase() == 'kasus' && $('textarea[name="CaseAnswer"]').val().trim() == '')
+            errors['CaseAnswer'] = 'Jawaban tidak boleh kosong';
+
+        setErrorMsg(this, errors);
+
+        var formData = new FormData(this);
+
+        formData.append('Case.Id', $('#CaseDetail').val());
+        formData.delete('Case');
+        formData.set('Case.Question', $('<div />').text(CKEDITOR.instances['Case'].getData()).html());
+
+        submit(errors, {
+            url: '/Case/Edit',
+            type: 'post',
+            data: formData,
+            confirm: true
+        });
+    });
+
+    $('select[name="Case.GroupId"]').on('change', function () {
+        var parent = $(this).parent().parent();
+        var btn = parent.find('.btn-see');
+
+        btn.attr('data', $(this).val());
+    });
+
+    $('.btn-see').on('click', function () {
+        if ($(this).attr('data') == null || $(this).attr('data') == undefined) return;
+
+        var formData = new FormData();
+        formData.set('id', $(this).attr('data'));
+
+        submit({}, {
+            url: '/Case/GetCase',
+            data: formData,
+            type: 'post',
+            success: function (response) {
+                var obj = JSON.parse(response);
+
+                var modal = $('#caseModal').clone();
+
+                modal.find('[name="Case"]')[0].innerHTML = obj.Case.Question;
+                modal.find('[name="Referensi"]').val(obj.Case.Reference == null ? "" : obj.Case.Reference);
+                modal.find('[name="Materi"]').val(obj.Case.Materi);
+                modal.find('[name="Silabus"]').val(obj.Case.Silabus);
+                modal.find('[name="Level"]').val(obj.Case.LevelPemahaman);
+                modal.find('[name="Submateri"]').val(obj.Case.SubMateri);
+                modal.find('[name="Kesulitan"]').val(obj.Case.Kesulitan);
+
+                if (obj.Case.CaseType.toLowerCase() == "pilihan ganda") {
+                    var container = modal.find('.choiceAnswer');
+                    var content = container.find('.choice').clone();
+
+                    container.empty();
+                    $.each(obj.Choices, function (index, value) {
+                        var temp = content.clone();
+                        temp.find('.input-group-addon').first().html(String.fromCharCode(65 + index));
+                        temp.find('[type="text"]').val(value.Answer);
+
+                        if (obj.Case.CaseChoiceId == value.Id) {
+                            temp.find('[type="radio"]').attr("checked", "checked");
+                        }
+
+                        container.append(temp);
+                        if (index < (obj.Choices.length - 1)) {
+                            container.append('<br />');
+                        }
+                    });
+
+                    container.removeClass('hidden');
+                    modal.find('.essayAnswer').addClass('hidden');
+                    modal.find('.caseAnswer').addClass('hidden');
+                }
+                else {
+                    modal.find('[name="Answer"]').val(obj.Case.Answer);
+
+                    modal.find('.choiceAnswer').addClass('hidden');
+                    if (obj.Case.CaseType.toLowerCase() == "kasus") {
+                        modal.find('.essayAnswer').addClass('hidden');
+                        modal.find('.caseAnswer').removeClass('hidden');
+                    }
+                    else {
+                        modal.find('.essayAnswer').removeClass('hidden');
+                        modal.find('.caseAnswer').addClass('hidden');
+                    }
+                }
+
+                modal.modal('show');
+            }
+        });
+    });
+
+    $('.choiceAnswer').on('click', 'span.btn-plus', addAnswer);
+
+    $('.choiceAnswer').on('click', 'span.btn-close', function () {
+        var item = $('.choiceAnswer').children('.choice-container').last();
+        var br = item.prev();
+        item.remove();
+        br.remove();
+    });
+
+    $('.editForm [name="Silabus"]').on('change', function (index, value) {
+        submit({
+            url: '/Syllabus/GetSubMaterials',
+            data: { id: $(this).val() },
+            type: 'post',
+            success: function (response) {
+                var data = JSON.parse(response);
+
+                var select = $('select[name="Case.SyllabusSubMaterialId"]');
+                var value = select.val();
+
+                select.empty();
+                select.append('<option value="">Pilih Submateri</option>');
+                $.each(data.SubMateri, function (index, value) {
+                    select.append('<option value="' + value.Id + '">' + value.Name + '</option>');
+                });
+
+                if (select.find('option[value="' + value + '"]').length > 0)
+                    select.val(value);
+                else
+                    select.val(select.find('option:first').val());
+
+                select.find('option[value="' + select.attr('selectedValue') + '"]').attr('selected', 'selected');
+
+                $('#Materi').val(data.Material);
+                $('#Level').val(data.UnderstandingLevel);
+            }
+        });
+    });
+
+    $('form').on('change', 'input[type="file"][name="Case.Image"], input[type="file"][name="Case.AnswerImage"]', function () {
+        var file = this;
+        var name = $(this).attr('name');
+        console.log(name);
+
+        if (this.files && this.files[0]) {
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+                $(file).parent().parent().parent().find('img')
+                    .attr('src', e.target.result);
+                $(file).parent().parent().parent().find('img').parent().removeClass('hidden');
+
+                var data = new FormData();
+                data.append("url", file.files[0]);
+                $.ajax({
+                    url: '/Image/Save',
+                    data: data,
+                    type: 'POST',
+                    processData: false,
+                    contentType: false,
+                    success: function (response, status, jqXhr) {
+                        if (name == "Case.AnswerImage") {
+                            console.log(response);
+                            $(file).parent().find('input[type="hidden"]').val(response.message);
+                        }
+                    }
+                });
+            };
+
+            reader.readAsDataURL(this.files[0]);
+        }
+
+        $(file).parent().parent().parent().find('img').parent().show();
+    });
+
+    $('#btnSearch').on('click', function () {
+        $.ajax({
+            url: '/Case/GetCaseForEdit',
+            data: { id: $('select[name="Case.Id"]').val() },
+            type: 'post',
+            success: function (response) {
+                var obj = JSON.parse(response);
+
+                var modal = $('.editForm');
+
+                var select = $('#Silabus');
+                var value = select.val();
+
+                select.empty();
+                select.append('<option value="">Pilih Silabus</option>');
+                $.each(obj.Syllabus, function (index, value) {
+                    select.append('<option value="' + value.Id + '">' + value.Name + '</option>');
+                });
+
+                if (select.find('option[value="' + value + '"]').length > 0)
+                    select.val(value);
+                else
+                    select.val(select.find('option:first').val());
+
+                CKEDITOR.instances['Case'].setData(obj.Case.Question);
+                modal.find('#Referensi').val(obj.Case.Reference == null ? "" : obj.Case.Reference);
+                modal.find('#Materi').val(obj.Case.Materi);
+                modal.find('#Silabus option[value="' + obj.Case.Silabus + '"]').attr('selected', 'selected');
+                modal.find('#Level').val(obj.Case.LevelPemahaman);
+                modal.find('#Kesulitan option[value="' + obj.Case.Kesulitan + '"]').attr('selected', 'selected');
+                modal.find('[name="Review"]').html(obj.Case.Review);
+                modal.find('.hasilAkhir [value="' + obj.Case.Status + '"]').attr('checked', 'checked');
+                modal.find('select[name="Case.SyllabusSubMaterialId"]').attr('selectedValue', obj.Case.SubMateri);
+                modal.find('img#foto').attr('src', obj.Case.Image == null ? "" : "/Files/" + obj.Case.Image);
+                modal.find('input[type="hidden"][name="CaseType"]').val(obj.Case.CaseType);
+
+                if (obj.Case.Image != null) {
+                    modal.find('img#foto').parent().removeClass('hidden');
+                }
+
+                var formData = new FormData();
+                formData.set('CaseId', $('select[name="Case.Id"]').val());
+
+                modal.find('select[name="Case.GroupId"]').attr('value', obj.Case.Group);
+                refreshDropDown({
+                    url: '/Case/GetCaseGroupForEdit',
+                    data: formData,
+                    type: 'post'
+                }, modal.find('select[name="Case.GroupId"]')[0], 'Pilih Group Soal');
+
+                modal.find('select[name="Case.GroupId"]').parent().parent().find('.btn-see').attr('data', obj.Case.Group);
+
+                modal.find('#Silabus').change();
+
+                if (obj.Case.CaseType.toLowerCase() == "pilihan ganda") {
+                    var container = modal.find('.choiceAnswer');
+                    var content = container.find('.choice-container').first().clone();
+
+                    container.empty();
+                    $.each(obj.Choices, function (index, value) {
+                        var temp = content.first().clone();
+                        temp.find('.input-group-addon').first().html(String.fromCharCode(65 + index));
+                        temp.find('[type="text"]').val(value.Answer);
+                        temp.find('[type="text"]').attr('name', 'Case.CaseChoices[' + index + '].Answer')
+                        temp.find('[type="radio"]').val(value.Id);
+                        temp.find('[type="hidden"]').attr('name', 'Case.CaseChoices[' + index + '].Id');
+                        temp.find('[type="hidden"]').val(value.Id);
+                        temp.find('input[type="file"]').parent().find('input[type="hidden"]').attr('name', 'Case.CaseChoices[' + index + '].AnswerImage');
+                        temp.find('input[type="file"]').parent().find('input[type="hidden"]').val('');
+
+                        if (value.AnswerImage != null && value.AnswerImage != "") {
+                            temp.find('input[type="file"]').parent().find('input[type="hidden"]').val(value.AnswerImage);
+                            temp.find('img').attr('src', '/Files/' + value.AnswerImage);
+
+                            temp.find('img').parent().removeClass('hidden');
+                        }
+
+                        if (obj.Case.CaseChoiceId == value.Id) {
+                            temp.find('[type="radio"]').prop("checked", "checked");
+                        }
+                        else {
+                            temp.find('[type="radio"]').removeAttr("checked");
+                        }
+
+                        if (index > 1) {
+                            temp.find('.fa-plus').attr('class', 'fa fa-close');
+                        }
+
+                        container.append(temp);
+                        if (index < (obj.Choices.length - 1)) {
+                            container.append('<br />');
+                        }
+                    });
+
+                    container.removeClass('hidden');
+                    modal.find('.essayAnswer').addClass('hidden');
+                    modal.find('.caseAnswer').addClass('hidden');
+                    modal.find('.caseAnswerImage').addClass('hidden');
+                }
+                else {
+                    modal.find('.choiceAnswer').addClass('hidden');
+                    if (obj.Case.CaseType.toLowerCase() == "kasus") {
+                        modal.find('.essayAnswer').addClass('hidden');
+                        modal.find('.caseAnswer').removeClass('hidden');
+                        modal.find('.caseAnswer').find('textarea').val(obj.Case.Answer);
+
+                        if (obj.Case.AnswerImage != null && obj.Case.AnswerImage != "") {
+                            modal.find('.caseAnswerImage').find('input[type="hidden"]').val(obj.Case.AnswerImage);
+                            modal.find('.caseAnswerImage').find('img').attr('src', '/Files/' + obj.Case.AnswerImage);
+                            modal.find('.caseAnswerImage').find('img').parent().removeClass('hidden');
+                        }
+                    }
+                    else {
+                        modal.find('.essayAnswer').removeClass('hidden');
+                        modal.find('.caseAnswer').addClass('hidden');
+                        modal.find('.essayAnswer').find('input').val(obj.Case.Answer);
+
+                        if (obj.Case.AnswerImage != null && obj.Case.AnswerImage != "") {
+                            modal.find('.caseAnswerImage').find('input[type="hidden"]').val(obj.Case.AnswerImage);
+                            modal.find('.caseAnswerImage').find('img').attr('src', '/Files/' + obj.Case.AnswerImage);
+                            modal.find('.caseAnswerImage').find('img').parent().removeClass('hidden');
+                        }
+                    }
+                }
+                $('.editForm').removeClass('hidden');
+            }
+        });
+    });
+
+    $('select[name="CaseMaker"]').on('change', function () {
+        console.log($(this).val());
+        if ($(this).val() == '') return;
+
+        $.ajax({
+            url: '/Case/GetByCaseMakerDetail',
+            data: { id: $(this).val() },
+            type: 'post',
+            success: function (response) {
+                var data = JSON.parse(response);
+
+                var select = $('select[name="Case.Id"]');
+                var value = select.val();
+
+                if (select.attr('val') != 0)
+                    value = select.attr('val');
+
+                select.empty();
+                select.append('<option value="">Pilih Nomor Soal</option>');
+                $.each(data, function (index, value) {
+                    select.append('<option value="' + value.Id + '" ' + (value.Id == select.attr('val') ? 'selected' : '') + '>Nomor ' + (index + 1) + '</option>');
+                });
+
+                if (select.find('option[value="' + value + '"]').length > 0)
+                    select.val(value);
+                else
+                    select.val(select.find('option:first').val());
+
+                if (select.attr('val') != 0)
+                    $('#btnSearch').click();
+            }
+        });
+        $('.editForm').addClass('hidden');
+    });
+    $('select[name="CaseMaker"]').change();
+
+    $('select[name="Case.Id"]').on('change', function () {
+        $('.editForm').addClass('hidden');
+    });
+
+    $('input[type="file"][name="CaseFile"]').on('change', function () {
+        var file = $('input[type="file"][name="CaseFile"]')[0];
+
+        var reader = new FileReader();
+        reader.onload = function () {
+            var rows = reader.result.split('\n');
+
+            var answerCount = 0;
+            $.each(rows, function (index, value) {
+                console.log(value);
+
+                if (value.indexOf("Silabus,:") == 0) {
+                    var text = value.split("Silabus,:,")[1].trim();
+                    if (text.lastIndexOf(',,') == text.length - 2) {
+                        text = text.substr(0, text.length - 2);
+                    }
+                    $.each($('select[name="Silabus"]').children(), function (idx, val) {
+                        if ($(val).html().trim() == text.trim()) {
+                            $(val).prop('selected', 'true');
+
+                            $('select[name="Silabus"]').change();
+                        }
+                    });
+                }
+                else if (value.indexOf("Submateri,:") == 0) {
+                    var text = value.split("Submateri,:,")[1].trim();
+                    if (text.lastIndexOf(',,') == text.length - 2) {
+                        text = text.substr(0, text.length - 2);
+                    }
+
+                    if (text.indexOf(",") >= 0) {
+                        text = text.substr(1, text.length - 2);
+                    }
+
+                    var found = 0;
+                    $.each($('select[name="Case.SyllabusSubMaterialId"]').children(), function (idx, val) {
+                        if ($(val).html().trim() == text.trim()) {
+                            $(val).prop('selected', 'true');
+                            found = 1;
+                        }
+                    });
+
+                    if (found == 0) {
+                        $('select[name="Case.SyllabusSubMaterialId"]').attr('text', text);
+                    }
+                }
+                else if (value.indexOf("Tingkat Kesulitan,:") == 0) {
+                    var text = value.split("Tingkat Kesulitan,:,")[1].trim();
+                    if (text.lastIndexOf(',,') == text.length - 2) {
+                        text = text.substr(0, text.length - 2);
+                    }
+                    $.each($('select[name="Case.CaseDifficultyId"]').children(), function (idx, val) {
+                        if ($(val).html().trim() == text.trim()) {
+                            $(val).prop('selected', 'true');
+                        }
+                    });
+                }
+                else if (value.indexOf("Soal,:") == 0) {
+                    var text = value.split("Soal,:,")[1].trim();
+                    if (text.lastIndexOf(',,') == text.length - 2) {
+                        text = text.substr(0, text.length - 2);
+                    }
+                    CKEDITOR.instances.Case.setData(text);
+                }
+                else if (value.indexOf("Jawaban") == 0) {
+                    var text = value.split(",:,")[1].trim();
+                    if (text.lastIndexOf(',,') == text.length - 2) {
+                        text = text.substr(0, text.length - 2);
+                    }
+                    if ($('input[type="hidden"][name="CaseType"]').val().trim() == "Pilihan Ganda") {
+                        if ($('.choice-container')[answerCount] == undefined) {
+                            addAnswer();
+                        }
+
+                        var ans = $($('.choice-container')[answerCount]);
+
+                        if (value.split(",:,")[2] != undefined && (value.split(",:,")[2]).trim() == "Jawaban Benar") {
+                            ans.find('input[type="radio"]').prop('checked', true);
+                        }
+                        ans.find('input[type="text"]').val(text);
+
+                        answerCount++;
+                    }
+                    else if ($('input[type="hidden"][name="CaseType"]').val().trim() == "Isian") {
+                        $('input[type="text"][name="Case.Answer"]').val(text);
+                    }
+                    else {
+                        $('textarea[name="CaseAnswer"]').html(text);
+                    }
+                }
+                else if (value.indexOf("Referensi,:") == 0) {
+                    var text = value.split("Referensi,:,")[1].trim();
+                    if (text.lastIndexOf(',,') == text.length - 2) {
+                        text = text.substr(0, text.length - 2);
+                    }
+                    $('input[type="text"][name="Case.Reference"]').val(text);
+                }
+            });
+        };
+        reader.readAsBinaryString(file.files[0]);
+    });
+
+    $('form').on('click', 'a#btn-delete-image', function (e) {
+        e.preventDefault();
+
+        if ($(this).attr('for') != 'answer') {
+            var formData = new FormData();
+            formData.set("id", $('select[name="Case.Id"]').val());
+
+            submit({}, {
+                url: '/Case/DeleteImage',
+                type: 'post',
+                data: formData
+            });
+        }
+
+        $(this).parent().parent().parent().parent().find('img').parent().hide();
+        $(this).parent().parent().parent().parent().find('input[type="file"]').val('');
+        if ($(this).attr('for') == 'answer')
+            $(this).parent().parent().parent().parent().find('input[type="file"]').parent().find('input[type="hidden"]').val('');
+    });
+
+});

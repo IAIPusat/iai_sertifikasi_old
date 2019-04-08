@@ -1,0 +1,30 @@
+﻿@model IAICertification.ViewModels.ExamScheduleRegistration.PaymentViewModel
+@using System.Configuration;
+@{
+    Layout = null;
+}
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+</head>
+<body>
+    <form action="@(ConfigurationManager.AppSettings["API"]+"/Pembayaran/Pay")" method="post">
+        @foreach (var item in Model.Data)
+        {
+            <span>
+                @Html.Hidden(item.Key, item.Value)
+            </span>
+        }
+    </form>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function (event) {
+            document.getElementsByTagName('form')[0].submit();
+        });
+    </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,102 @@
+﻿@model IAICertification.ViewModels.CaseMaking.IndexViewModel
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+    IAICertification.Models.User user = (IAICertification.Models.User)Session[IAICertification.Constants.Key.ADMIN];
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Pengaturan Pembuat Soal dan Reviewer
+}
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">Pengaturan Pembuat Soal dan Reviewer</h3>
+                </div>
+                <div class="col-sm-6">
+                    <div class="panel-button-group">
+                        @if (user.UserMenuAccesses.Where(x => x.MenuId == 1045 && x.AccessId == 2))
+	{
+                        <a href="@Url.Action("Create", "CaseMaking")" class="btn btn-danger btnSimpan" id="btnTambah">
+                            <i class="fa fa-plus" aria-hidden="true"></i> Tambah
+                        </a>
+                        <button type="button" class="btn btn-danger btnEdit" id="btnEdit">
+                            <i class="fa fa-edit" aria-hidden="true"></i> Ubah
+                        </button>
+                        <button type="button" class="btn btn-danger btnHapus" id="btnDelete">
+                            <i class="fa fa-trash-o" aria-hidden="true"></i> Hapus
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            <div class="row">
+                @using (Html.BeginForm("", "", FormMethod.Post, new { id = "form" }))
+                {
+                    <div class="col-xs-12">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>@Html.CheckBox("select-all")</th>
+                                    <th>Sertifikasi</th>
+                                    <th>Subjek Ujian</th>
+                                    <th>Tipe Soal</th>
+                                    <th>Jenis Soal</th>
+                                    <th>Jumlah Soal</th>
+                                    <th>Pembuat Soal</th>
+                                    <th>Reviewer</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{int i = 0;}
+                                @foreach (var item in Model.CaseMakings)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.Hidden("Ids[" + @i + "].Key", item.Id)
+                                            @Html.CheckBox("Ids[" + @i + "].Value")
+                                        </td>
+                                        <td>@item.Course.Certification.Name</td>
+                                        <td>@item.Course.Name</td>
+                                        <td>@item.CaseRole.Name</td>
+                                        <td>@item.CaseType.Name</td>
+                                        <td>@item.CaseMakerDetails.Sum(x => x.Count)</td>
+                                        <td>
+                                            @{ var list = item.CaseMakerDetails.Select(x => x.User).Distinct().ToList(); }
+                                            @foreach (var it in list)
+                                            {
+                                                <span>@it.Username@(it == list.Last() ? "" : ", ")</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @{ list = item.CaseReviewerDetails.Select(x => x.User).Distinct().ToList(); }
+                                            @foreach (var it in list)
+                                            {
+                                                <span>@it.Username@(it == list.Last() ? "" : ", ")</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                    i++;
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/General/index-script.js"></script>
+    <script src="~/Scripts/CaseMaking/index-script.js"></script>
+}
+
+

@@ -1,0 +1,373 @@
+﻿@model IAICertification.ViewModels.CaseMaking.EditViewModel
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Pengaturan Pembuat Soal dan Reviewer
+}
+
+<div class="content">
+    <div>
+        <div class="panel">
+            <div class="panel-header">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <h3 class="panel-title">Ubah Pengaturan Pembuat Soal dan Reviewer</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-body">
+                @foreach (var item in Model.CaseMakings)
+    {
+        using (Html.BeginForm("Edit", "CaseMaking", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken();
+            @Html.Hidden("Id", item.Id);
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.Label("CaseRoleId", "Tipe Soal")
+                            </div>
+                            <div class="col-lg-9">
+                                @Html.DropDownList("CaseRoleId", new SelectList(Model.CaseRoles, "Id", "Name", item.CaseRoleId), "Pilih Tipe Soal", new { @class = "form-control", @validationName = "Tipe soal" })
+                                <span class="red-text" type="error-msg" for="CaseRoleId"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.Label("CertificationId", "Sertifikasi")
+                            </div>
+                            <div class="col-lg-9">
+                                @Html.DropDownList("CertificationId", new SelectList(Model.Certifications, "Id", "Name", item.Course.CertificationId), "Pilih Sertifikasi", new { @class = "form-control", @validationName = "Sertifikasi" })
+                                <span class="red-text" type="error-msg" for="CertificationId"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.Label("CaseTypeId", "Jenis Soal")
+                            </div>
+                            <div class="col-lg-9">
+                                @Html.DropDownList("CaseTypeId", new SelectList(Model.CaseTypes, "Id", "Name", item.CaseTypeId), "Pilih Jenis Soal", new { @class = "form-control", @validationName = "Jenis soal" })
+                                <span class="red-text" type="error-msg" for="CaseTypeId"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-3">
+                                @Html.Label("CourseId", "Subjek Ujian")
+                            </div>
+                            <div class="col-lg-9">
+                                @Html.DropDownList("CourseId", new SelectList(item.Course.Certification.Courses, "Id", "Name", item.CourseId), "Pilih Subjek Ujian", new { @class = "form-control", @validationName = "Subjek ujian" })
+                                <span class="red-text" type="error-msg" for="CourseId"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br />
+            <div class="form-group">
+                <ul class="nav nav-tabs">
+                    <li class="active"><a to="tutor">Pengaturan Pembuat Soal</a></li>
+                </ul>
+            </div>
+            <div name="tutor" class="u-panel">
+                <div class="row">
+                    <div class="col-lg-4">
+                        <div class="form-group">
+                            @Html.Hidden("Id", "")
+                            @Html.Label("Name", "Nama Tutor", new { @class = "control-label" })
+                            <div class="input-group">
+                                @Html.TextBox("Name", "", new { @class = "form-control", @disabled = "disabled", @validationName = "Tutor" })
+                                <span class="input-group-addon">
+                                    <i class="fa fa-search btn-modal"></i>
+                                </span>
+                            </div>
+                            <span class="red-text" type="error-msg" for="Name"></span>
+                        </div>
+                    </div>
+                    <div class="col-lg-2">
+                        <div class="form-group">
+                            @Html.Label("CaseCount", "Jumlah", new { @class = "control-label" })
+                            @Html.TextBox("CaseCount", "0", new { @class = "form-control", @type = "number", @min = 0, @validationName = "Jumlah soal", @compare = 1 })
+                            <span class="red-text" type="error-msg" for="CaseCount"></span>
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <div class="form-group">
+                            @Html.Label("ValidFrom", "Tanggal Mulai", new { @class = "control-label" })
+                            <div class="input-group date">
+                                <input name="ValidFrom" type="datetime" class="form-control" validationName="Tanggal mulai" compare="ValidTo" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                            <span class="red-text" type="error-msg" for="ValidFrom"></span>
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <div class="form-group">
+                            @Html.Label("ValidTo", "Tanggal Selesai", new { @class = "control-label" })
+                            <div class="input-group date">
+                                <input id="ValidTo" name="ValidTo" type="datetime" class="form-control" validationName="Tanggal Selesai" compare="ValidFrom" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                            <span class="red-text" type="error-msg" for="ValidTo"></span>
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="form-group">
+                            @Html.Label("Notes", "Catatan", new { @class = "control-label" })
+                            <textarea class="form-control" name="Notes"></textarea>
+                        </div>
+                    </div>
+                    <div class="col-lg-2" style="float: right">
+                        <div class="form-group">
+                            <button type="button" class="form-control btn btn-danger" btn-type="save">Simpan</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <table class="table must-exists" name="tutorTable" validationName="Tutor">
+                            <thead>
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>Jumlah Soal</th>
+                                    <th>Tanggal Mulai</th>
+                                    <th>Tanggal Selesai</th>
+                                    <th>Catatan</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item1 in item.CaseMakerDetails)
+                    {
+                        <tr>
+                            <td>
+                                @Html.Hidden("TempId", item1.Id)
+                                @Html.Hidden("UserId", item1.UserId)
+                                <span>@item1.User.Username</span>
+                            </td>
+                            <td>@item1.Count</td>
+                            <td>@item1.StartDate.ToShortDateString()</td>
+                            <td>@item1.EndDate.ToShortDateString()</td>
+                            <td>@item1.Notes</td>
+                            <td>
+                                <div class="btn-group">
+                                    <i class="btn fa fa-edit"></i>
+                                    <i class="btn fa fa-trash"></i>
+                                </div>
+                            </td>
+                        </tr>
+        }
+                            </tbody>
+                        </table>
+                        <span class="red-text" type="error-msg" for="tutorTable"></span>
+                    </div>
+                </div>
+            </div>
+            <br />
+            <div class="form-group">
+                <ul class="nav nav-tabs">
+                    <li class="active"><a to="reviewer">Pengaturan Reviewer Soal</a></li>
+                </ul>
+            </div>
+            <div name="reviewer" class="u-panel">
+                <div class="row">
+                    <div class="col-lg-4">
+                        <div class="form-group">
+                            @Html.Hidden("Id", "")
+                            @Html.Label("Name", "Nama Reviewer")
+                            <div class="input-group">
+                                @Html.TextBox("Name", "", new { @class = "form-control", @disabled = "disabled", @validationName = "Reviewer" })
+                                <span class="input-group-addon">
+                                    <i class="fa fa-search btn-modal"></i>
+                                </span>
+                            </div>
+                            <span class="red-text" type="error-msg" for="Name"></span>
+                        </div>
+                    </div>
+                    <div class="col-lg-2">
+                        <div class="form-group">
+                            @Html.Label("CaseCount", "Jumlah")
+                            @Html.TextBox("CaseCount", "0", new { @class = "form-control", @type = "number", @min = 0, @validationName = "Jumlah soal", @compare = 1 })
+                            <span class="red-text" type="error-msg" for="CaseCount"></span>
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <div class="form-group">
+                            @Html.Label("ValidFrom", "Tanggal Mulai")
+                            <div class="input-group date">
+                                <input name="ValidFrom" type="datetime" class="form-control" validationName="Tanggal mulai" compare="ValidTo" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                            <span class="red-text" type="error-msg" for="ValidFrom"></span>
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <div class="form-group">
+                            @Html.Label("ValidTo", "Tanggal Selesai")
+                            <div class="input-group date">
+                                <input name="ValidTo" type="datetime" class="form-control" validationName="Tanggal selesai" compare="ValidFrom" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                            <span class="red-text" type="error-msg" for="ValidTo"></span>
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="form-group">
+                            @Html.Label("Notes", "Catatan", new { @class = "control-label" })
+                            <textarea class="form-control" name="Notes"></textarea>
+                        </div>
+                    </div>
+                    <div class="col-lg-2" style="float: right">
+                        <div class="form-group">
+                            <button type="button" class="form-control btn btn-danger" btn-type="save">Simpan</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <table class="table must-exists" name="reviewerTable" validationName="Reviewer">
+                            <thead>
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>Jumlah Soal</th>
+                                    <th>Tanggal Mulai</th>
+                                    <th>Tanggal Selesai</th>
+                                    <th>Catatan</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item1 in item.CaseReviewerDetails)
+                    {
+                        <tr>
+                            <td>
+                                @Html.Hidden("TempId", item1.Id)
+                                @Html.Hidden("UserId", item1.UserId)
+                                <span>@item1.User.Username</span>
+                            </td>
+                            <td>@item1.Count</td>
+                            <td>@item1.StartDate.ToShortDateString()</td>
+                            <td>@item1.EndDate.ToShortDateString()</td>
+                            <td>@item1.Notes</td>
+                            <td>
+                                <div class="btn-group">
+                                    <i class="btn fa fa-edit"></i>
+                                    <i class="btn fa fa-trash"></i>
+                                </div>
+                            </td>
+                        </tr>
+        }
+                            </tbody>
+                        </table>
+                        <span class="red-text" type="error-msg" for="reviewerTable"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-button-group">
+                <button type="submit" class="btn btn-danger">Simpan</button>
+                <button type="button" class="btn btn-default" btn-type="back">Kembali</button>
+            </div>
+}
+            <hr />
+}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="tutorModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="exampleModalLabel">Tambah Dokumen</h4>
+            </div>
+            <div class="modal-body">
+                <table class="table" saveAs="tutor">
+                    <thead>
+                        <tr>
+                            <th>Pilih</th>
+                            <th>Nama</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Tutors)
+                        {
+                            <tr>
+                                <td><input type="hidden" value="@item.Id"><input type="radio" name="select"></td>
+                                <td>@item.Username</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" btn-type="save">Simpan</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Kembali</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="reviewerModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="exampleModalLabel">Tambah Dokumen</h4>
+            </div>
+            <div class="modal-body">
+                <table class="table" saveAs="reviewer">
+                    <thead>
+                        <tr>
+                            <th>Pilih</th>
+                            <th>Nama</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Reviewers)
+                        {
+                            <tr>
+                                <td><input type="hidden" value="@item.Id"><input type="radio" name="select"></td>
+                                <td>@item.Username</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" btn-type="save">Simpan</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Kembali</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/CaseMaking/script.js"></script>
+    <script src="~/Scripts/CaseMaking/edit-script.js"></script>
+}
+

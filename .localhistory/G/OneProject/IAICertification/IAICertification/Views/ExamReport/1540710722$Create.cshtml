@@ -1,0 +1,143 @@
+﻿@model IAICertification.ViewModels.ExamReport.CreateViewModel
+@{
+    ViewBag.Title = "Exam Report";
+    Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+    var member = (IAICertification.Models.User)Session[IAICertification.Constants.Key.USER];
+}
+
+<div>
+    <br />
+    <div class="row">
+        <div class="panel">
+            <div class="panel-header">
+                <h3 class="panel-title">Isi Berita Acara Ujian</h3>
+            </div>
+            <div class="panel-body">
+                @if (Model.examLocation == null)
+                {
+                    <h3>Tidak ada berita acara ujian yang harus diisi</h3>
+                }
+                else
+                {
+                    using (Html.BeginForm("Create", "ExamReport", FormMethod.Post, new { @class = "form-horizontal", @id = "form-exam" }))
+                    {
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    @Html.Label("Tanggal", new { @class = "col-lg-2 u-control-label" })
+                                    <div class="col-lg-10">
+                                        <div class="input-group date">
+                                            <input id="date" name="date" type="datetime" class="form-control" disabled value="@DateTime.Now.ToShortDateString()" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                        <span class="red-text" typeof="error-msg" for="date"></span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.Label("Certification", "Sertifikasi", new { @class = "col-lg-2 u-control-label" })
+                                    <div class="col-lg-10">
+                                        @Html.DropDownList("Certification", new SelectList(Model.certifications, "Id", "Name"), "Pilih Sertifikasi", new { @class = "form-control", @validationName = "Sertifikasi" })
+                                        <span class="red-text" typeof="error-msg" for="Certification"></span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.Label("Course", "Subjek Ujian", new { @class = "col-lg-2 u-control-label" })
+                                    <div class="col-lg-10">
+                                        @Html.DropDownList("Course", new SelectList(new List<String>(), "Id", "Name"), "Pilih Subjek Ujian", new { @class = "form-control", @validationName = "Subjek ujian" })
+                                        <span class="red-text" typeof="error-msg" for="Course"></span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.Label("Time", "Waktu Ujian", new { @class = "col-lg-2 u-control-label" })
+                                    <div class="col-lg-10">
+                                        @Html.DropDownList("Time", new SelectList(new List<string>(), "Id", "Name"), "Pilih Waktu Ujian", new { @class = "form-control", @validationName = "Waktu ujian" })
+                                        <span class="red-text" typeof="error-msg" for="Time"></span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.Label("ExamScheduleLocationId", "Lokasi Ujian", new { @class = "col-lg-2 u-control-label" })
+                                    <div class="col-lg-10">
+                                        @Html.DropDownList("ExamLocation", new SelectList(Model.GetLocations(Model.Course, Model.date).Select(esl => new
+                                        {
+                                            esl.Id,
+                                            esl.Location.Name
+                                        }).ToList(), "Id", "Name"), "Pilih Tempat Ujian", new { @class = "form-control", @validationName = "Lokasi ujian" })
+                                        <span class="red-text" typeof="error-msg" for="ExamLocation"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    @Html.Label("Description", "Berita Acara", new { @class = "col-lg-2 u-control-label" })
+                                    <div class="col-lg-10">
+                                        <textarea name="Description" id="editor-description" identifier="description" class="form-control" rows="10" cols="80"></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-lg-12">
+                                        <button type="button" class="btn btn-primary btn-save">Simpan</button>
+                                        <button type="button" class="btn btn-default" id="btnCancel">Kembali</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-12" id="report-wrapper" style="display: none;">
+                                <table id="report" style="width: 100%;">
+                                    <tbody>
+                                        <tr>
+                                            <td>Sertifikasi</td>
+                                            <td id="field-certification" colspan="3"></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Tanggal Ujian</td>
+                                            <td id="field-date" colspan="3"></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Waktu Ujian</td>
+                                            <td id="field-time" colspan="3"></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Subjek Ujian</td>
+                                            <td id="field-subject" colspan="3"></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Wilayah</td>
+                                            <td id="field-region" colspan="3"></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Lokasi Ujian</td>
+                                            <td id="field-location" colspan="3"></td>
+                                        </tr>
+                                        <tr>
+                                            <td>ID Registrasi Ujian</td>
+                                            <td>No Anggota</td>
+                                            <td>Nama</td>
+                                            <td>Status Kepesertaan</td>
+                                        </tr>
+                                        <tr id="row-template">
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/1.3.8/FileSaver.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.22.0/moment.min.js"></script>
+    <script src="~/Scripts/ckeditor/ckeditor.js"></script>
+    <script src="~/Scripts/ExamReport/create-script.js"></script>
+}

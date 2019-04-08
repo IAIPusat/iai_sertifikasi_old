@@ -1,0 +1,58 @@
+﻿@model IAICertification.ViewModels.Member.IndexViewModel
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Peserta
+}
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">Peserta</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="row u-next-toggle">
+                        <div class="col-lg-12">
+                            <table class="table table-bordered u-table-center">
+                                <thead>
+                                    <tr>
+                                        <th>Nomor Anggota</th>
+                                        <th>Nama Anggota</th>
+                                        <th>Tempat / Tanggal Lahir</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.Members)
+                                    {
+                                        <tr>
+                                            <td>@(item.MemberId == null || item.MemberId == "" ? "" : item.MemberId)</td>
+                                            <td>@item.Name</td>
+                                            <td>@(item.BirthPlace + ", " + @item.BirthDate.ToString("dd MMMM yyyy"))</td>
+                                            <td>
+                                                <a href="@Url.Action("Detail", "Member")?id=@item.Id" class="btn btn-primary">Lihat</a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

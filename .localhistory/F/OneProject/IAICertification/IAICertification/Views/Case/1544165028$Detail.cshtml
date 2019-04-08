@@ -1,0 +1,33 @@
+﻿@model IAICertification.Models.Case
+
+@{
+    ViewBag.Title = "Detail";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Soal dan Daluarsa
+}
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-xs-12">
+                    <h3 class="panel-title">Soal dan Daluarsa Soal</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            @using (Html.BeginForm("Detail", "Case", FormMethod.Post, new { id = "form" }))
+            {
+
+            }
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/Case/index-script.js"></script>
+}

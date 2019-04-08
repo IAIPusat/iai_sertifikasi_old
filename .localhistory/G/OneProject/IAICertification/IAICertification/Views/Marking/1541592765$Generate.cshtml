@@ -1,0 +1,192 @@
+﻿@model IAICertification.ViewModels.Marking.GenerateViewModel
+@using IAICertification.Extensions;
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+    IAICertification.Models.User user = (IAICertification.Models.User)Session[IAICertification.Constants.Key.ADMIN];
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Generate Korektor
+}
+
+<div class="content">
+    <div class="panel deadlinePanel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-xs-12">
+                    <h3 class="panel-title">Generate Korektor</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            @using (Html.BeginForm("Generate", "Corrector", FormMethod.Post))
+            {
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    @Html.Label("CertificationId", "Sertifikasi")
+                                </div>
+                                <div class="col-md-10">
+                                    @Html.DropDownList("CertificationId", new SelectList(Model.Certifications, "Id", "Name", TempData["CertificationId"]), "Pilih Sertifikasi", new { @class = "form-control", @validationName = "Sertifikasi" })
+                                    <span class="red-text" type="error-msg" for="CertificationId"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    @Html.Label("CourseId", "Subjek Ujian")
+                                </div>
+                                <div class="col-md-10">
+                                    @Html.DropDownList("CourseId", new SelectList(Model.Courses, "Id", "Name", TempData["CourseId"]), "Pilih Subjek Ujian", new { @class = "form-control", @validationName = "Subjek ujian" })
+                                    <span class="red-text" type="error-msg" for="CourseId"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    @Html.Label("PeriodId", "Periode")
+                                </div>
+                                <div class="col-md-10">
+                                    @Html.DropDownList("PeriodId", new SelectList(Model.Periods, "Id", "Name", TempData["PeriodId"]), "Pilih Periode", new { @class = "form-control", @validationName = "Periode" })
+                                    <span class="red-text" type="error-msg" for="PeriodId"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    @Html.Label("ExamDate", "Tanggal Ujian")
+                                </div>
+                                <div class="col-md-10">
+                                    @Html.DropDownList("ExamDate", new SelectList(Model.ExamDates, "Date", "Date", TempData["ExamDate"]), "Pilih Tanggal Ujian", new { @class = "form-control", @validationName = "Tanggal ujian" })
+                                    <span class="red-text" type="error-msg" for="ExamDate"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    @Html.Label("Deadline", "Deadline")
+                                </div>
+                                <div class="col-md-10">
+                                    <div class="input-group date">
+                                        <input id="Deadline" name="Deadline" type="datetime" class="form-control" placeholder="Deadline" />
+                                        <span class="input-group-addon">
+                                            <span class="glyphicon glyphicon-calendar"></span>
+                                        </span>
+                                    </div>
+                                    <span class="red-text" type="error-msg" for="Deadline"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-offset-2 col-md-10">
+                                    <button type="button" class="btn btn-primary" btn-type="search">Cari</button>
+
+                                    <button type="submit" class="btn btn-danger">Generate</button>
+                                    <button type="button" class="btn btn-default" btn-type="back">Kembali</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <table class="table" name="deadlineTable">
+                        <thead>
+                            <tr>
+                                <th>@Html.CheckBox("select-all")</th>
+                                <th>Sertifikasi</th>
+                                <th>Subjek Ujian</th>
+                                <th>Tanggal Ujian</th>
+                                <th>Waktu Ujian</th>
+                                <th>Jumlah Peserta</th>
+                                <th>Jumlah Korektor Ujian</th>
+                                <th>Jumlah Korektor Per Peserta</th>
+                                <th>Deadline Koreksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{int i = 0;}
+                            @foreach (var sch in Model.ExamSchedules)
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.CheckBox("chkExam", new { @class = "chkExam", @examId = sch.Id })
+                                    </td>
+                                    <td>@sch.Period.Certification.Name</td>
+                                    <td>@sch.Course.Name</td>
+                                    <td>@sch.ExamDate.ToShortDateString()</td>
+                                    <td>@sch.StartTime.ToTime()</td>
+                                    <td>@Model.NumberOfExaminee[i]</td>
+                                    <td>
+                                        @sch.Users.ToList().Count()
+                                    </td>
+                                    <td>@sch.Course.CorrectorCount</td>
+                                    <td>@(Model.CorrectorDeadline[i] == DateTime.MinValue ? "-" : Model.CorrectorDeadline[i].ToString("dd/MM/yyyy"))</td>
+                                </tr>
+                                i++;
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <button class="btn btn-primary btn-modal">Generate</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalDeadline" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Deadline Koreksi</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="form-group">
+                            <div class="col-md-2">
+                                @Html.Label("ModalDeadline", "Deadline", new { @class = "col-md-3 u-control-label" })
+                            </div>
+                            <div class="col-md-10">
+                                <div class="input-group date">
+                                    <input id="Deadline" name="Deadline" type="datetime" class="form-control" placeholder="Deadline" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                                <span class="red-text" type="error-msg" for="Deadline"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" btn-type="save">Simpan</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Kembali</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/Marking/generate-script.js"></script>
+}

@@ -1,0 +1,62 @@
+﻿
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    User Management
+}
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">User Management</h3>
+                </div>
+                <div class="col-sm-6">
+                    <div class="panel-button-group">
+                        <a href="@Url.Action("Create", "User")" class="btn btn-danger btnSimpan" id="btnTambah">
+                            <i class="fa fa-plus" aria-hidden="true"></i> Tambah
+                        </a>
+                        <button type="button" class="btn btn-danger btnEdit" id="btnEdit">
+                            <i class="fa fa-edit" aria-hidden="true"></i> Ubah
+                        </button>
+                        <button type="button" class="btn btn-danger btnHapus" id="btnDelete">
+                            <i class="fa fa-trash-o" aria-hidden="true"></i> Hapus
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            <div class="row">
+                @using (Html.BeginForm("", "", FormMethod.Post, new { id = "form" }))
+                {
+                    <div class="col-xs-12">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>@Html.CheckBox("select-all")</th>
+                                    <th>Nama</th>
+                                    <th>Email</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/General/index-script.js"></script>
+    <script src="~/Scripts/User/management-script.js"></script>
+}
+
+

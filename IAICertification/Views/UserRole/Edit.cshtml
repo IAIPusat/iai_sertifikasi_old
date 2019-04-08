@@ -1,0 +1,71 @@
+﻿@model BackEnd.ViewModels.UserRole.Index.IndexViewModel
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Jenis Tutor
+}
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">Ubah Jenis Tutor</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            @foreach (var item in Model.UserRoles)
+            {
+                using (Html.BeginForm("Edit", "UserRole", FormMethod.Post, new { id = "form" }))
+                {
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        @Html.Label("Name", "Nama")
+                                    </div>
+                                    <div class="col-md-8">
+                                        @Html.Hidden("Id", item.Id)
+                                        @Html.TextBox("Name", item.Name, new { @class = "form-control" })
+                                        <span class="red-text">
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        @Html.Label("Description", "Keterangan")
+                                    </div>
+                                    <div class="col-md-8">
+                                        @Html.TextArea("Description", item.Description, new { @class = "form-control" })
+                                        <span class="red-text">
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="panel-button-group">
+                                <button type="submit" class="btn btn-danger" id="btnSaveAll">Simpan</button>
+                                <button type="button" class="btn btn-default" btn-type="back">Kembali</button>
+                            </div>
+                        </div>
+                    </div>
+                    <hr />
+                }
+            }
+        </div>
+    </div>
+</div>
+
+
+

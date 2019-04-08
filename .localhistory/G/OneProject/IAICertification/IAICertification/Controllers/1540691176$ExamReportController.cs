@@ -1,0 +1,201 @@
+﻿using IAICertification.ActionFilters;
+using IAICertification.Constants;
+using IAICertification.Extensions;
+using IAICertification.Models;
+using IAICertification.Repositories;
+using IAICertification.ViewModels.ExamReport;
+using IAICertification.WebServices;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using static IAICertification.Extensions.Enums;
+
+namespace IAICertification.Controllers
+{
+    public class ExamReportController : BaseController
+    {
+        private CertificationRepository certificationRepository;
+        private ExamReportRepository examReportRepository;
+        private ExamScheduleRepository examScheduleRepository;
+        private RegionWebService regionWebService;
+
+        public ExamReportController()
+        {
+            certificationRepository = CertificationRepository.GetInstance();
+            examReportRepository = ExamReportRepository.GetInstance();
+            examScheduleRepository = ExamScheduleRepository.GetInstance();
+        }
+
+        [AuthorizeUser(Type = "Admin")]
+        public ActionResult Tracking()
+        {
+            TrackingViewModel data = new TrackingViewModel
+            {
+                Certifications = certificationRepository.Get(),
+            };
+
+            if (Session[Key.REPORT_TRACKING] != null)
+            {
+                data.ExamSchedules = (List<ExamSchedule>)Session[Key.REPORT_TRACKING];
+
+                if (Session[Key.REPORT_TRACKING_SEARCH] != null)
+                {
+                    TrackingPostViewModel temp = (TrackingPostViewModel)Session[Key.REPORT_TRACKING_SEARCH];
+                    TempData["Certification"] = temp.CertificationId;
+                    TempData["Course"] = temp.CourseId;
+                    TempData["Period"] = temp.PeriodId;
+                    TempData["StartDate"] = temp.StartDate.HasValue ? temp.StartDate.Value.ToShortDateString() : "";
+                    TempData["EndDate"] = temp.EndDate.HasValue ? temp.EndDate.Value.ToShortDateString() : "";
+                }
+            }
+
+            return View(data);
+        }
+
+        [HttpPost]
+        [AuthorizeUser(Type = "Admin")]
+        public ActionResult Tracking(TrackingPostViewModel temp)
+        {
+            Session[Key.REPORT_TRACKING] = examScheduleRepository.Get(x =>
+                 (temp.CertificationId == 0 ? true : temp.CertificationId == x.Course.CertificationId) &&
+                 (temp.CourseId == 0 ? true : temp.CourseId == x.CourseId) &&
+                 (temp.PeriodId == 0 ? true : temp.PeriodId == x.PeriodId) &&
+                (temp.StartDate == null ? true : x.ExamDate >= temp.StartDate) &&
+                (temp.EndDate == null ? true : x.ExamDate <= temp.EndDate)
+            ).ToList();
+
+            Session[Key.REPORT_TRACKING_SEARCH] = temp;
+
+            return RedirectToAction("Tracking");
+        }
+
+        [AuthorizeUser(Type = "Admin")]
+        private List<ExamScheduleLocationInvigilator> GetInvigilatorByUserId(int? id)
+        {
+            if (id.HasValue)
+                return examScheduleRepository.GetInvigilators(x => x.UserId == id.Value);
+
+            return examScheduleRepository.GetInvigilators(x => true);
+        }
+
+        [AuthorizeUser (Type = "Tutor")]
+        public ActionResult Index()
+        {
+            var user = (User)Session[Key.USER];
+            var data = new IndexViewModel
+            {
+                Invigilators = GetInvigilatorByUserId(user.Id)
+            };
+
+            return View(data);
+        }
+
+        [AuthorizeUser(Type = "Tutor")]
+        public ActionResult Create(int? id)
+        {
+            User user = (User)Session[Key.USER];
+
+            var examLocations = examScheduleRepository
+                .GetLocations(esl => esl.ExamScheduleLocationInvigilators.Select(us => us.UserId).Contains(user.Id))
+                .ToList();
+            var data = new CreateViewModel();
+
+            if (examLocations.Count == 0)
+                return View(data);
+
+            data = new CreateViewModel
+            {
+                certifications = certificationRepository.Get(),
+                examLocation = examLocations.First()
+            };
+
+            return View(data);
+        }
+
+        [HttpPost]
+        [AuthorizeUser(Type = "Tutor")]
+        public ActionResult Create(ExamReport data)
+        {
+            var user = (User)Session[Key.USER];
+
+            int intro = (int)ExamLogStatusDesc.Introduction;
+
+            var examLocation = examScheduleRepository.GetLocations(x => x.Id == data.ExamScheduleLocationId).FirstOrDefault();
+            var details = JsonSerialize(examLocation.ExamScheduleRegistrationDetails
+                .SelectMany(rd => rd.ExamLogs)
+                .Where(rd => rd.StatusId == intro)
+                .Select(rd => new ExamLog
+                {
+                    ExamScheduleRegistrationDetailId = rd.ExamScheduleRegistrationDetailId,
+                    StatusId = rd.StatusId,
+                    Time = rd.Time,
+                    ExamScheduleRegistrationDetail = new ExamScheduleRegistrationDetail
+                    {
+                        ExamScheduleRegistration = new ExamScheduleRegistration
+                        {
+                            MemberId = rd.ExamScheduleRegistrationDetail.ExamScheduleRegistration.MemberId
+                        }
+                    }
+                })
+                .ToDictionary(rd => rd.ExamScheduleRegistrationDetail.ExamScheduleRegistration.MemberId, rd => rd));
+
+            data.Details = details;
+            data.UserId = user.Id;
+
+            examReportRepository.Add(data);
+
+            return RedirectToAction("Create");
+        }
+
+        [HttpPost]
+        [AuthorizeUser(Type = "Tutor")]
+        public ActionResult GetDetail(int examLocationId)
+        {
+            var location = examScheduleRepository.GetLocations(x => x.Id == examLocationId).FirstOrDefault();
+            var memberIds = location.ExamScheduleRegistrationDetails.Select(rd => rd.ExamScheduleRegistration.MemberId).Distinct().ToList();
+            var members = new List<Member>();
+
+            var ids = memberIds.Distinct().ToList();
+
+            if (ids.Count > 0)
+            {
+                var api = new MemberWebService();
+                var memberList = new List<Member>();
+                ids.ForEach(id =>
+                {
+                    memberList.Add(api.GetMember(Request, id));
+                });
+                members = memberList;
+            }
+
+            var temp = new
+            {
+                Certification = location.ExamSchedule.Course.Certification.Name,
+                Course = location.ExamSchedule.Course.Name,
+                ExamSchedule = new
+                {
+                    ExamDate = location.GetStartDateTime().ToShortDateString(),
+                    StartTime = location.GetStartDateTime().TimeOfDay.ToTime(),
+                    EndTime = location.GetEndDateTime().TimeOfDay.ToTime()
+                },
+                Location = location.Location.Name,
+                ExamScheduleRegistrationDetails = location.ExamScheduleRegistrationDetails.Select(x =>
+                        new
+                        {
+                            x.ExamScheduleRegistrationId,
+                            x.ExamScheduleRegistration.MemberId,
+                            MembershipType = x.ExamScheduleRegistration.MembershipType.Name
+                        }
+                    ),
+                members = members.ToDictionary(m => m.Id, m => m),
+                Region = regionWebService.GetRegion(Request).Where(x => x.Id == location.Location.RegionId).FirstOrDefault()
+            };
+
+            string data = JsonSerialize(temp);
+
+            return Json(data, JsonRequestBehavior.AllowGet);
+        }
+    }
+}

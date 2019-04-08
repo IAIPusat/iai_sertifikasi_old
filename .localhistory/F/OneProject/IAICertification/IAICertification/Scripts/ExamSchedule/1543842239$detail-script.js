@@ -1,0 +1,11 @@
+﻿$(document).ready(function () {
+    $('.nav-tabs a').on('click', function () {
+        $(this).parents('ul').find('li.active').removeClass('active');
+        $(this).parent('li').addClass('active');
+
+        var container = $(this).parents('#panels');
+
+        container.find('.u-panel').not('.hidden').addClass('hidden');
+        container.find('[name="' + $(this).attr('to') + '"]').removeClass('hidden');
+    });
+});

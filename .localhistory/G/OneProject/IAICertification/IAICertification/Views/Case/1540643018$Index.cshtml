@@ -1,0 +1,95 @@
+﻿@model IAICertification.ViewModels.Case.IndexViewModel
+@using IAICertification.Extensions
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Soal dan Daluarsa
+}
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-xs-12">
+                    <h3 class="panel-title">Soal dan Daluarsa Soal</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-xs-12">
+                    <button class="btn btn-danger" id="btnAturSoal">
+                        <i class="fa fa-plus" aria-hidden="true"></i> Atur Soal
+                    </button>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-xs-12">
+                    @Html.Hidden("displayHistory", @Model.DisplayHistory)
+                    <button class="btn btn-primary pull-right" id="btnShowHistory">@(Model.DisplayHistory == "display" ? "Sembunyikan Histori" : "Tampilkan Histori")</button>
+                    <br /><br />
+                </div>
+            </div>
+
+            <div class="row">
+                @using (Html.BeginForm("Index", "Case", FormMethod.Post, new { id = "form" }))
+                {
+                    <div class="col-xs-12">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>@Html.CheckBox("select-all")</th>
+                                    <th>Sertifikasi</th>
+                                    <th>Subjek Ujian</th>
+                                    <th>Tipe Soal</th>
+                                    <th>Jenis Soal</th>
+                                    <th>Tingkat Kesulitan</th>
+                                    <th>Jumlah Soal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{int i = 0;}
+                                @foreach (var item in Model.CaseHeaders.SelectMany(x => x.CaseMakerDetails).SelectMany(x => x.Cases).ToList())
+                                {
+                                <tr>
+                                    <td>
+                                        @Html.Hidden("Ids[" + @i + "].Key", item.Id + "#" + item.EfectiveStartDate + "#" + item.EfectiveEndDate)
+                                        @Html.CheckBox("Ids[" + @i + "].Value")
+                                    </td>
+                                    <td>@item.CaseMakerDetail.CaseMaking.Course.Certification.Name</td>
+                                    <td>@item.CaseMakerDetail.CaseMaking.Course.Name</td>
+                                    <td>@item.CaseMakerDetail.CaseMaking.CaseRole.Name</td>
+                                    <td>@item.CaseMakerDetail.CaseMaking.CaseType.Name</td>
+                                    <td>@item.CaseDifficulty.Name</td>
+                                    <td>
+                                        @(Model.CaseHeaders.SelectMany(x => x.CaseMakerDetails).SelectMany(x => x.Cases)
+                                            .Where(x => x.CaseMakerDetail.CaseMaking.Course.Certification.Id == item.CaseMakerDetail.CaseMaking.Course.Certification.Id 
+                                                && x.CaseMakerDetail.CaseMaking.CourseId == item.CaseMakerDetail.CaseMaking.CourseId
+                                                && x.CaseMakerDetail.CaseMaking.CaseRoleId == item.CaseMakerDetail.CaseMaking.CaseRoleId
+                                                && x.CaseMakerDetail.CaseMaking.CaseTypeId == item.CaseMakerDetail.CaseMaking.CaseTypeId)
+                                            .Where(x => x.CaseDifficultyId == item.CaseDifficultyId).Count())
+
+                                        @item.CaseMakerDetails.Sum(x => x.Cases
+                 .Where(y => y.EfectiveStartDate == it.EfectiveStartDate && y.EfectiveEndDate == it.EfectiveEndDate)
+                 .Where(y => y.CaseReviews.Count() > 0 && y.CaseStatus() == Enums.CaseStatusDesc.Diterima.ToString())
+                 .Count())
+                                </td>
+                                </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/Case/index-script.js"></script>
+}

@@ -1,0 +1,154 @@
+﻿@model FrontEnd.ViewModels.Exam.Report.ReportViewModel
+@{
+    ViewBag.Title = "Exam Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var member = (DataAccess.Models.Member)Session[FrontEnd.Constants.Key.MEMBER];
+}
+
+<div>
+    <br />
+    <div class="row">
+        <div class="panel">
+            <div class="panel-header">
+                <h3 class="panel-title">Ujian</h3>
+            </div>
+            <div class="panel-body">
+                @using (Html.BeginForm("Rule", "Exam", FormMethod.Post, new { @class = "form-horizontal" }))
+                {
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                @Html.Label("Sertifikasi", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-8">
+                                    @Html.DropDownList("Certification", new SelectList(Model.certifications, "Id", "Name"), new { @class = "form-control" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Subjek Ujian", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-10">
+                                    @Html.DropDownList("Course", new SelectList(Model.GetCourses(Model.Certification), "Id", "Name"), new { @class = "form-control" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Tanggal", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-10">
+                                    <div class="input-group date">
+                                        <input id="date" name="date" type="datetime" class="form-control" />
+                                        <span class="input-group-addon">
+                                            <span class="glyphicon glyphicon-calendar"></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Tempat Ujian", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-10">
+                                    @Html.DropDownList("ExamLocation", new SelectList(Model.GetLocations(Model.Course, Model.date).Select(esl=>new
+                                   {
+                                   esl.Id, esl.Location.Name
+                                   }).ToList(), "Id", "Name"), new { @class = "form-control" })
+
+                                    @Html.DropDownList("ExamLocation", new SelectList(Model.GetLocations(Model.Course, Model.date).Select(esl => new
+                                    {
+                                        esl.Id,
+                                        esl.Location.Name
+                                    }).ToList(), "Id", "Name"), new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            @*<div class="form-group">
+<<<<<<< HEAD
+                                @Html.Label("Jenis Sertifikasi", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-10">
+                                    @Html.Label(": " + Model.registrationDetail.ExamScheduleLocation.ExamSchedule.Course.Certification.Name, new { @class = "u-control-label" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Subjek Ujian", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-10">
+                                    @Html.Label(": " + Model.registrationDetail.ExamScheduleLocation.ExamSchedule.Course.Name, new { @class = "u-control-label" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Wilayah", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-10">
+                                    @Html.Label(": " + Model.registrationDetail.ExamScheduleLocation.Location.Name, new { @class = "u-control-label" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Hari/Tanggal Ujian", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-10">
+                                    @Html.Label(": " + Model.registrationDetail.ExamScheduleLocation.ExamSchedule.ExamDate.ToString("dd-MM-yyyy"), new { @class = "u-control-label" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Waktu Ujian", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-10">
+                                    @Html.Label(": " + Model.registrationDetail.ExamScheduleLocation.ExamSchedule.StartTime.ToString(@"hh\:mm\:ss")
+                        + "-" + Model.registrationDetail.ExamScheduleLocation.ExamSchedule.EndTime.ToString(@"hh\:mm\:ss"), new { @class = "u-control-label" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Jumlah Soal", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-10">
+                                    @Html.Label(": " + Model.cases.Values.Sum(), new { @class = "u-control-label" })
+                                </div>
+                            </div>*@
+
+                                        @Html.Label("Jenis Sertifikasi", new { @class = "col-lg-2 u-control-label" })
+                                        <div class="col-lg-10">
+                                            @Html.Label(": " + Model.registrationDetail.ExamScheduleLocation.ExamSchedule.Course.Certification.Name, new { @class = "u-control-label" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.Label("Subjek Ujian", new { @class = "col-lg-2 u-control-label" })
+                                        <div class="col-lg-10">
+                                            @Html.Label(": " + Model.registrationDetail.ExamScheduleLocation.ExamSchedule.Course.Name, new { @class = "u-control-label" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.Label("Wilayah", new { @class = "col-lg-2 u-control-label" })
+                                        <div class="col-lg-10">
+                                            @Html.Label(": " + Model.registrationDetail.ExamScheduleLocation.Location.Name, new { @class = "u-control-label" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.Label("Hari/Tanggal Ujian", new { @class = "col-lg-2 u-control-label" })
+                                        <div class="col-lg-10">
+                                            @Html.Label(": " + Model.registrationDetail.ExamScheduleLocation.ExamSchedule.ExamDate.ToString("dd-MM-yyyy"), new { @class = "u-control-label" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.Label("Waktu Ujian", new { @class = "col-lg-2 u-control-label" })
+                                        <div class="col-lg-10">
+                                            @Html.Label(": " + Model.registrationDetail.ExamScheduleLocation.ExamSchedule.StartTime.ToString(@"hh\:mm\:ss")
+                                + "-" + Model.registrationDetail.ExamScheduleLocation.ExamSchedule.EndTime.ToString(@"hh\:mm\:ss"), new { @class = "u-control-label" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.Label("Jumlah Soal", new { @class = "col-lg-2 u-control-label" })
+                                        <div class="col-lg-10">
+                                            @Html.Label(": " + Model.cases.Values.Sum(), new { @class = "u-control-label" })
+                                        </div>
+                                    </div>*@
+                            <div class="form-group">
+                                <div class="col-lg-12">
+                                    <button type="submit" class="btn btn-primary">Simpan</button>
+                                    <button type="button" class="btn btn-default" id="btnCancel">Kembali</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/Exam/report-script.js"></script>
+}

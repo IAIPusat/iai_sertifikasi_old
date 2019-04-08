@@ -1,0 +1,100 @@
+﻿@model IAICertification.ViewModels.ExamSchedule.IndexViewModel
+@using IAICertification.Extensions;
+
+@{
+    ViewBag.Title = "Jadwal Ujian";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+    IAICertification.Models.User user = (IAICertification.Models.User)Session[IAICertification.Constants.Key.ADMIN];
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Pengaturan Jadwal Ujian
+}
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">Pengaturan Jadwal Ujian</h3>
+                </div>
+                <div class="col-sm-6">
+                    <div class="panel-button-group">
+                        @if (user.UserMenuAccesses.Where(x => x.MenuId == 1048 && x.AccessId == 2).Count() > 0)
+                        {
+                            <a href="@Url.Action("Create", "ExamSchedule")" class="btn btn-danger btnSimpan" id="btnTambah">
+                                <i class="fa fa-plus" aria-hidden="true"></i> Tambah
+                            </a>
+                        }
+                        @if (user.UserMenuAccesses.Where(x => x.MenuId == 1048 && x.AccessId == 3).Count() > 0)
+                        {
+                            <button type="button" class="btn btn-danger btnEdit" id="btnEdit">
+                                <i class="fa fa-edit" aria-hidden="true"></i> Ubah
+                            </button>
+                        }
+                        @if (user.UserMenuAccesses.Where(x => x.MenuId == 1048 && x.AccessId == 4).Count() > 0)
+                        {
+                            <button type="button" class="btn btn-danger btnHapus" id="btnDelete">
+                                <i class="fa fa-trash-o" aria-hidden="true"></i> Hapus
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            <div class="row">
+                @using (Html.BeginForm("", "", FormMethod.Post, new { id = "form" }))
+                {
+                    <div class="col-xs-12">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>@Html.CheckBox("select-all")</th>
+                                    <th>Sertifikasi</th>
+                                    <th>Periode</th>
+                                    <th>Subjek Ujian</th>
+                                    <th>Tanggal Ujian</th>
+                                    <th>Waktu Ujian</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{int i = 0;}
+                                @foreach (var item in Model.ExamSchedules)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.Hidden("Ids[" + @i + "].Key", item.Id)
+                                            @Html.CheckBox("Ids[" + @i + "].Value")
+                                        </td>
+                                        <td>@item.Course.Certification.Name</td>
+                                        <td>@item.Period.Name</td>
+                                        <td>@item.Course.Name</td>
+                                        <td>@item.ExamDate.ToString("dd MMMM yyyy")</td>
+                                        <td>@item.StartTime.ToTime() - @item.EndTime.ToTime()</td>
+                                        <td>
+                                            @if (Model.IsNeedSynchronize(item.Id))
+                                            {
+                                                <button type="button" name="btn-synchronize" data-id="@item.Id" class="btn btn-primary"> Sinkronisasi </button>
+                                                <a href="#" class="btn btn-default">Lihat</a>
+                                            }
+                                        </td>
+                                    </tr>
+                                    i++;
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/General/index-script.js"></script>
+    <script src="~/Scripts/ExamSchedule/index-script.js"></script>
+}

@@ -1,0 +1,99 @@
+﻿    @model IAICertification.ViewModels.ExamScheduleRegistration.DetailViewModel
+@using IAICertification.Extensions;
+@{
+    ViewBag.Title = "Detail";
+    Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+}
+
+<div class="panel">
+    <div class="panel-header">
+        <h3 class="panel-title">Registrasi Ujian</h3>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="form-group">
+                        <div class="col-lg-12">
+                            Mohon untuk dicatat No. Peserta Ujian dan Kode Transaksi Anda berikut ini:
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.Label("No Peserta Ujian", new { @class = "col-lg-2 u-control-label" })
+                        <div class="col-lg-10">
+                            @Html.Label(": " + Model.ExamMemberId, new { @class = "u-control-label" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.Label("Kode Transaksi", new { @class = "col-lg-2 u-control-label" })
+                        <div class="col-lg-10">
+                            @Html.Label(": " + Model.Registration.Id, new { @class = "u-control-label" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-12">
+                    <table class="table table-bordered u-table-center">
+                        <tr>
+                            <th>Subjek Ujian</th>
+                            <th>Tanggal Ujian</th>
+                            <th>Waktu Ujian</th>
+                            <th>Status Kepersertaan</th>
+                            <th>Wilayah</th>
+                            <th>Lokasi</th>
+                            <th>Biaya</th>
+                        </tr>
+                        @{
+            decimal total = 0;
+                        }
+                        @foreach (var item in Model.Registration.ExamScheduleRegistrationDetails)
+        {
+                <tr>
+                    <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.Course.Name</td>
+                    <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.ExamDate.ToShortDateString()</td>
+                    <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.StartTime.ToTime() - @Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.EndTime.ToTime()</td>
+                    <td>
+                        @Model.GetStatus(Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.CourseId, Model.Member.Id)
+                    </td>
+                    <td>@Model.GetRegion(Model.GetExamScheduleLocation(item.ExamScheduleLocationId).Location.RegionId)</td>
+                    <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).Location.Name</td>
+
+                    <td>@(Model.IsPacket(Model.Member.Id, Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.Course.CertificationId, Model.Registration.MembershipTypeId, Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.CourseId) ? "Harga Paket" : "Rp. " + string.Format("{0:#,0.#}", float.Parse(Model.GetPrice(Model.Registration.MembershipTypeId, Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.CourseId, Model.Member.Id).ToString())))</td>
+                </tr>
+total += (Model.IsPacket(Model.Member.Id, Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.Course.CertificationId, Model.Registration.MembershipTypeId, Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.CourseId) ? 0 : Model.GetPrice(Model.Registration.MembershipTypeId, Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.CourseId, Model.Member.Id));
+}
+                    </table>
+
+                    <div class="form-group">
+                        <div class="col-lg-12">
+                            @Html.Label("Total Pembayaran: " + (Model.IsPacket(Model.Member.Id, Model.GetExamScheduleLocation(Model.Registration.ExamScheduleRegistrationDetails.FirstOrDefault().ExamScheduleLocationId).ExamSchedule.Course.CertificationId, Model.Registration.MembershipTypeId, 0) ? Model.GetPrice(Model.GetExamScheduleLocation(Model.Registration.ExamScheduleRegistrationDetails.FirstOrDefault().ExamScheduleLocationId).ExamSchedule.Course.CertificationId, Model.Registration.MembershipTypeId) : total).ToMoney())
+                        </div>
+                    </div>
+
+                    <hr class="navbar-inverse" />
+
+                    <div class="form-group">
+                        <div class="col-lg-12">
+                            @Html.Label("Mohon untuk melakukan pembayaran 2 x 24 jam untuk dapat terdaftar dalam ujian ini")
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+            <div class="col-lg-12">
+                <button type="button" class="btn btn-primary">Lanjutkan ke Pembayaran</button>
+                <button type="button" class="btn btn-default">Selesai</button>
+            </div>
+        </div>
+                </div>
+            </div>
+
+
+
+
+
+        </div>
+    </div>
+</div>
+

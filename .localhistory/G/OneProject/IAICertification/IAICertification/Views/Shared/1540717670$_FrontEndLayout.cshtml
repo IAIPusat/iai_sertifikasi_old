@@ -1,0 +1,169 @@
+﻿@using IAICertification.Models
+@using IAICertification.Constants
+@using IAICertification.Repositories
+@{
+    int count = 0;
+    List<Menu> menus = new List<Menu>();
+    NotificationRepository notificationRepository = NotificationRepository.GetInstance();
+    if (Session[Key.LOGIN_TYPE].ToString() != Key.MEMBER)
+    {
+        User u = (User)Session[Key.USER];
+
+        menus = u.UserTypeDetails.SelectMany(x => x.UserType.Menus).Distinct().ToList();
+        string id = u.Id.ToString();
+        count = notificationRepository.Get(x => x.To == id && x.ReadOn == null).Count();
+    }
+    else
+    {
+        UserRoleRepository userRoleRepository = UserRoleRepository.GetInstance();
+        menus = userRoleRepository.GetTypes(x => x.Name.ToLower() == "member").FirstOrDefault().Menus.Distinct().ToList();
+        string id = ((Member)Session[Key.USER]).EmailIAI.ToString();
+        count = notificationRepository.Get(x => x.To == id && x.ReadOn == null).Count();
+    }
+
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Ikatan Akuntan Indonesia</title>
+    <link href="https://fonts.googleapis.com/css?family=Raleway:200,300,400" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet">
+    <link rel="stylesheet" href="http://cdnjs.cloudflare.com/ajax/libs/jasny-bootstrap/3.1.3/css/jasny-bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="http://cdn.jsdelivr.net/jquery.slick/1.6.0/slick.css" />
+    @Styles.Render("~/FrontEnd/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <script>
+        function closeNotif(e) {
+            e.remove();
+        }
+        function closeNotifDelay(e) {
+            console.log(e)
+            e.addClass("fadeOutUp");
+            setTimeout(function () {
+                closeNotif(e);
+            }, 500);
+        }
+    </script>
+</head>
+<body>
+    <nav id="myNavmenu" class="navmenu navmenu-default navmenu-fixed-left" role="navigation">
+        <a class="navmenu-brand" href="#" style="display: inline-block!important;">Selamat Datang</a>
+        <span type="button" class="abc" style="margin-left:110px;">
+            <i class="fa fa-times"></i>
+        </span>
+        <div id="Layoutmenu2">
+            <ul class="nav navmenu-nav hidden-lg">
+                @foreach (var item in menus)
+                {
+
+                    if (Session[Key.LOGIN_TYPE].ToString() == Key.MEMBER && Session["IN EXAM"] != null && item.Name.ToLower() == "ujian")
+                    {
+                        <li>
+                            <a href="@item.Url" style="display:inline-block;"><i class="glyphicon glyphicon-home"></i> @item.Name</a>
+                        </li>
+                    }
+                    else if ()
+                    {
+                        <li>
+                            <a href="@item.Url" style="display:inline-block;"><i class="glyphicon glyphicon-home"></i> @item.Name</a>
+                        </li>
+                    }
+
+                }
+            </ul>
+        </div>
+    </nav>
+
+    <div class="header1 headerOnTop" id="navbarOn" style="margin-top:-20px;">
+        <nav class="navbar">
+            <div class="navContainer">
+                <div class="navHam"></div>
+                <span class="col-sm-2 col-xs-8" style="margin: 0px !important; padding: 0px !important;">
+                    <span class="logo"></span><img src="~/Content/Images/logo_iai.png" width="290" />
+                </span>
+                <button type="button" class="navbar-toggle" data-toggle="offcanvas" data-target="#myNavmenu" data-canvas="body">
+                    <div class="hammyButton"><i class="fa fa-bars" aria-hidden="true"></i></div>
+                </button>
+                <div class="col-sm-10 hidden-sm hidden-xs" style="float: right">
+                    <ul class="navbarHeader fright">
+                        <li class="fmMenuItem" id="navbarNotif">
+                            <a href="@Url.Action("Index", "Notification")" class="fa fa-bell-o fa-2x notifBadge" style="vertical-align:middle;">
+                                <span id="NotifDot">@count</span>
+                            </a>
+                        </li>
+                        <li class="fmMenuItem" id="navbarProfpic">
+                            <img src="@(Session["Member Photo"] == null || ((string)Session["Member Photo"]) == "/Files/" ? "/Content/Images/ikatan-akuntansi-indonesia.png" : Session["Member Photo"])" class="img-circle" width="40" height="40" />
+                            <b class="caret"></b>
+                            <ul class="navbarProfpicDdn">
+                                <li><a href="@Url.Action("Edit", "User")">Profil</a></li>
+                                <li><a href="@Url.Action("Logout", "Auth")">Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <div class="pageProfileHome">
+        <div class="container" id="containerContent">
+            <div class="hidden-sm hidden-xs pageProfileMenu nopadding">
+                <div class="pageProfileMenuProfPic">
+                    <img src="@(Session["Member Photo"] == null || ((string)Session["Member Photo"]) == "/Files/" ? "/Content/Images/ikatan-akuntansi-indonesia.png" : Session["Member Photo"])" width="100%" height="200" />
+                </div>
+                <div class="pageProfileMenuName text-center">@Session["Member Name"]</div>
+                <div class="">
+                    <br />
+                    <div id="Layoutmenu">
+                        <ul>
+                            @foreach (var item in menus)
+                            {
+                                if (Session[Key.LOGIN_TYPE].ToString() == Key.MEMBER && Session["IN EXAM"] != null && item.Name.ToLower() == "ujian")
+                                {
+                                    <li><a href="@item.Url">@item.Name</a></li>
+                                }
+                                else
+                                {
+                                    <li><a href="@item.Url">@item.Name</a></li>
+                                }
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="content-page">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <div class="footerFooter">
+        <div class="container">
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="footerFooterText"><center>&copy; IKATAN AKUNTAN INDONESIA 2016.</center></div>
+                    <div class="footerFooterIcon">
+                        <center>
+                            <div class="contactReel">
+                                <a href="http://iaiglobal.or.id/v03/kontak-kami/home" style="color:white;"><span class="contactReelText"><i class="fa fa-phone"></i> KONTAK KAMI</span></a>
+                            </div>
+                        </center>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/sweetalert")
+    <script src="~/Content/Vendors/datatable/datatables.js"></script>
+    <script src="~/Scripts/frontend-script.js"></script>
+    <script src="~/Scripts/iai-lib.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

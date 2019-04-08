@@ -1,0 +1,196 @@
+﻿@model IAICertification.ViewModels.Cost.EditViewModel
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+}
+
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Biaya
+}
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">Ubah Biaya</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            @foreach (var item in Model.PacketCosts)
+            {
+                using (Html.BeginForm("Edit", "Cost", FormMethod.Post, new { id = "form" }))
+                {
+                    @Html.Hidden("Id", item.Id)
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        @Html.Label("CertificationId", "Sertifikasi")
+                                    </div>
+                                    <div class="col-md-10">
+                                        @Html.DropDownList("CertificationId", new SelectList(Model.Certifications, "Id", "Name", item.CertificationId), "Pilih Sertifikasi", new { @class = "form-control", @id = "CertificationId", @validationName = "Sertifikasi", @disabled = "disabled" })
+                                        <span class="red-text" type="error-msg" for="CertificationId"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        @Html.Label("ValidFrom", "Tanggal Mulai Efektif")
+                                    </div>
+                                    <div class="col-lg-10">
+                                        <div class="input-group date">
+                                            <input id="startdate" name="ValidFrom" type="datetime" value="@item.ValidFrom.ToShortDateString()" class="form-control" compare="ValidTo" validationName="Tanggal mulai efektif" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                        <span class="red-text" type="error-msg" for="ValidFrom"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        @Html.Label("ValidTo", "Tanggal Akhir Efektif")
+                                    </div>
+                                    <div class="col-lg-10">
+                                        <div class="input-group date">
+                                            <input id="enddate" name="ValidTo" value="@(item.ValidTo.HasValue ? item.ValidTo.Value.ToShortDateString() : "")" type="datetime" class="form-control" compare="ValidFrom" validationName="Tanggal akhir efektif" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                        <span class="red-text" type="error-msg" for="ValidTo"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <ul class="nav nav-tabs">
+                            <li class="active"><a to="#cost">Biaya</a></li>
+                        </ul>
+                    </div>
+
+                    <div name="cost" class="u-panel">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="row">
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            @Html.Label("Course", "Subjek Ujian", new { @class = "control-label" })
+                                            @Html.DropDownList("Course", new SelectList(new List<string>(), "Id", "Name"), "Pilih Subjek Ujian", new { @class = "form-control", @validationName = "Subjek ujian" })
+                                            <span class="red-text" type="error-msg" for="Course"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            @Html.Label("MembershipType", "Jenis Kepesertaan", new { @class = "control-label" })
+                                            @Html.DropDownList("MembershipType", new SelectList(new List<string>(), "Id", "Name"), "Pilih Jenis Kepesertaan", new { @class = "form-control", @validationName = "Jenis Kepesertaan" })
+                                            <span class="red-text" type="error-msg" for="MembershipType"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            @Html.Label("MembershipStatus", "Status Kepesertaan", new { @class = "control-label" })
+                                            @Html.DropDownList("MembershipStatus", new SelectList(Model.MembershipStatus, "Id", "Name"), "Pilih Status Kepesertaan", new { @class = "form-control", @validationName = "Status Kepesertaan" })
+                                            <span class="red-text" type="error-msg" for="MembershipStatus"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="row">
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            @Html.Label("Cost", "Biaya", new { @class = "control-label" })
+                                            @Html.TextBox("Cost", "", new { @class = "form-control", @type = "number", @validationName = "Biaya", @compare = 0 })
+                                            <span class="red-text" type="error-msg" for="Cost"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            <label class="control-label"></label>
+                                            <button type="button" class="btn btn-primary form-control" btn-type="add">Tambah</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <table class="table must-exists" validationName="Daftar Biaya" name="costTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Subjek Ujian</th>
+                                            <th>Jenis Kepesertaan</th>
+                                            <th>Status Kepesertaan</th>
+                                            <th>Biaya</th>
+                                            <th>Hapus</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var temp in item.Costs)
+                                        {
+                                            <tr>
+                                                <td><input type="hidden" name="CostId" value="@temp.Id" /><input type="hidden" name="CourseId" value="@temp.CourseId" /><span>@temp.Course.Name</span></td>
+                                                <td><input type="hidden" value="@temp.MembershipTypeId" /><span>@temp.MembershipType.Name</span></td>
+                                                <td><input type="hidden" value="@temp.MembershipStatusId" /><span>@temp.MembershipStatu.Name</span></td>
+                                                <td>@((int)temp.Amount)</td>
+                                                <td>
+                                                    <div class="btn-group">
+                                                        <i class="btn fa fa-edit"></i>
+                                                        <i class="btn fa fa-trash"></i>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                                <span class="red-text" type="error-msg" for="costTable"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-top: 10px">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-lg-2">
+                                        @Html.Label("Amount", "Biaya Paket", new { @class = "control-label" })
+                                    </div>
+                                    <div class="col-lg-10">
+                                        @Html.TextBox("Amount", (int)item.Amount, new { @class = "form-control", @type = "number", @validationName = "Biaya Paket", @compare = 0 })
+                                        <span class="red-text" type="error-msg" for="Amount"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-button-group">
+                        <button type="submit" class="btn btn-danger">Simpan</button>
+                        <button type="button" class="btn btn-default" btn-type="back">Kembali</button>
+                    </div>
+                }
+                <hr />
+            }
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/Cost/script.js"></script>
+    <script src="~/Scripts/Cost/edit-script.js"></script>
+}

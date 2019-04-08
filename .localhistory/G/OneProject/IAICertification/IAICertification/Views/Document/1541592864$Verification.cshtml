@@ -1,0 +1,182 @@
+﻿@model IAICertification.ViewModels.Document.VerificationViewModel
+
+@{
+    ViewBag.Title = "Verification";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+    IAICertification.Models.User user = (IAICertification.Models.User)Session[IAICertification.Constants.Key.ADMIN];
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Verifikasi Ujian
+}
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">Verifikasi Dokumen</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-lg-12">
+                @using (Html.BeginForm("SearchDocument", "Document", FormMethod.Post, new { @class = "form-horizontal" }))
+                {
+                    <div class="row u-next-toggle">
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                @Html.Label("Certification", "Sertifikasi", new { @class = "col-lg-4 u-control-label" })
+                                <div class="col-lg-8">
+                                    @Html.DropDownList("CertificationId", new SelectList(Model.Certifications, "Id", "Name", TempData["Certification"]), "Semua", new { @class = "form-control" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-lg-12">
+                                    <button type="submit" class="btn btn-default">Cari</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                @Html.Label("Status", "Status", new { @class = "col-lg-4 u-control-label" })
+                                <div class="col-lg-8">
+                                    @Html.DropDownList("StatusId", new SelectList(Model.Statuses, "Key", "Value", TempData["Status"]), "Semua", new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                @if (Model.Documents != null)
+                {
+                    using (Html.BeginForm("Verification", "Document", FormMethod.Post, new { @class = "form-horizontal", @name = "approval" }))
+                    {
+                        <div class="row u-next-toggle">
+                            <div class="col-lg-12">
+                                <table class="table table-bordered u-table-center">
+                                    <thead>
+                                        <tr>
+                                            <th>@Html.CheckBox("select-all")</th>
+                                            <th>Sertifikasi</th>
+                                            <th>No. Peserta Ujian</th>
+                                            <th>No. Anggota</th>
+                                            <th>Nama Anggota</th>
+                                            <th colspan="2">Dokumen</th>
+                                            <th>Tanggal</th>
+                                            <th>Status</th>
+                                            <th>Catatan</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @{ int i = 0; }
+                                        @foreach (var item in Model.Documents)
+            {
+                            <tr>
+                                <td>
+                                    @Html.Hidden("Ids[" + @i + "].Key", item.Id)
+                                    @Html.CheckBox("Ids[" + @i + "].Value")
+                                </td>
+                                <td>@item.Certification.Name</td>
+                                <td>@(item.Certification.CertificationMembers.Where(x => x.MemberId == item.MemberId).FirstOrDefault() == null ? "" : item.Certification.CertificationMembers.Where(x => x.MemberId == item.MemberId).FirstOrDefault().ExamMemberId)</td>
+                                <td>@(Model.GetMember(item.MemberId) == null ? "" : Model.GetMember(item.MemberId).MemberId)</td>
+                                <td>@(Model.GetMember(item.MemberId) == null ? "" : Model.GetMember(item.MemberId).Name)</td>
+                                <td>@item.DocumentType.Name</td>
+                                <td>
+                                    <a download="@item.Path.Split('/')[item.Path.Split('/').Length - 1]" href="@("/Files/" + item.Path)" class="btn btn-primary">Download</a>
+                                </td>
+                                <td>
+                                    @(item.DocumentVerifications.Count() < 1 ? "" :
+item.DocumentVerifications.OrderByDescending(x => x.Date).FirstOrDefault().Date.ToShortDateString())
+                                </td>
+                                <td>
+                                    @(item.DocumentVerifications.Count() < 1 ? "Belum Diverifikasi" :
+item.DocumentVerifications.OrderByDescending(x => x.Date).FirstOrDefault().Approved == -1 ? "Ditolak" : "Diterima")
+                                </td>
+                                <td>
+                                    @(item.DocumentVerifications.Count() < 1 ? "" :
+item.DocumentVerifications.OrderByDescending(x => x.Date).FirstOrDefault().Description)
+                                </td>
+                            </tr>
+i++;
+}
+                                    </tbody>
+                                </table>
+
+                                @if (user.UserMenuAccesses.Where(x => x.MenuId == 1049 && x.AccessId == 2).Count() > 0)
+                                {
+                            <div class="form-group">
+                                <div class="col-lg-2">
+                                    <button type="button" class="btn btn-default u-next-toggle-btn">Lanjutkan</button>
+                                </div>
+                            </div>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="row u-next-toggle" style="display: none">
+                            <div class="col-lg-offset-3 col-lg-6">
+                                <div class="form-group">
+                                    @Html.Label("ExamMemberId", "No Peserta Ujian", new { @class = "col-lg-4 u-control-label" })
+                                    <div class="col-lg-8">
+                                        @Html.TextBox("ExamMemberId", null, new { @class = "form-control", @disabled = "true" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.Label("MemberId", "No Anggota", new { @class = "col-lg-4 u-control-label" })
+                                    <div class="col-lg-8">
+                                        @Html.TextBox("MemberId", null, new { @class = "form-control", @disabled = "true" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.Label("MemberName", "Nama Anggota", new { @class = "col-lg-4 u-control-label" })
+                                    <div class="col-lg-8">
+                                        @Html.TextBox("MemberName", null, new { @class = "form-control", @disabled = "true" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group u-multiple">
+                                    @Html.Label("Status", "Status", new { @class = "col-lg-4 u-control-label" })
+                                    <div class="col-lg-8">
+                                        @{ 
+                                            Dictionary<int, string> Statuses = Model.Statuses;
+                                            Statuses.Remove(-2);
+                                        }
+                                        @Html.DropDownList("Status", new SelectList(Statuses, "Key", "Value"), "Pilih Status", new { @class = "form-control" })
+                                        <span class="red-text" type="error-msg" for="Status"></span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.Label("Description", "Catatan", new { @class = "col-lg-4 u-control-label" })
+                                    <div class="col-lg-8">
+                                        @Html.TextArea("Description", null, new { @class = "form-control" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group u-multiple">
+                                    <div class="col-lg-offset-4 col-lg-8">
+                                        <button type="submit" class="btn btn-primary">Simpan</button>
+                                        <button type="button" class="btn btn-default" btn-type="back">Kembali</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts
+{
+    <script src="~/Scripts/Document/verification-script.js"></script>
+}

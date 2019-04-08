@@ -1,0 +1,269 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+    @Styles.Render("~/BackEnd/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <link href="~/Content/style.css" rel="stylesheet" />
+</head>
+<body>
+    <nav class="navbar navbar-default navbar-fixed-top">
+        <div class="container-fluid">
+            <div class="navbar-header">
+            </div>
+
+            <ul class="nav navbar-nav navbar-right">
+                <li class="dropdown text-right">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                        <i class="glyphicon glyphicon-user"></i>&nbsp;
+                        @Session["Username"] <span class="caret"></span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        @*<li><a href="#">Action</a></li>
+                            <li><a href="#">Another action</a></li>
+                            <li><a href="@Url.Action("Index", "UbahPassword")">Ubah Password</a></li>
+                            <li role="separator" class="divider"></li>*@
+                        <li><a href="@Url.Action("AdminLogout", "Auth")">Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div>
+        <div id="Layoutmenu">
+            <div class="row">
+                <div class="navmenu navmenu-default navmenu-fixed-left valign-top offcanvas-sm sidebar-left" id="sidebar-left">
+                    <div class="brand-image text-center">
+                        <img src="~/Content/Images/ikatan-akuntansi-indonesia.png" width="100" />
+                        <br />
+                        <h3 class="brand-title">Sertifikasi</h3>
+                    </div>
+                    <div class="brand-cover"></div>
+                    <ul>
+                        <li class="link">
+                            <a href="@Url.Action("Admin", "Home")">
+                                <span class="fa fa-dashboard" aria-hidden="false"></span>
+                                <span class="sidebarHitamTexts"> Dashboard </span>
+                            </a>
+                        </li>
+                        <li class="link">
+                            <a href="#collapse-5" data-toggle="collapse" aria-controls="collapseTest" class="dropdown-submenu">
+                                <span class="fa fa-file" aria-hidden="false"></span>
+                                <span class="sidebarHitamTexts"> Soal <i class="fa fa-caret-down"></i></span>
+                            </a>
+                            <ul id="collapse-5" class="collapse collapseable">
+                                <li class="link">
+                                    <a href="@Url.Action("Index", "CaseMaking")">
+                                        <span class="sidebarHitamTexts"> Pembuat Soal dan Reviewer </span>
+                                    </a>
+                                </li>
+                                <li class="link">
+                                    <a href="@Url.Action("Index", "CaseSetting")">
+                                        <span class="sidebarHitamTexts"> Pengaturan Soal  </span>
+                                    </a>
+                                </li>
+                                <li class="link">
+                                    <a href="@Url.Action("Index", "Case")">
+                                        <span class="sidebarHitamTexts"> Pengaturan Kadaluarsa Soal  </span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="link">
+                            <a href="#collapse-1" data-toggle="collapse" aria-controls="collapseTest" class="dropdown-submenu">
+                                <span class="fa fa-file" aria-hidden="false"></span>
+                                <span class="sidebarHitamTexts"> Ujian <i class="fa fa-caret-down"></i></span>
+                            </a>
+                            <ul id="collapse-1" class="collapse collapseable">
+                                <li class="link">
+                                    <a href="@Url.Action("Index", "ExamSchedule")">
+                                        <span class="sidebarHitamTexts"> Setting Jadwal </span>
+                                    </a>
+                                </li>
+                                <li class="link">
+                                    <a href="@Url.Action("Generate", "Marking")">
+                                        <span class="sidebarHitamTexts"> Generate Korektor </span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="link">
+                            <a href="#collapse-6" data-toggle="collapse" aria-controls="collapseTest" class="dropdown-submenu">
+                                <span class="fa fa-file" aria-hidden="false"></span>
+                                <span class="sidebarHitamTexts"> Verifikasi Ujian <i class="fa fa-caret-down"></i></span>
+                            </a>
+                            <ul id="collapse-6" class="collapse collapseable">
+                                <li class="link">
+                                    <a href="@Url.Action("Verification", "Document")">
+                                        <span class="sidebarHitamTexts"> Verifikasi Dokumen </span>
+                                    </a>
+                                </li>
+                                <li class="link">
+                                    <a href="@Url.Action("Verification", "ExamScheduleRegistration")">
+                                        <span class="sidebarHitamTexts"> Verifikasi Ujian </span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="link">
+                            <a href="#collapse-2" data-toggle="collapse" aria-controls="collapseTest" class="dropdown-submenu">
+                                <span class="fa fa-file" aria-hidden="false"></span>
+                                <span class="sidebarHitamTexts"> Master <i class="fa fa-caret-down"></i></span>
+                            </a>
+                            <ul id="collapse-2" class="collapse collapseable">
+                                <li class="link">
+                                    <a href="@Url.Action("Index", "Certification")">
+                                        <span class="sidebarHitamTexts"> Sertifikasi </span>
+                                    </a>
+                                </li>
+                                <li class="link">
+                                    <a href="@Url.Action("Index", "Syllabus")">
+                                        <span class="sidebarHitamTexts"> Silabus </span>
+                                    </a>
+                                </li>
+                                <li class="link">
+                                    <a href="@Url.Action("Index", "Period")">
+                                        <span class="sidebarHitamTexts"> Periode </span>
+                                    </a>
+                                </li>
+                                <li class="link">
+                                    <a href="#collaps-2" data-toggle="collapse" class="dropdown-subsubmenu" aria-controls="collapseTest">
+                                        <span class="sidebarHitamTexts"> Kepesertaan <i class="fa fa-caret-down"></i></span>
+                                    </a>
+                                    <ul id="collaps-2" class="collapse collapseable">
+                                        <li><a href="@Url.Action("Index", "MembershipType")">Jenis Kepesertaan</a></li>
+                                        <li><a href="@Url.Action("Index", "MembershipStatus")">Status Kepesertaan</a></li>
+                                    </ul>
+                                </li>
+                                <li class="link">
+                                    <a href="#collaps-3" data-toggle="collapse" class="dropdown-subsubmenu" aria-controls="collapseTest">
+                                        <span class="sidebarHitamTexts"> Pengguna <i class="fa fa-caret-down"></i></span>
+                                    </a>
+                                    <ul id="collaps-3" class="collapse collapseable">
+                                        <li><a href="@Url.Action("Index", "Tutor")">Tutor</a></li>
+                                        <li><a href="@Url.Action("Index", "Reviewer")">Reviewer</a></li>
+                                        <li><a href="@Url.Action("Index", "Member")">Peserta</a></li>
+                                    </ul>
+                                </li>
+                                <li class="link">
+                                    <a href="@Url.Action("Index", "DocumentType")">
+                                        <span class="sidebarHitamTexts"> Dokumen </span>
+                                    </a>
+                                </li>
+                                <li class="link">
+                                    <a href="@Url.Action("Index", "Region")">
+                                        <span class="sidebarHitamTexts"> Wilayah / Lokasi </span>
+                                    </a>
+                                </li>
+                                <li class="link">
+                                    <a href="@Url.Action("Index", "Cost")">
+                                        <span class="sidebarHitamTexts"> Biaya </span>
+                                    </a>
+                                </li>
+                                @*<li class="link">
+                    <a href="@Url.Action("Index", "TutorType")">
+                        <span class="sidebarHitamTexts"> Jenis Tutor </span>
+                    </a>
+                </li>*@
+                            </ul>
+                        </li>
+                        <li class="link">
+                            <a href="#collapse-3" data-toggle="collapse" aria-controls="collapseTest" class="dropdown-submenu">
+                                <span class="fa fa-file" aria-hidden="false"></span>
+                                <span class="sidebarHitamTexts"> Hasil Ujian <i class="fa fa-caret-down"></i></span>
+                            </a>
+                            <ul id="collapse-3" class="collapse collapseable">
+                                <li class="link">
+                                    <a href="@Url.Action("Approval", "ExamScore")">
+                                        <span class="sidebarHitamTexts"> Persetujuan Hasil Ujian </span>
+                                    </a>
+                                </li>
+                                <li class="link">
+                                    <a href="@Url.Action("Yudisium", "ExamScore")">
+                                        <span class="sidebarHitamTexts"> Yudisium </span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="link">
+                            <a href="#collapse-4" data-toggle="collapse" aria-controls="collapseTest" class="dropdown-submenu">
+                                <span class="fa fa-file" aria-hidden="false"></span>
+                                <span class="sidebarHitamTexts"> Tracking <i class="fa fa-caret-down"></i></span>
+                            </a>
+                            <ul id="collapse-4" class="collapse collapseable">
+                                <li class="link">
+                                    <a href="@Url.Action("Tracking", "Marking")">
+                                        <span class="sidebarHitamTexts"> Ujian dan Koreksi </span>
+                                    </a>
+                                </li>
+                                <li class="link">
+                                    <a href="@Url.Action("Tracking", "ExamReport")">
+                                        <span class="sidebarHitamTexts"> Pengawasan Ujian </span>
+                                    </a>
+                                </li>
+                                <li class="link">
+                                    <a href="@Url.Action("Tracking", "CaseMaking")">
+                                        <span class="sidebarHitamTexts"> Pembuatan Soal </span>
+                                    </a>
+                                </li>
+                                <li class="link">
+                                    <a href="@Url.Action("ReviewTracking", "CaseMaking")">
+                                        <span class="sidebarHitamTexts"> Review Soal </span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="link">
+                            <a href="@Url.Action("Index", "Email")">
+                                <span class="fa fa-dashboard" aria-hidden="false"></span>
+                                <span class="sidebarHitamTexts"> Template Email </span>
+                            </a>
+                        </li>
+                        <li class="link">
+                            <a href="@Url.Action("Management", "User")">
+                                <span class="fa fa-dashboard" aria-hidden="false"></span>
+                                <span class="sidebarHitamTexts"> Template Email </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="body-content" id="body-content">
+            <div class="breadcrumb-container">
+                <button data-toggle="offcanvas" data-recalc="false" data-target="#sidebar-left" data-canvas="#body-content" class="visible-xs offcanvas-toggle">
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </button>
+                <span>
+                    <a href="@Url.Action("Admin", "Home")">
+                        <i class="fa fa-home"></i> Home
+                    </a>
+                    @RenderSection("Breadcrumb", false)
+                </span>
+            </div>
+            <div class="content-container">
+                @RenderBody()
+            </div>
+            <footer>
+                <div class="text-right">
+                    Copyright &copy; Ikatan Akuntansi Indonesia 2016. All Rights Reserved.
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/sweetalert")
+    @Scripts.Render("~/bundles/growljs")
+    @Scripts.Render("~/BackEnd/bundles/afterscript")
+    @Scripts.Render("~/bundles/afterscriptDataTable")
+    @RenderSection("scripts", required: false)
+    <script src="~/Scripts/backend-script.js"></script>
+    <script src="~/Scripts/iai-lib.js"></script>
+</body>
+</html>

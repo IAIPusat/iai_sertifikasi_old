@@ -1,0 +1,31 @@
+﻿$(document).ready(function () {
+    $('.ck-editor').each((idx, elm) => {
+        CKEDITOR.replace(elm.id);
+    });
+    $('#btn-submit').on('click', function () {
+        var form = $('#form-review')[0];
+        var formData = new FormData(form);
+
+        formData.set('caseReview.Status', $('#form-review').find('input[type="radio"][name="Status"]:checked').attr('value').trim());
+        formData.set('caseReview.Review', $('<div />').text(CKEDITOR.instances['editor-review'].getData()).html());
+
+        var errors = validateCKEditor({}, form);
+
+        setErrorMsg(form, errors);
+
+        submit(errors, )
+        var request = new XMLHttpRequest();
+        request.open("POST", "/Case/Review");
+        request.send(formData);
+        request.onload = function () {
+            if (this.response == "success") {
+                window.location.href = "/CaseReview"
+            }
+            else
+                return false;
+        }
+    });
+    $('#view-history').on('click', function () {
+        $('#historyModal').modal();
+    });
+});

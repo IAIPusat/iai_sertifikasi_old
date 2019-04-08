@@ -1,0 +1,229 @@
+﻿@model IAICertification.ViewModels.Marking.DetailViewModel
+@{
+    ViewBag.Title = "Detail";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+    IAICertification.Models.User user = (IAICertification.Models.User)Session[IAICertification.Constants.Key.ADMIN];
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Detil Ujian dan Koreksi
+}
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">Detil Ujian dan Koreksi</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-lg-12">
+                    @using (Html.BeginForm("Detail", "ExamResult", FormMethod.Post, new { @class = "form-horizontal" }))
+                    {
+                        <div class="row u-next-toggle">
+                            <div class="col-lg-12">
+                                <table class="table table-bordered u-table-center">
+                                    <thead>
+                                        <tr>
+                                            <th>@Html.CheckBox("select-all")</th>
+                                            <th>No. Peserta Ujian</th>
+                                            <th>No. Anggota</th>
+                                            <th>Nama Anggota</th>
+                                            <th>Nama Korektor</th>
+                                            <th>Deadline</th>
+                                            <th>Nilai Total</th>
+                                            <th>Honor</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @{ int i = 0; }
+                                        @foreach (var item in Model.ExamCorrectors)
+            {
+                            <tr>
+                                <td>
+                                    @Html.Hidden("Ids[" + @i + "].Key", item.ExamScheduleRegistrationDetailId + "#" + item.CorrectorId)
+                                    @Html.CheckBox("Ids[" + @i + "].Value")
+                                </td>
+                                <td>@Model.GetExamMemberId(item.ExamScheduleRegistrationDetail.ExamScheduleRegistration.MemberId, item.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamSchedule.Course.CertificationId)</td>
+                                <td>
+                                    @Html.Hidden("EmailIAI", item.ExamScheduleRegistrationDetail.ExamScheduleRegistration.MemberId)
+                                    @Model.GetMember(item.ExamScheduleRegistrationDetail.ExamScheduleRegistration.MemberId).MemberId
+                                </td>
+                                <td>@Model.GetMember(item.ExamScheduleRegistrationDetail.ExamScheduleRegistration.MemberId).Name</td>
+                                <td>@item.User.Username</td>
+                                <td>@(item.Deadline.HasValue ? item.Deadline.Value.ToShortDateString() : "")</td>
+                                <td>
+                                    @(Model.GetScoreByCorrector(item.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamScheduleId, item.ExamScheduleRegistrationDetail.ExamScheduleRegistration.MemberId, item.CorrectorId) == -1 ?
+                                    "Belum Selesai" :
+                                    Model.GetScoreByCorrector(item.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamScheduleId, item.ExamScheduleRegistrationDetail.ExamScheduleRegistration.MemberId, item.CorrectorId).ToString())
+                                </td>
+                                <td>@Model.GetHonor(item.User, item.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamSchedule, item.ExamScheduleRegistrationDetail.ExamScheduleRegistration.MemberId)</td>
+                                <td>
+                                    <button type="button" class="btn btn-primary btnScore" schedule-id="@(item.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamScheduleId + "#" + item.CorrectorId)">Detil Nilai</button>
+                                </td>
+                            </tr>
+i++;
+}
+                                    </tbody>
+                                </table>
+
+                                @if (user.UserMenuAccesses.Where(x => x.MenuId == 1067 && x.AccessId == 3).Count() > 0)
+                                {
+                            <div class="form-group">
+                                <div class="col-lg-2">
+                                    <button type="button" class="btn btn-default btnDeadline">Ubah Deadline</button>
+                                </div>
+                            </div>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="row u-next-toggle">
+                            <div class="col-lg-offset-3 col-lg-6">
+                                <div class="form-group u-multiple">
+                                    @Html.Label("CorrectorId", "Korektor Id", new { @class = "col-lg-4 u-control-label" })
+                                    <div class="col-lg-8">
+                                        @Html.DropDownList("CorrectorId", new SelectList(Model.Correctors.ToList(), "Id", "Username"), "Pilih Korektor", new { @class = "form-control", @validationName = "Korektor" })
+                                        <span class="red-text" type="error-msg" for="CorrectorId"></span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.Label("Deadline", "Deadline", new { @class = "col-lg-4 u-control-label" })
+                                    <div class="col-md-8">
+                                        <div class="input-group date">
+                                            <input id="Deadline" name="Deadline" type="datetime" class="form-control" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                        <span class="red-text" type="error-msg" for="Deadline"></span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group u-multiple">
+                                    <div class="col-lg-offset-4 col-lg-8">
+                                        <button type="submit" class="btn btn-primary">Simpan</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="deadlineModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="exampleModalLabel">Ubah Deadline</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-horizontal">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                @Html.Label("CorrectorId", "Korektor Id", new { @class = "col-lg-4 u-control-label" })
+                                <div class="col-lg-8">
+                                    @Html.DropDownList("CorrectorId", new SelectList(Model.Correctors.ToList(), "Id", "Username"), "Pilih Korektor", new { @class = "form-control", @validationName = "Korektor" })
+                                    <span class="red-text" type="error-msg" for="CorrectorId"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.Label("Deadline", "Deadline", new { @class = "col-lg-4 u-control-label" })
+                                <div class="col-md-8">
+                                    <div class="input-group date">
+                                        <input id="Deadline" name="Deadline" type="datetime" class="form-control" />
+                                        <span class="input-group-addon">
+                                            <span class="glyphicon glyphicon-calendar"></span>
+                                        </span>
+                                    </div>
+                                    <span class="red-text" type="error-msg" for="Deadline"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Kembali</button>
+                <button type="button" class="btn btn-danger" btn-type="save">Simpan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="scoreModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="exampleModalLabel">Detil Nilai</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-horizontal">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                @Html.Label("ExamMemberId", "No. Peserta Ujian", new { @class = "col-lg-4 u-control-label" })
+                                <div class="col-lg-8">
+                                    @Html.TextBox("ExamMemberId", "", new { @class = "form-control", @disabled = "disabled" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.Label("MemberId", "No. Anggota", new { @class = "col-lg-4 u-control-label" })
+                                <div class="col-lg-8">
+                                    @Html.TextBox("MemberId", "", new { @class = "form-control", @disabled = "disabled" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.Label("MemberName", "Nama Anggota", new { @class = "col-lg-4 u-control-label" })
+                                <div class="col-lg-8">
+                                    @Html.TextBox("MemberName", "", new { @class = "form-control", @disabled = "disabled" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <table class="table" name="modalScoreTable" columns="0">
+                                <thead>
+                                    <tr>
+                                        <th>Komponen</th>
+                                        <th>Nilai</th>
+                                        <th>Bobot</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Kembali</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/Marking/tracking-detail-script.js"></script>
+}

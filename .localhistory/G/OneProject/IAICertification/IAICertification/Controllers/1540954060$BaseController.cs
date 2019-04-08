@@ -1,0 +1,67 @@
+﻿using IAICertification.Helpers;
+using IAICertification.Models;
+using IAICertification.Repositories;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+
+namespace IAICertification.Controllers
+{
+    public class BaseController : Controller
+    {
+        private ActivityLogRepository activityLogRepository;
+
+        protected JSONHelper jsonHelper;
+
+        public BaseController()
+        {
+            jsonHelper = JSONHelper.GetInstance();
+        }
+
+        // GET: Base
+        public virtual string JsonSerialize(object data)
+        {
+            return jsonHelper.Serialize(data);
+        }
+
+        public virtual ActionResult ResponseJson(string status, string message)
+        {
+            return Content(JsonSerialize(new
+            {
+                status,
+                message
+            }), "application/json");
+        }
+
+        public virtual ActionResult ResponseJson(string status, string message, string url)
+        {
+            return Content(JsonSerialize(new
+            {
+                status,
+                message = new
+                {
+                    message,
+                    url
+                }
+            }), "application/json");
+        }
+
+        public virtual void SaveLog()
+        {
+            ActivityLog log = new ActivityLog
+            {
+                ApplicationId = 0,
+                UserId = "",
+                Description = jsonHelper.Serialize(new
+                {
+                    Category = "Login",
+                    Message = "Member login",
+                    Timestamp = DateTime.Now.ToString()
+                })
+            };
+            activityLogRepository.Add(log);
+        }
+    }
+}

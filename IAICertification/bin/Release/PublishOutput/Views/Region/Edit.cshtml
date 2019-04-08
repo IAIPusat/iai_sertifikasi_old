@@ -1,0 +1,143 @@
+﻿@model IAICertification.ViewModels.Region.IndexViewModel
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Wilayah / Lokasi
+}
+
+<div class="content">
+        <div class="panel">
+            <div class="panel-header">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <h3 class="panel-title">Ubah Wilayah / Lokasi</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-body">
+                @foreach (var item in Model.Regions)
+    {
+        using (Html.BeginForm("Edit", "Region", FormMethod.Post, new { id = "form" }))
+        {
+            @Html.AntiForgeryToken();
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-2">
+                                @Html.Label("Region.Id", "Wilayah")
+                            </div>
+                            <div class="col-md-10">
+                                @Html.DropDownList("Region.Id", new SelectList(Model.Regions, "Id", "Name", item.Id), "Pilih Wilayah", new { @class = "form-control", @validationName = "Wilayah", @disabled = "disabled" })
+                                <span class="red-text" type="error-msg" for="Region.Id"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-2">
+                                @Html.Label("Region.TimeDiff", "Waktu")
+                            </div>
+                            <div class="col-md-10">
+                                @Html.TextBox("Region.TimeDiff", item.TimeDiff, new { @class = "form-control", @type = "number", @validationName = "Waktu", @step = ".01" })
+                                <span class="red-text" type="error-msg" for="Region.TimeDiff"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <ul class="nav nav-tabs">
+                    <li class="active"><a to="#location">Lokasi</a></li>
+                </ul>
+            </div>
+
+            <div name="location" class="u-panel">
+                <div class="row">
+                    <div class="col-lg-3">
+                        <div class="form-group">
+                            @Html.Label("location", "Lokasi", new { @class = "control-label" })
+                            @Html.TextBox("locationTxt", "", new { @class = "form-control", @validationName = "Lokasi", @table = "locationTable" })
+                            <span class="red-text" type="error-msg" for="locationTxt"></span>
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <div class="form-group">
+                            @Html.Label("ip", "IP Address", new { @class = "control-label" })
+                            @Html.TextBox("ipTxt", "", new { @class = "form-control", @validationName = "Ip Address" })
+                            <span class="red-text" type="error-msg" for="ipTxt"></span>
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <div class="form-group">
+                            @Html.Label("desc", "Keterangan", new { @class = "control-label" })
+                            @Html.TextBox("descTxt", "", new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <div class="form-group">
+                            <label class="control-label"></label>
+                            <button type="button" class="form-control btn btn-danger" btn-type="save">Simpan</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <table class="table must-exists" name="locationTable" validationName="Lokasi">
+                            <thead>
+                                <tr>
+                                    <th>Lokasi</th>
+                                    <th>IP Address</th>
+                                    <th>Keterangan</th>
+                                    <th>Hapus</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var loc in item.Locations)
+                    {
+                        <tr>
+                            <td>
+                                <input type="hidden" value="@loc.Id" />
+                                <span>@loc.Name</span>
+                            </td>
+                            <td>@(loc.IpAddress ?? "")</td>
+                            <td>@(loc.Description ?? "")</td>
+                            <td>
+                                <div class="btn-group">
+                                    <i class="btn fa fa-edit"></i>
+                                    <i class="btn fa fa-trash"></i>
+                                </div>
+                            </td>
+                        </tr>
+        }
+                            </tbody>
+                        </table>
+                        <span class="red-text" type="error-msg" for="locationTable"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-button-group">
+                <button type="submit" class="btn btn-danger">Simpan</button>
+                <button type="button" class="btn btn-default" btn-type="back">Kembali</button>
+            </div>
+}
+            <hr />
+}
+            </div>
+        </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/Region/script.js"></script>
+    <script src="~/Scripts/Region/edit-script.js"></script>
+}

@@ -1,0 +1,151 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>IAI Lounge - IAI Global</title>
+
+    <link href='https://fonts.googleapis.com/css?family=Roboto:400,100,100italic,300,300italic,400italic,500,500italic,700,700italic,900,900italic&subset=latin,latin-ext' rel='stylesheet' type='text/css'>
+    @Styles.Render("~/Content/homestyle")
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div id="load"></div>
+    </div>
+
+    <nav class="navbar navbar-custom navbar-fixed-top" role="navigation">
+        <div class="container">
+
+            <!-- Collect the nav links, forms, and other content for toggling -->
+            <div class="collapse navbar-collapse navbar-left navbar-main-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="active"><a href="#intro">Home</a></li>
+                    <li><a href="#about">Menjadi Anggota IAI</a></li>
+                    <li><a href="#service">Chartered Accountants</a></li>
+                    <li><a href="#about">Registrasi Ulang</a></li>
+                    <li><a href="#service">Prosedur Pendaftaran</a></li>
+                    <li><a href="#contact">Video Tutorial</a></li>
+                </ul>
+            </div>
+            <!-- /.navbar-collapse -->
+
+            <div class="navbar-header page-scroll navbar-right">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-main-collapse">
+                    <i class="fa fa-bars"></i>
+                </button>
+                <a class="navbar-brand" href="index.html">
+                    <a href="#"><img class="logo-home" src="~/Content/Images/ikatan-akuntansi-indonesia-full.png" alt="" /></a>
+                </a>
+            </div>
+        </div>
+        <!-- /.container -->
+    </nav>
+
+    <!-- Section: intro -->
+
+    <div tabindex="-1" id="modal-container" class="modal fade" role="dialog">
+
+    </div>
+
+    <section id="intro" class="intro">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 pull-right">
+                    <form class="slogan" action="@Url.Action("Login", "Auth")" method="post">
+                        <h2>IAI LOUNGE</h2>
+                        <h4>Selamat datang di halaman Portal website IAI Lounge. Di website ini Anda dapat mendaftarkan diri, mengikuti kegiatan-kegiatan training (PPL) yang ditawarkan dan juga melaporkan serta memonitor kegiatan-kegiatan PPL yang pernah Anda ikuti.</h4>
+
+                        <h5 class="authGuide">Belum pernah mendaftar?&nbsp;<a href="#">Daftar disini</a></h5>
+                        <input type="hidden" name="Role" value="@Session["Admin Type"]" />
+                        <div class="boxUsername pull-right col-lg-7 boxUsernameNotif">
+                            <i class="fa fa-user authIcon"> </i><span class="authLine">|</span>
+                            @Html.TextBox("Email", null, new { @class = "loginUsername", @placeholder = "Email" })
+                        </div>
+                        <div class="boxUsername pull-right col-lg-7 boxPasswordNotif">
+                            <span class="fa fa-gear authIcon"></span><span class="authLine">|</span>
+                            @Html.Password("Password", null, new { @class = "loginUsername", @placeholder = "Password" })
+                        </div>
+
+                        <div class="col-lg-7 loginError pull-right animated hidden" id="loginError">
+                            <i class="fa fa-exclamation-triangle" aria-hidden="true"></i> <span>Username atau Password salah</span> 
+                        </div>
+
+                        <div class="col-lg-12 submitRow">
+                            <button type="submit" class="btn btn-default btn-sm authSubmit">Login</button>
+                            @*<h5 class="authGuide guide2">Lupa Password?&nbsp;<a href="#" id="linkForgotPassword">Klik disini</a></h5>*@
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="footerText">
+        © IAI Global 2016.
+    </div>
+
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/sweetalert")
+    @if (TempData["ListAlert"] != null)
+    {
+        @Html.Partial("_AlertMessage", TempData["ListAlert"])
+    }
+    <script>
+        jQuery(window).load(function () {
+            jQuery("#preloader").delay(100).fadeOut("slow");
+            jQuery("#load").delay(100).fadeOut("slow");
+
+        });
+
+        $(document).ready(function () {
+            $('#loginError').click(function () {
+                $('#loginError').addClass('fadeOutUp');
+                setTimeout(function () {
+                    $('#loginError').css('display', 'none');
+                }, 500);
+            });
+
+        });
+
+
+        $(document).ready(function () {
+            $('#linkForgotPassword').click(function () {
+                $("#modal-container").load("/Auth/_ModalForgotPassword", function () {
+
+                    $("#modal-container").modal('show');
+                });
+            });
+        });
+    </script>
+    @if (ViewBag.ErrorMessage != "")
+    {
+        <script>
+            setTimeout(function () {
+                $('#loginError').css('display', 'block');
+            }, 500);
+        </script>
+    }
+    else
+    {
+        <script>
+                $('#loginError').css('display', 'none');
+        </script>
+    }
+    <script src="~/Scripts/Auth/login-script.js"></script>
+</body>
+
+</html> 

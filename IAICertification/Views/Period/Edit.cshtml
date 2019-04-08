@@ -1,0 +1,118 @@
+﻿@model IAICertification.ViewModels.Period.IndexViewModel
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Periode
+}
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">Edit Periode</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            @foreach (var item in Model.Periods)
+    {
+        using (Html.BeginForm("Edit", "Period", FormMethod.Post, new { id = "form" }))
+        {
+            @Html.AntiForgeryToken();
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-2">
+                            @Html.Hidden("Id", item.Id)
+                            @Html.Label("Name", "Nama")
+                        </div>
+                        <div class="col-md-10">
+                            @Html.TextBox("Name", item.Name, new { @class = "form-control", @validationName = "Nama" })
+                            <span class="red-text" type="error-msg" for="Name"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-2">
+                            @Html.Label("StartDate", "Tanggal Mulai Efektif")
+                        </div>
+                        <div class="col-md-10">
+                            <div class="input-group date">
+                                <input id="StartDate" name="StartDate" value="@item.StartDate.ToShortDateString()" type="datetime" class="form-control" validationName="Tanggal mulai efektif" compare="EndDate" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                            <span class="red-text" type="error-msg" for="StartDate"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-2">
+                            @Html.Label("EndDate", "Tanggal Akhir Efektif")
+                        </div>
+                        <div class="col-md-10">
+                            <div class="input-group date">
+                                <input id="EndDate" name="EndDate" value="@item.EndDate.ToShortDateString()" type="datetime" class="form-control" validationName="Tanggal akhir efektif" compare="StartDate" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                            <span class="red-text" type="error-msg" for="EndDate"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-2">
+                            @Html.Label("CertificationId", "Sertifikasi")
+                        </div>
+                        <div class="col-md-10">
+                            @Html.DropDownList("CertificationId", new SelectList(Model.Certifications, "Id", "Name", item.CertificationId), "Pilih Sertifikasi", new { @class = "form-control", @validationName = "Sertifikasi" })
+                            <span class="red-text" type="error-msg" for="CertificationId"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-2">
+                            @Html.Label("Description", "Keterangan")
+                        </div>
+                        <div class="col-md-10">
+                            @Html.TextArea("Description", item.Description, new { @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-button-group">
+                    <button type="submit" class="btn btn-danger">Simpan</button>
+                    <button type="button" class="btn btn-default" btn-type="back">Kembali</button>
+                </div>
+            </div>
+        </div>
+}
+        <hr />
+}
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/Period/script.js"></script>
+    <script src="~/Scripts/Period/edit-script.js"></script>
+}
+

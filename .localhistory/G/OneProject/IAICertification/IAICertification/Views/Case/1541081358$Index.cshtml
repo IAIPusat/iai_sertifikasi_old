@@ -1,0 +1,146 @@
+﻿@model IAICertification.ViewModels.Case.IndexViewModel
+@using IAICertification.Extensions
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Soal dan Daluarsa
+}
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-xs-12">
+                    <h3 class="panel-title">Soal dan Daluarsa Soal</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            @using (Html.BeginForm("SearchCase", "Case", FormMethod.Post, new { @id = "form", @class = "form-horizontal" }))
+            {
+                <div class="row u-next-toggle">
+                    @Html.Hidden("DisplayHistory", Model.DisplayHistory)
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            @Html.Label("Certification", "Sertifikasi", new { @class = "col-lg-4 u-control-label" })
+                            <div class="col-lg-8">
+                                @Html.DropDownList("CertificationId", new SelectList(Model.Certifications, "Id", "Name", TempData["Certification"]), "Semua", new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("Course", "Subjek Ujian", new { @class = "col-lg-4 u-control-label" })
+                            <div class="col-lg-8">
+                                @Html.DropDownList("CourseId", new SelectList(new List<string>(), "Id", "Name", TempData["Course"]), "Semua", new { @class = "form-control", @value = TempData["Course"] })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-lg-12">
+                                <button type="submit" class="btn btn-default u-next-toggle-btn">Cari</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            @Html.Label("CaseRole", "Tipe Soal", new { @class = "col-lg-4 u-control-label" })
+                            <div class="col-lg-8">
+                                @Html.DropDownList("CaseRoleId", new SelectList(Model.CaseRoles, "Id", "Name", TempData["CaseRole"]), "Semua", new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("CaseType", "Jenis Soal", new { @class = "col-lg-4 u-control-label" })
+                            <div class="col-lg-8">
+                                @Html.DropDownList("CaseTypeId", new SelectList(Model.CaseTypes, "Id", "Name", TempData["CaseType"]), "Semua", new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <div class="row">
+                <div class="col-xs-12">
+                    @Html.Hidden("displayHistory", @Model.DisplayHistory)
+                    <button class="btn btn-primary pull-right" id="btnShowHistory">@(Model.DisplayHistory == "display" ? "Sembunyikan Histori" : "Tampilkan Histori")</button>
+                    <br /><br />
+                </div>
+            </div>
+
+            <div class="row">
+                @using (Html.BeginForm("Index", "Case", FormMethod.Post, new { id = "form" }))
+                {
+                    <div class="col-xs-12">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>@Html.CheckBox("select-all")</th>
+                                    <th>Sertifikasi</th>
+                                    <th>Subjek Ujian</th>
+                                    <th>Tipe Soal</th>
+                                    <th>Jenis Soal</th>
+                                    <th>Tingkat Kesulitan</th>
+                                    <th>Jumlah Soal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{int i = 0;}
+                                @foreach (var item in Model.CaseHeaders.SelectMany(x => x.CaseMakerDetails).SelectMany(x => x.Cases)
+                                                    .Select(x => new
+                                                    {
+                                                        Certification = x.CaseMakerDetail.CaseMaking.Course.Certification,
+                                                        Course = x.CaseMakerDetail.CaseMaking.Course,
+                                                        CaseRole = x.CaseMakerDetail.CaseMaking.CaseRole,
+                                                        CaseType = x.CaseMakerDetail.CaseMaking.CaseType,
+                                                        CaseDifficulty = x.CaseDifficulty,
+                                                    })
+                                                    .Distinct().ToList())
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.Hidden("Ids[" + @i + "].Key", item.Course.Id + "#" + item.CaseRole.Id + "#" + item.CaseType.Id + "#" + item.CaseDifficulty.Id)
+                                            @Html.CheckBox("Ids[" + @i + "].Value")
+                                        </td>
+                                        <td>@item.Certification.Name</td>
+                                        <td>@item.Course.Name</td>
+                                        <td>@item.CaseRole.Name</td>
+                                        <td>@item.CaseType.Name</td>
+                                        <td>@item.CaseDifficulty.Name</td>
+                                        <td>
+                                            @(Model.CaseHeaders.SelectMany(x => x.CaseMakerDetails).SelectMany(x => x.Cases)
+                                                        .Where(x => x.CaseMakerDetail.CaseMaking.Course.Certification.Id == item.Certification.Id
+                                                            && x.CaseMakerDetail.CaseMaking.CourseId == item.Course.Id
+                                                            && x.CaseMakerDetail.CaseMaking.CaseRoleId == item.CaseRole.Id
+                                                            && x.CaseMakerDetail.CaseMaking.CaseTypeId == item.CaseType.Id
+                                                            && x.CaseDifficultyId == item.CaseDifficulty.Id
+                                                            && x.CaseReviews.Count() > 0
+                                                            && x.CaseStatus() == Enums.CaseStatusDesc.Diterima.ToString())
+                                                        .Where(x => Model.DisplayHistory == "display" ? true : (x.EfectiveStartDate <= DateTime.Now.Date
+                                                            && x.EfectiveEndDate >= DateTime.Now.Date
+                                                            && x.ExpiredDate >= DateTime.Now.Date)).Count())
+                                        </td>
+                                    </tr>
+                                    i++;
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+
+            <div class="row">
+                <div class="col-xs-12">
+                    <button class="btn btn-danger" id="btnAturSoal">
+                        <i class="fa fa-plus" aria-hidden="true"></i> Atur Soal
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/Case/index-script.js"></script>
+}

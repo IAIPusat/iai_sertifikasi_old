@@ -1,0 +1,95 @@
+﻿@model IAICertification.ViewModels.ExamSchedule.DetailViewModel
+
+@{
+    ViewBag.Title = "Lihat Peserta";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Lihat Peserta
+}
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">Lihat Peserta</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            <div>
+                <ul class="nav nav-tabs">
+                    @for (int i = 0; i < Model.ExamSchedule.ExamScheduleLocations.Count(); i++)
+                    {
+                        <li class="@(i == 0 ? "active" : "")"><a to="@Model.ExamSchedule.ExamScheduleLocations.ElementAt(i).LocationId">@Model.ExamSchedule.ExamScheduleLocations.ElementAt(i).Location.Name</a></li>
+                    }
+                </ul>
+                <hr />
+                <div id="panels">
+                    @foreach (var item in Model.ExamSchedule.ExamScheduleLocations)
+                    {
+                        <div name="@item.LocationId" class="u-panel @(item.Id == Model.ExamSchedule.ExamScheduleLocations.First().Id ? "" : "hidden")">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <table class="table group">
+                                        <thead>
+                                            <tr>
+                                                <th>@Html.CheckBox("select-all")</th>
+                                                <th>Nomor Peserta Ujian</th>
+                                                <th>Nama Peserta</th>
+                                                <th>Email Peserta</th>
+                                                <th>Tambahan Waktu</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var j in item.ExamScheduleRegistrationDetails)
+                                            {
+                                                <tr>
+                                                    <td>
+                                                        @Html.Hidden("DetailId", j.Id)
+                                                        @Html.CheckBox("select")
+                                                    </td>
+                                                    <td>@Model.GetExamMemberId(j.ExamScheduleRegistration.MemberId, j.ExamScheduleLocation.ExamSchedule.Course.CertificationId)</td>
+                                                    <td>@Model.GetMember(j.ExamScheduleRegistration.MemberId).Name</td>
+                                                    <td>@j.ExamScheduleRegistration.MemberId</td>
+                                                    <td>@(j.TimeExtensions.Count > 0 ? j.TimeExtensions.FirstOrDefault().ExtendTime : 0) Menit</td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                    <span class="red-text" type="error-msg" for="locationTable"></span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <hr />
+            <div>
+                @using (Html.BeginForm("Detail", "ExamSchedule", FormMethod.Post, new { @class = "form-horizontal col-lg-6 col-lg-offset-3" }))
+                {
+                    <div class="form-group">
+                        @Html.Label("ExtendTime", "Tambahan Waktu Ujian", new { @class = "col-lg-4 u-control-label" })
+                        <div class="col-lg-8">
+                            @Html.TextBox("ExtendTime", "", new { @type = "number", @min = 1, , @compare = "1", @class = "form-control", @validationName = "Tambahn waktu ujian" })
+                            <span class="red-text" type="error-msg" for="ExtendTime"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-lg-8 col-lg-offset-4">
+                            <button type="submit" class="btn btn-primary">Simpan</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/ExamSchedule/detail-script.js"></script>
+}

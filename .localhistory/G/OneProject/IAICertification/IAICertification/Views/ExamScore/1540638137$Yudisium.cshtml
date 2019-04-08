@@ -1,0 +1,156 @@
+﻿@model IAICertification.ViewModels.ExamScore.YudisiumViewModel
+
+@{
+    ViewBag.Title = "Yudisium";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Yudisium
+}
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">Yudisium</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-lg-12">
+                    @using (Html.BeginForm("SearchYudisium", "ExamScore", FormMethod.Post, new { @class = "form-horizontal" }))
+                    {
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    @Html.Label("Certification", "Sertifikasi", new { @class = "col-lg-3 u-control-label" })
+                                    <div class="col-lg-9">
+                                        @Html.DropDownList("CertificationId", new SelectList(Model.Certifications, "Id", "Name", TempData["Certification"]), "Semua", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-lg-12">
+                                        <button type="submit" class="btn btn-default u-next-toggle-btn">Cari</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    @Html.Label("Status", "Status", new { @class = "col-lg-3 u-control-label" })
+                                    <div class="col-lg-9">
+                                        @Html.DropDownList("StatusId", new SelectList(Model.Statuses, "Key", "Value", TempData["Status"]), "Semua", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (Model.ExamScheduleRegistrationDetails != null)
+                    {
+                        using (Html.BeginForm("Yudisium", "ExamResult", FormMethod.Post, new { @class = "form-horizontal", @name = "approval" }))
+                        {
+                            <div class="row u-next-toggle">
+                                <div class="col-lg-12">
+                                    <table class="table table-bordered u-table-center">
+                                        <thead>
+                                            <tr>
+                                                <th>@Html.CheckBox("select-all")</th>
+                                                <th>No. Peserta Ujian</th>
+                                                <th>No. Anggota</th>
+                                                <th>Nama Anggota</th>
+                                                <th>Subjek Ujian</th>
+                                                <th>Status Kepesertaan</th>
+                                                <th>Status</th>
+                                                <th>Tanggal</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @{ int i = 0; }
+                                            @foreach (var item in Model.ExamScheduleRegistrationDetails)
+                                            {
+                                            <tr>
+                                                <td>
+                                                    @Html.Hidden("Ids[" + @i + "].Key", item.Id)
+                                                    @Html.CheckBox("Ids[" + @i + "].Value")
+                                                </td>
+                                                <td>@Model.GetExamMemberId(item.ExamScheduleRegistration.MemberId, item.ExamScheduleLocation.ExamSchedule.Course.CertificationId)</td>
+                                                <td>@Model.GetMember(item.ExamScheduleRegistration.MemberId).MemberId</td>
+                                                <td>@Model.GetMember(item.ExamScheduleRegistration.MemberId).Name</td>
+                                                <td>@item.ExamScheduleLocation.ExamSchedule.Course.Name</td>
+                                                <td>
+                                                    @Model.GetMembershipStatus(Model.ExamScheduleRegistrationDetails
+                                                          .Where(x => x.ExamScheduleLocation.ExamSchedule.CourseId == item.ExamScheduleLocation.ExamSchedule.CourseId && x.ExamScheduleRegistration.MemberId == item.ExamScheduleRegistration.MemberId).ToList()
+                                                          .FindIndex(x => x.Id == item.Id))
+                                                </td>
+                                                <td>@Model.GetStatus(item.Id)</td>
+                                                <td>@Model.GetYudisiumDate(item.Id)</td>
+                                            </tr>
+                                                i++;
+                                            }
+                                        </tbody>
+                                    </table>
+
+                                    <div class="form-group">
+                                        <div class="col-lg-2">
+                                            <button type="button" class="btn btn-default u-next-toggle-btn">Lanjutkan</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row u-next-toggle" style="display: none">
+                                <div class="col-lg-offset-3 col-lg-6">
+                                    <div class="form-group">
+                                        @Html.Label("ExamMemberId", "No Peserta Ujian", new { @class = "col-lg-4 u-control-label" })
+                                        <div class="col-lg-8">
+                                            @Html.TextBox("ExamMemberId", null, new { @class = "form-control", @disabled = "true" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.Label("MemberId", "No Anggota", new { @class = "col-lg-4 u-control-label" })
+                                        <div class="col-lg-8">
+                                            @Html.TextBox("MemberId", null, new { @class = "form-control", @disabled = "true" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.Label("MemberName", "Nama Anggota", new { @class = "col-lg-4 u-control-label" })
+                                        <div class="col-lg-8">
+                                            @Html.TextBox("MemberName", null, new { @class = "form-control", @disabled = "true" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group u-multiple">
+                                        @Html.Label("Status", "Status", new { @class = "col-lg-4 u-control-label" })
+                                        <div class="col-lg-8">
+                                            @Html.DropDownList("Status", new SelectList(Model.Statuses, "Key", "Value"), "Semua", new { @class = "form-control" })
+                                            <span class="red-text" type="error-msg" for="Status"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group u-multiple">
+                                        <div class="col-lg-offset-4 col-lg-8">
+                                            <button type="submit" class="btn btn-primary">Simpan</button>
+                                            <button type="button" class="btn btn-default" btn-type="back">Kembali</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/ExamScore/yudisium-script.js"></script>
+}

@@ -1,0 +1,148 @@
+﻿@model IAICertification.ViewModels.ExamReport.TrackingViewModel
+@using IAICertification.Extensions
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Tracking Pengawasan Ujian
+}
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">Tracking Pengawasan Ujian</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-lg-12">
+                    @using (Html.BeginForm("Tracking", "ExamReport", FormMethod.Post, new { @class = "form-horizontal" }))
+                    {
+                        <div class="row u-next-toggle">
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    @Html.Label("Certification", "Sertifikasi", new { @class = "col-lg-4 u-control-label" })
+                                    <div class="col-lg-8">
+                                        @Html.DropDownList("CertificationId", new SelectList(Model.Certifications, "Id", "Name", TempData["Certification"]), "Semua", new { @class = "form-control", @value = TempData["Certification"] })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.Label("Status", "Periode", new { @class = "col-lg-4 u-control-label" })
+                                    <div class="col-lg-8">
+                                        @Html.DropDownList("PeriodId", new SelectList(new List<string>(), "Id", "Name", TempData["Period"]), "Semua", new { @class = "form-control", @value = TempData["Period"] })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-lg-12">
+                                        <button type="submit" class="btn btn-default u-next-toggle-btn">Cari</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    @Html.Label("Course", "Subjek Ujian", new { @class = "col-lg-4 u-control-label" })
+                                    <div class="col-lg-8">
+                                        @Html.DropDownList("CourseId", new SelectList(new List<string>(), "Id", "Name", TempData["Course"]), "Semua", new { @class = "form-control", @value = TempData["Course"] })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.Label("StartDate", "Dari Tanggal", new { @class = "col-lg-4 u-control-label" })
+                                    <div class="col-lg-8">
+                                        <div class="input-group date">
+                                            <input id="StartDate" name="StartDate" value="@TempData["StartDate"]" type="datetime" class="form-control" validationName="Dari Tanggal" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                        <span class="red-text" type="error-msg" for="StartDate"></span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.Label("EndDate", "Sampai Tanggal", new { @class = "col-lg-4 u-control-label" })
+                                    <div class="col-lg-8">
+                                        <div class="input-group date">
+                                            <input id="EndDate" name="EndDate" value="@TempData["EndDate"]" type="datetime" class="form-control" validationName="Sampai Tanggal" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                        <span class="red-text" type="error-msg" for="EndDate"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (Model.ExamSchedules != null)
+                    {
+                        <div class="row u-next-toggle">
+                            <div class="col-lg-12">
+                                <table class="table table-bordered u-table-center">
+                                    <thead>
+                                        <tr>
+                                            <th>Sertifikasi</th>
+                                            <th>Subjek Ujian</th>
+                                            <th>Tanggal Ujian</th>
+                                            <th>Waktu Ujian</th>
+                                            <th>Peserta Hadir</th>
+                                            <th>Peserta Tidak Hadir</th>
+                                            <th>Berita Acara</th>
+                                            <th>Unduh Peserta</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.ExamSchedules)
+                                        {
+                                            <tr>
+                                                <td>@item.Course.Certification.Name</td>
+                                                <td>@item.Course.Name</td>
+                                                <td>@item.ExamDate.ToShortDateString()</td>
+                                                <td>@item.StartTime.ToTime() - @item.EndTime.ToTime()</td>
+                                                <td>@item.ExamScheduleLocations.Sum(x => x.ExamScheduleRegistrationDetails.Count())</td>
+                                                <td>@item.ExamScheduleLocations.Sum(x => x.ExamScheduleRegistrationDetails.Select(y => y.ExamLogs.Where(z => z.StatusId == (int)Enums.ExamLogStatusDesc.Introduction)).Count())</td>
+                                                <td>
+                                                    @foreach (var item1 in item.ExamScheduleLocations)
+                                                    {
+                                                        <div>@item1.Location.Name</div>
+                                                        foreach (var item2 in item1.ExamScheduleLocationInvigilators)
+                                                        {
+                                                            <span>@item2.User.Username: @Model.GetReport(item2.UserId, item2.ExamScheduleLocationId)</span> <br />
+                                                        }
+                                                    }
+                                                </td>
+                                                <td><a href="#" class="btn btn-primary">Unduh</a></td>
+                                                <td>@(item.ExamScheduleLocations.SelectMany(x => x.ExamScheduleLocationInvigilators).Count() > @item.ExamScheduleLocations.SelectMany(x => x.ExamScheduleLocationInvigilators).Where(x => x.ExamReport != null).Count() ? "Belum Selesai" : "Selesai")</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12" style="margin-top: 20px;">
+                                    <button type="button" id="btn-download" hideCols="7,9" class="btn btn-default">Download</button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/1.3.8/FileSaver.min.js"></script>
+    <script src="~/Scripts/General/tracking-script.js"></script>
+    <script src="~/Scripts/ExamReport/tracking-script.js"></script>
+}

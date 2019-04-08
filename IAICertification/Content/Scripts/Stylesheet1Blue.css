@@ -1,0 +1,827 @@
+﻿@import url(https://fonts.googleapis.com/css?family=Open+Sans);
+body{
+
+    
+    overflow-y : scroll !important;
+    overflow-x : hidden !important;
+}
+
+.reset-this {
+    animation : none;
+    animation-delay : 0;
+    animation-direction : normal;
+    animation-duration : 0;
+    animation-fill-mode : none;
+    animation-iteration-count : 1;
+    animation-name : none;
+    animation-play-state : running;
+    animation-timing-function : ease;
+    backface-visibility : visible;
+    background : 0;
+    background-attachment : scroll;
+    background-clip : border-box;
+    background-color : transparent;
+    background-image : none;
+    background-origin : padding-box;
+    background-position : 0 0;
+    background-position-x : 0;
+    background-position-y : 0;
+    background-repeat : repeat;
+    background-size : auto auto;
+    border : 0;
+    border-style : none;
+    border-width : medium;
+    border-color : inherit;
+    border-bottom : 0;
+    border-bottom-color : inherit;
+    border-bottom-left-radius : 0;
+    border-bottom-right-radius : 0;
+    border-bottom-style : none;
+    border-bottom-width : medium;
+    border-collapse : separate;
+    border-image : none;
+    border-left : 0;
+    border-left-color : inherit;
+    border-left-style : none;
+    border-left-width : medium;
+    border-radius : 0;
+    border-right : 0;
+    border-right-color : inherit;
+    border-right-style : none;
+    border-right-width : medium;
+    border-spacing : 0;
+    border-top : 0;
+    border-top-color : inherit;
+    border-top-left-radius : 0;
+    border-top-right-radius : 0;
+    border-top-style : none;
+    border-top-width : medium;
+    bottom : auto;
+    box-shadow : none;
+    box-sizing : content-box;
+    caption-side : top;
+    clear : none;
+    clip : auto;
+    color : inherit;
+    columns : auto;
+    column-count : auto;
+    column-fill : balance;
+    column-gap : normal;
+    column-rule : medium none currentColor;
+    column-rule-color : currentColor;
+    column-rule-style : none;
+    column-rule-width : none;
+    column-span : 1;
+    column-width : auto;
+    content : normal;
+    counter-increment : none;
+    counter-reset : none;
+    cursor : auto;
+    direction : ltr;
+    display : inline;
+    empty-cells : show;
+    float : none;
+    font : normal;
+    font-family : inherit;
+    font-size : medium;
+    font-style : normal;
+    font-variant : normal;
+    font-weight : normal;
+    height : auto;
+    hyphens : none;
+    left : auto;
+    letter-spacing : normal;
+    line-height : normal;
+    list-style : none;
+    list-style-image : none;
+    list-style-position : outside;
+    list-style-type : disc;
+    margin : 0;
+    margin-bottom : 0;
+    margin-left : 0;
+    margin-right : 0;
+    margin-top : 0;
+    max-height : none;
+    max-width : none;
+    min-height : 0;
+    min-width : 0;
+    opacity : 1;
+    orphans : 0;
+    outline : 0;
+    outline-color : invert;
+    outline-style : none;
+    outline-width : medium;
+    overflow : visible;
+    overflow-x : visible;
+    overflow-y : visible;
+    padding : 0;
+    padding-bottom : 0;
+    padding-left : 0;
+    padding-right : 0;
+    padding-top : 0;
+    page-break-after : auto;
+    page-break-before : auto;
+    page-break-inside : auto;
+    perspective : none;
+    perspective-origin : 50% 50%;
+    position : static;
+    /* May need to alter quotes for different locales (e.g fr) */
+    quotes : '\201C' '\201D' '\2018' '\2019';
+    right : auto;
+    tab-size : 8;
+    table-layout : auto;
+    text-align : inherit;
+    text-align-last : auto;
+    text-decoration : none;
+    text-decoration-color : inherit;
+    text-decoration-line : none;
+    text-decoration-style : solid;
+    text-indent : 0;
+    text-shadow : none;
+    text-transform : none;
+    top : auto;
+    transform : none;
+    transform-style : flat;
+    transition : none;
+    transition-delay : 0s;
+    transition-duration : 0s;
+    transition-property : none;
+    transition-timing-function : ease;
+    unicode-bidi : normal;
+    vertical-align : baseline;
+    visibility : visible;
+    white-space : normal;
+    widows : 0;
+    width : auto;
+    word-spacing : normal;
+    z-index : auto;
+}
+
+
+
+html, body {
+    font-family: "Open Sans", sans-serif;
+    background-color: #f3f3f4;
+    color:#002a5b;
+    height: 100%;
+}
+
+.box {
+    border: 1px #002a5b dotted;
+}
+
+#left-side-menu {
+    background-color: #232529;
+    padding: 0px;
+    z-index : 4;
+    border : 0px;
+}
+
+#left-side-menu h1 {
+    color: #000000;
+    text-align:center;
+    margin: 15px 0px;
+    font-size: 25px;
+}
+
+/* Untuk styling ul*/
+#left-side-menu ul {
+    list-style:none;
+    padding:0px;
+    margin:0px;
+}
+
+/*Styling a*/
+#left-side-menu a {
+    padding: 12px 20px;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:13px;
+    color:#808080;
+    display: block;
+}
+
+#left-side-menu a:hover {
+    background-color:#002a5b;
+    border-left: 3px solid #ffffff;
+    color: white;
+    display:block;
+}
+
+/*    #100e0e   */
+#left-side-menu .active a {
+    background-color:#002a5b;
+    color: white;
+}
+
+/*Styling glyphicon*/
+#left-side-menu .glyphicon {
+    margin-right:7px;
+}
+
+#left-side-menu .collapseable li {
+    padding-left: 12px;
+    padding-bottom : 0px !important;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:13px;
+    color:white;
+    display: block;
+}
+
+#left-side-menu .collapseable a {
+    padding:0px 10px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-size:12px;
+    text-decoration:none;
+    display:block;
+    margin-left : 5px;
+}
+
+#left-side-menu .collapseable .active a {
+    color : white;
+}
+
+
+#left-side-menu .collapseable a:hover {
+    background-color : transparent;
+    border-left: none;
+}
+
+#left-side-menu .collapseable a:active {
+    background-color : transparent;
+    border-left: none;
+}
+
+#left-side-menu .collapseable {
+    background-color : #2f2b2b;
+    border-left: 3px solid #f3f3f4;
+}
+
+#left-side-menu .link > ul > li {
+    padding-bottom:10px;    
+}
+
+/* buat di dalem container, yg membungkus semua */
+.display-table {
+    display:table;
+    padding:0px;
+    height: 100%;
+    width:100%;
+}
+
+/* dalam div row*/
+.display-table-row {
+    display:table-row;
+    height: 100%;
+}
+
+
+/* buat di dalem div2 kecilnya */
+.display-table-cell {
+    display:table-cell;
+    float:none;
+    height: 100%;
+}
+
+/* buat supaya tulisannya ke atas, vertical align*/
+.valign-top {
+    vertical-align:top;
+}
+
+#navbar-header {
+    /*navbar nya warna merah*/
+    background-color: #3b4045;
+    border-bottom: 1px solid #e7eaec;
+    color : white;
+}
+
+#navbar-header #header-search-field{
+    border: none;
+    vertical-align: central;
+    background-color: #3b4045;
+    width: 300px;
+    outline: none;
+    padding-top:17px;
+    color : white;
+}
+
+#navbar-header ul {
+    margin: 0px;
+    padding: 0px;
+    list-style: none;
+    color:white;
+    color : white;
+}
+
+#navbar-header ul li {
+    float: left;
+    margin-left:15px;
+    padding:17px 0px;
+    color : white;
+}
+
+/*buat tulisan welcomenya ke geser ke kiri*/
+#navbar-header #welcome-text {
+    margin-right:20px;
+}
+
+#navbar-header glyphicon glyphicon-bell {
+    color:white;
+}
+
+#navbar-header ul .label {
+    position:absolute;
+    margin-top:-10px;
+    margin-left:-5px;
+}
+
+#navbar-header .fixed-width {
+    width:35px;
+}
+
+#navbar-header .fixed-width1 {
+    width:20px;
+}
+
+#navbar-header .glyphicon {
+    color : white;
+}
+
+#footer {
+    position:relative;
+    bottom:0px;
+    background-color: #fff;
+    width:100%;
+    padding:10px;
+    font-size:12px;
+    height : 50px;
+
+}
+
+.content {
+    margni : 0px;
+    padding : 0px 20px ;
+    color:#656161;
+}
+
+/*Label, Example: label Status*/
+.label {
+    display: inline;
+    padding: .2em .6em .3em;
+    font-size: 75%;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: .25em;
+}
+
+.label-success {
+    background-color: #00a65a !important;
+}
+
+/*-------------Styling bordering panel-----------------*/
+/*coloring border in panel*/
+.border-orange {
+    border-top: 4px solid #062f8f;
+}
+
+.border-left-red {
+    color: #19B5FE;
+    border-left: 4px solid #19B5FE;
+    margin-top:0;
+}
+
+/*Styling big basic panel*/
+.panel-styling {
+    margin-bottom:20px;
+    background:#ffffff;
+    box-shadow: 0 1px 1px #DADEE2;
+}
+
+/*header panel styling*/
+
+.panel-header.with-border {
+    border-bottom: 1px solid #f4f4f4;
+}
+
+.panel-header {
+    color: #444;
+    display: block;
+    padding: 10px;
+    position: relative;
+}
+
+.panel-title {
+    display: inline-block;
+    font-size: 18px;
+    margin: 0;
+    line-height: 1;
+}
+
+.panel-body {
+    padding:10px;
+}
+
+/*----------------- Form Elements --------------*/
+.box-style {
+    border-radius:6px;
+    border:1px solid #d2d6de;
+}
+
+/*----------------- Navbar paling atas warna merah --------------*/
+
+#topsideRedMenu{
+
+    background-color : #002a5b;
+    color : white;
+    position : fixed;
+    z-index : 40;
+    
+    top : 0px;
+    margin : 0px;
+    height : 50px;
+    width : 100%;
+}
+
+
+.fleft{
+    float : left;
+}
+
+
+.fright {
+    float: right;
+}
+
+
+#topsideRedMenu a{
+    padding : 0px;
+    position : relative;
+    margin : 0px;
+
+}
+
+/*----------------- Element navbar kiri --------------*/
+
+.navbarLogo{
+    color : white;
+    position : relative;
+    margin : 0px;
+    margin-left : 1%;
+    padding : 0px;
+    padding-top : 15px;
+    padding-bottom : 15px;
+
+    transition: all 0.2s;
+
+}
+
+/*----------------- Element navbar kanan --------------*/
+.navbarProfpic{
+    color : white;
+    position : relative;
+    margin : 10px;
+    padding : 0px;
+
+
+    transition: all 0.2s;
+    list-style : none;  
+    border-radius : 10px;
+
+}
+
+.navbarProfpicContent{
+
+}
+
+
+.navbarProfpicDdn:before {
+
+content: '';
+display: inline-block;
+border-left: 7px solid transparent;
+border-right: 7px solid transparent;
+border-bottom: 7px solid #ccc;
+border-bottom-color: #232529;
+position: absolute;
+color: #232529;
+right: 24px;
+top :-7px;
+
+}
+
+.navbarProfpicDdn{
+
+    background-color : #110d0d;
+    position : absolute;
+
+    font-size : 12px;
+    border-radius : 8px;
+    text-align : center;
+    padding : 0px;
+    padding-top : 8px;
+    padding-bottom : 8px;
+    min-width : 240px;
+    display : none;
+    margin : 20px;
+    top : 70px;
+    z-index : 10;
+
+}
+
+.navbarProfpicDdn li{
+    width : 100%;
+    margin-left : 0px !important;
+    list-style : none;
+    padding : 8px 40px;
+    color : #aaa;
+    border-bottom : none;
+
+}
+
+
+.navbarProfpicDdn li:hover{
+    background-color : #002a5b;
+    color : #cdcdcd;
+}
+
+.navbarProfpic:hover{
+    background-color : #4b535a;
+    color : #002a5b;
+    cursor: pointer; cursor: hand;
+}
+
+
+.navbarProfpicNama{
+    margin-left : 20px;
+    margin-right : 15px;
+}
+
+.navbarProfpicImg{
+    margin-right : 20px;
+    background-color : white;
+    position : relative;
+    height : 25px;
+    width : 25px;
+    border-radius : 100%;
+}
+
+/*--- content dashboard ---*/
+
+.spacerContentDalem{
+    height : 50px;
+    width : 100%;
+    position : relative;
+    background-color : transparent;
+    
+}
+
+.contentDalam{
+    background-color : #f3f3f4;
+    margin-top : 50px;
+    z-index : 30;
+    transition : all ease 0.2s;
+    
+
+}
+
+.contentSemua{
+    padding-top : 50px;
+}
+
+@media (min-width: 1px) {
+  .navbar-toggle {
+    display: block !important;
+  }
+}
+
+@media (min-width: 992px) {
+  .contentDalam{
+    padding-left : 300px;
+
+}
+  
+}
+
+
+
+.sidebarHitamProfpic{
+    position : absolute;
+    margin-top : 25px;
+    margin-bottom : 25px;
+}
+
+
+
+.sidebarHitam::-webkit-scrollbar {
+    width: 8px;
+    margin-top : 10px;
+}
+ 
+.sidebarHitam::-webkit-scrollbar-track {
+    border-radius: 10px;
+    background-color : #343a41;
+}
+ 
+.sidebarHitam::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background-color : #5b5e64;
+}
+
+.sidebarHitamFooter{
+    width : 100%;
+    padding :10px;
+    position : fixed;
+    bottom : 0px;
+    left : 0px;
+    background-image : url('image/bgCoklatTrans.png');
+    color : #efefef;
+    font-weight : 600;
+    z-index : 10;
+}
+
+
+.sidebarHitamFooter:hover{
+    background-image : url('image/bgCoklat.png');
+    color : black;
+}
+.sidebarHitamFooter .sidebarHitamFooterIsi{
+    margin-left : 20px;
+}
+
+.sidebarHitamMobile{
+    width : 360px;
+    position : absolute;
+    display : block;
+    float : left;
+
+}
+
+.sidebarHitamProfpicLg{
+    width : 20%;
+    max-width  : 300px;
+    min-width : 25px;
+    background-color : white;
+    position : relative;
+    border-radius : 100%;
+    border : 8px solid grey;
+    float : left;
+    margin-left : 15px;
+
+}
+
+/*--- sidebar hitam ---*/
+.sidebarHitam{
+    height : auto;
+    margin-top : 50px;
+    transition : all ease 0.2s;
+    position : relative;
+    z-index : 4;
+}
+
+
+.sidebarMobile{
+    overflow-y : scroll;
+    position : relative;
+}
+
+.userMenu a{
+    color : red;
+}
+
+.sidebarMobile .sidebarHitamProfpicLg{
+    width : 20%;
+    border : 4px solid grey;
+}
+
+.sidebarMobile .sidebarHitamNameBox{
+    margin-top : 0px;   
+    margin-bottom : 15px;
+}
+
+.glyphGede{
+    font-size : x-large;
+    text-align : center;
+    padding : 20px 0px;
+
+}
+
+.sidebarHitamNameBox{
+    margin-top : 0px;
+    margin-bottom : 10px;
+    color : white;
+    margin-left : 15px;
+    width : 50%;
+    float : left;
+}
+
+.shnbNama{
+    font-family : sans-serif;
+}
+
+.shnbTitle{
+    font-family : sans-serif;
+    font-size : 80%;
+    letter-spacing : 4px;
+
+
+}
+
+
+/* INPUT FILE , codrops*/
+
+.inputfile {
+	width: 0.1px;
+	height: 0.1px;
+	opacity: 0;
+	overflow: hidden;
+	position: absolute;
+	z-index: -1;
+}
+
+.inputfile + label {
+    font-size: 1.25em;
+    font-weight: 700;
+    color: white;
+    background-color: black;
+    display: inline-block;
+}
+
+.inputfile:focus + label,
+.inputfile + label:hover {
+    background-color: red;
+}
+
+.inputfile + label {
+	cursor: pointer; /* "hand" cursor */
+}
+
+.inputfile:focus + label {
+	outline: 1px dotted #000;
+	outline: -webkit-focus-ring-color auto 5px;
+}
+
+
+
+/*button grey*/
+.btn-grey { 
+  color: #FFFFFF; 
+  background-color: #756A6A; 
+  border-color: #422E2E; 
+} 
+ 
+.btn-grey:hover, 
+.btn-grey:focus, 
+.btn-grey:active, 
+.btn-grey.active, 
+.open .dropdown-toggle.btn-grey { 
+  color: #FFFFFF; 
+  background-color: #422E2E; 
+  border-color: #422E2E; 
+} 
+ 
+.btn-grey:active, 
+.btn-grey.active, 
+.open .dropdown-toggle.btn-grey { 
+  background-image: none; 
+} 
+ 
+.btn-grey.disabled, 
+.btn-grey[disabled], 
+fieldset[disabled] .btn-grey, 
+.btn-grey.disabled:hover, 
+.btn-grey[disabled]:hover, 
+fieldset[disabled] .btn-grey:hover, 
+.btn-grey.disabled:focus, 
+.btn-grey[disabled]:focus, 
+fieldset[disabled] .btn-grey:focus, 
+.btn-grey.disabled:active, 
+.btn-grey[disabled]:active, 
+fieldset[disabled] .btn-grey:active, 
+.btn-grey.disabled.active, 
+.btn-grey[disabled].active, 
+fieldset[disabled] .btn-grey.active { 
+  background-color: #756A6A; 
+  border-color: #422E2E; 
+} 
+ 
+.btn-grey .badge { 
+  color: #756A6A; 
+  background-color: #FFFFFF; 
+}
+
+/*buttongrey end*/
+
+
+h2{
+    font-size : 160%;
+}
+
+.navbarLogo{
+    font-size : 110%;
+}

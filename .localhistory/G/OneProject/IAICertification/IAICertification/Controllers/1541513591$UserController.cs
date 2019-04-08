@@ -1,0 +1,49 @@
+﻿using IAICertification.ActionFilters;
+using IAICertification.Constants;
+using IAICertification.Repositories;
+using IAICertification.ViewModels.User;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+
+namespace IAICertification.Controllers
+{
+    public class UserController : BaseController
+    {
+        private UserRoleRepository userRoleRepository;
+
+        [HttpPost]
+        [AuthorizeUser(Type = "Admin|Tutor|Reviewer")]
+        public ActionResult GetDefaultPassword()
+        {
+            Session[Key.RESET_PASSWORD] = Guid.NewGuid().ToString();
+
+            return ResponseJson("success", (string)Session[Key.RESET_PASSWORD]);
+        }
+
+        [AuthorizeUser(Type = "Admin")]
+        public ActionResult Management()
+        {
+            return View();
+        }
+
+        public ActionResult Create()
+        {
+            CreateViewModel data = new CreateViewModel
+            {
+                Menus = 
+            }
+
+            return View();
+        }
+
+
+        [AuthorizeUser(Type = "Admin")]
+        public ActionResult ManagementDetail()
+        {
+            return View();
+        }
+    }
+}

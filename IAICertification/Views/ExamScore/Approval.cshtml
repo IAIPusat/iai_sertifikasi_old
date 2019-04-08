@@ -1,0 +1,207 @@
+﻿@model IAICertification.ViewModels.ExamScore.ApprovalViewModel
+@using IAICertification.Extensions;
+
+@{
+    ViewBag.Title = "Approval";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+    IAICertification.Models.User user = (IAICertification.Models.User)Session[IAICertification.Constants.Key.ADMIN];
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Persetujuan Hasil Ujian
+}
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">Persetujuan Hasil Ujian</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-lg-12">
+                    @using (Html.BeginForm("SearchApproval", "ExamScore", FormMethod.Post, new { @class = "form-horizontal" }))
+    {
+                @Html.AntiForgeryToken();
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            @Html.Label("Certification", "Sertifikasi", new { @class = "col-lg-4 u-control-label" })
+                            <div class="col-lg-8">
+                                @Html.DropDownList("CertificationId", new SelectList(Model.Certifications, "Id", "Name", TempData["Certification"]), "Semua", new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("Status", "Periode", new { @class = "col-lg-4 u-control-label" })
+                            <div class="col-lg-8">
+                                @Html.DropDownList("PeriodId", new SelectList(Model.Periods, "Id", "Name", TempData["Period"]), "Semua", new { @class = "form-control", @value = TempData["Period"] })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            @Html.Label("Status", "Status", new { @class = "col-lg-4 u-control-label" })
+                            <div class="col-lg-8">
+                                @Html.DropDownList("StatusId", new SelectList(Model.Statuses, "Key", "Value", TempData["Status"]), "Semua", new { @class = "form-control", @value = TempData["Status"] })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-lg-12">
+                                <button type="submit" class="btn btn-default u-next-toggle-btn">Cari</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+}
+
+                    @if (Model.ExamScheduleRegistrationDetails != null)
+    {
+        using (Html.BeginForm("Approval", "ExamResult", FormMethod.Post, new { @class = "form-horizontal", @name = "approval" }))
+        {
+                @Html.AntiForgeryToken();
+                <div class="row u-next-toggle">
+                    <div class="col-lg-12">
+                        <table class="table table-bordered u-table-center">
+                            <thead>
+                                <tr>
+                                    <th>@Html.CheckBox("select-all")</th>
+                                    <th>No. Peserta Ujian</th>
+                                    <th>No. Anggota</th>
+                                    <th>Subjek Ujian</th>
+                                    <th>Tanggal Ujian</th>
+                                    <th>Waktu Ujian</th>
+                                    <th>Korektor</th>
+                                    <th>Nilai</th>
+                                    <th>Pilihan Ganda</th>
+                                    <th>Isian</th>
+                                    <th>Essay</th>
+                                    <th>Keterangan</th>
+                                    <th>Status</th>
+                                    <th>Tanggal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{ int i = 0; }
+                                @foreach (var item in Model.ExamScheduleRegistrationDetails)
+                {
+                    <tr>
+                        <td>
+                            @if (item.Yudisiums.Count() <= 0 || (item.Yudisiums.Count() > 0 && item.Yudisiums.OrderBy(x => x.Id).LastOrDefault().Approved != 1))
+                            {
+                                @Html.Hidden("Ids[" + @i + "].Key", item.Id)
+                                @Html.CheckBox("Ids[" + @i + "].Value")
+                            }
+                        </td>
+                        <td>@Model.GetExamMemberId(item.ExamScheduleRegistration.MemberId, item.ExamScheduleLocation.ExamSchedule.Course.CertificationId, item.ExamScheduleRegistration)</td>
+                        <td>@Model.GetMember(item.ExamScheduleRegistration.MemberId).MemberId</td>
+                        <td>@item.ExamScheduleLocation.ExamSchedule.Course.Name</td>
+                        <td>@item.ExamScheduleLocation.ExamSchedule.ExamDate.ToShortDateString()</td>
+                        <td>@item.ExamScheduleLocation.ExamSchedule.StartTime.ToTime() - @item.ExamScheduleLocation.ExamSchedule.EndTime.ToTime()</td>
+                        <td>
+                            @foreach (var it in item.ExamCorrectors.Select(x => x.User).ToList())
+            {
+                @it.Username
+
+if (item.ExamCorrectors.Select(x => x.User).ToList().Last().Id != it.Id)
+{
+                @(", ")
+}
+}
+                        </td>
+                        <td>
+                            @(Model.GetScore(item.ExamScheduleLocation.ExamScheduleId, item.ExamScheduleRegistration.MemberId, -1) < 0 ? 0 : Model.GetScore(item.ExamScheduleLocation.ExamScheduleId, item.ExamScheduleRegistration.MemberId, -1))
+                        </td>
+                        <td>
+                            @(Model.GetScore(item.ExamScheduleLocation.ExamScheduleId, item.ExamScheduleRegistration.MemberId, 108) < 0 ? "-" : Model.GetScore(item.ExamScheduleLocation.ExamScheduleId, item.ExamScheduleRegistration.MemberId, 108).ToString())
+                        </td>
+                        <td>
+                            @(Model.GetScore(item.ExamScheduleLocation.ExamScheduleId, item.ExamScheduleRegistration.MemberId, 109) < 0 ? "-" : Model.GetScore(item.ExamScheduleLocation.ExamScheduleId, item.ExamScheduleRegistration.MemberId, 109).ToString())
+                        </td>
+                        <td>
+                            @(Model.GetScore(item.ExamScheduleLocation.ExamScheduleId, item.ExamScheduleRegistration.MemberId, 110) < 0 ? "-" : Model.GetScore(item.ExamScheduleLocation.ExamScheduleId, item.ExamScheduleRegistration.MemberId, 110).ToString())
+                        </td>
+                        <td>@Model.GetGraduationStatus(item.ExamScheduleLocation.ExamScheduleId, item.ExamScheduleRegistration.MemberId)</td>
+                        <td>@(item.Yudisiums.Count() <= 0 || (item.Yudisiums.Count() > 0 && item.Yudisiums.OrderBy(x => x.Id).LastOrDefault().Approved != 1) ? Model.GetStatus(item.Id) : "Yudisium Diterima")</td>
+                        <td>@Model.GetYudisiumDate(item.Id)</td>
+                    </tr>
+    i++;
+}
+                            </tbody>
+                        </table>
+
+                        <div class="form-group">
+                            <div class="col-lg-4">
+                                @if (user.UserMenuAccesses.Where(x => x.MenuId == 1064 && x.AccessId == 2).Count() > 0)
+                {
+                    <button type="button" class="btn btn-default u-next-toggle-btn">Lanjutkan</button>
+}
+                                <button type="button" class="btn btn-link btn-download">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row u-next-toggle" style="display: none; margin-top: 20px">
+                    <div class="col-lg-offset-3 col-lg-6">
+                        <div class="form-group">
+                            @Html.Label("ExamMemberId", "No Peserta Ujian", new { @class = "col-lg-4 u-control-label" })
+                            <div class="col-lg-8">
+                                @Html.TextBox("ExamMemberId", null, new { @class = "form-control", @disabled = "true" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.Label("MemberId", "No Anggota", new { @class = "col-lg-4 u-control-label" })
+                            <div class="col-lg-8">
+                                @Html.TextBox("MemberId", null, new { @class = "form-control", @disabled = "true" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.Label("MemberName", "Nama Anggota", new { @class = "col-lg-4 u-control-label" })
+                            <div class="col-lg-8">
+                                @Html.TextBox("MemberName", null, new { @class = "form-control", @disabled = "true" })
+                            </div>
+                        </div>
+
+                        <div class="form-group u-multiple">
+                            @Html.Label("Status", "Status", new { @class = "col-lg-4 u-control-label" })
+                            <div class="col-lg-8">
+                                @{
+                    Model.Statuses.Remove((int)IAICertification.Extensions.Enums.ApprovalStatus.Belum_Diverifikasi);
+                                }
+                                @Html.DropDownList("Status", new SelectList(Model.Statuses, "Key", "Value"), "Semua", new { @class = "form-control" })
+                                <span class="red-text" type="error-msg" for="Status"></span>
+                            </div>
+                        </div>
+
+                        @if (user.UserMenuAccesses.Where(x => x.MenuId == 1063 && x.AccessId == 2).Count() > 0)
+        {
+                <div class="form-group u-multiple">
+                    <div class="col-lg-offset-4 col-lg-8">
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                        <button type="button" class="btn btn-default" btn-type="back">Kembali</button>
+                    </div>
+                </div>
+}
+                    </div>
+                </div>
+}
+}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/1.3.8/FileSaver.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.22.0/moment.min.js"></script>
+    <script src="~/Scripts/ExamScore/approval-script.js"></script>
+}

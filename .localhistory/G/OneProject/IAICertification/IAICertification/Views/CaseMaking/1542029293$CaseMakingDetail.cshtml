@@ -1,0 +1,235 @@
+﻿@model IAICertification.ViewModels.CaseMaking.CaseMakingDetailViewModel
+@using IAICertification.Extensions
+@{
+    ViewBag.Title = "Detail";
+    Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+}
+
+<div>
+    <br />
+    <div class="row">
+        <div class="panel">
+            <div class="panel-header">
+                <h3 class="panel-title">Detail Soal</h3>
+            </div>
+            <div class="panel-body">
+                @using (Html.BeginForm("Create", "ExamReport", FormMethod.Post, new { @class = "form-horizontal", @id = "form-exam" }))
+                {
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                @Html.Label("Certification", "Sertifikasi", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-10">
+                                    @Html.TextBox("Certification", Model.CaseMakerDetail.CaseMaking.Course.Certification.Name, new { @class = "form-control", @disabled = "disabled" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Course", "Subjek Ujian", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-10">
+                                    @Html.TextBox("Certification", Model.CaseMakerDetail.CaseMaking.Course.Name, new { @class = "form-control", @disabled = "disabled" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Time", "Tipe Soal", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-10">
+                                    @Html.TextBox("Certification", Model.CaseMakerDetail.CaseMaking.CaseRole.Name, new { @class = "form-control", @disabled = "disabled" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Time", "Jenis Soal", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-10">
+                                    @Html.TextBox("Certification", Model.CaseMakerDetail.CaseMaking.CaseType.Name, new { @class = "form-control", @disabled = "disabled" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("ExamScheduleLocationId", "ID Soal", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-10">
+                                    @Html.TextBox("Certification", "Soal " + Model.CaseMakerDetail.Id, new { @class = "form-control", @disabled = "disabled" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-lg-12">
+                                    <table class="table table-bordered" id="report" style="width: 100%;">
+                                        <thead>
+                                            <tr>
+                                                <th>Nomor Soal</th>
+                                                <th>Tanggal Buat</th>
+                                                <th>Status</th>
+                                                <th>Batas Revisi</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @{ int i = 1; }
+                                            @foreach (var item in Model.CaseMakerDetail.Cases)
+                                            {
+                                                <tr>
+                                                    <td>@i</td>
+                                                    <td>@item.CreatedDate.ToShortDateString()</td>
+                                                    <td>@Model.GetStatus(item.Id)</td>
+                                                    <td>@(item.CaseReviews.Count() <= 0 ? "-" : item.CaseReviews.OrderByDescending(x => x.ReviewDate).FirstOrDefault().ReviewDate.AddDays(14).ToShortDateString())</td>
+                                                    <td>
+                                                        <a data="@item.Id" class="btn btn-primary btn-see">Lihat</a>
+                                                        @if (item.CaseReviews.Count() <= 0 || (item.CaseStatus() != Enums.CaseStatusDesc.Diterima.ToString() && ))
+                                                        {
+                                                            <a href="@Url.Action("Revision", "Case")?id=@item.Id" class="btn btn-default">Ubah</a>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                                i++;
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="caseModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="exampleModalLabel">Lihat Soal</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row u-next-toggle">
+                    <div class="col-lg-12 form-horizontal" style="max-height: 470px; overflow-y: scroll">
+                        <div class="col-lg-12">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <div class="row">
+                                        <div class="form-group">
+                                            @Html.Label("Region", "Silabus", new { @class = "col-lg-12 u-control-label" })
+                                            <div class="col-lg-12">
+                                                @Html.TextBox("Silabus", "", new { @class = "form-control", @disabled = "disabled" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="form-group">
+                                        @Html.Label("Region", "Materi", new { @class = "col-lg-12 u-control-label" })
+                                        <div class="col-lg-12">
+                                            @Html.TextBox("Materi", "", new { @class = "form-control", @disabled = "disabled" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="row">
+                                        <div class="form-group">
+                                            @Html.Label("Region", "Level Pemahaman", new { @class = "col-lg-12 u-control-label" })
+                                            <div class="col-lg-12">
+                                                @Html.TextBox("Level", "", new { @class = "form-control", @disabled = "disabled" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("Region", "Sub Materi", new { @class = "col-lg-12 u-control-label" })
+                            <div class="col-lg-12">
+                                @Html.TextBox("Submateri", "", new { @class = "form-control", @disabled = "disabled" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("Region", "Tingkat Kesulitan", new { @class = "col-lg-12 u-control-label" })
+                            <div class="col-lg-12">
+                                @Html.TextBox("Kesulitan", "", new { @class = "form-control", @disabled = "disabled" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("Region", "Soal", new { @class = "col-lg-12 u-control-label" })
+                            <div class="col-lg-12">
+                                <div contenteditable="false" name="Case" id="Case" class="" style="min-height: 100px;"></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("Region", "Gambar Soal", new { @class = "col-lg-12 u-control-label" })
+                            <div class="col-lg-12">
+                                <img src="#" class="" style="max-height: 200px" name="Image" id="Image" alt="Gambar rusak" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("Region", "Jawaban", new { @class = "col-lg-12 u-control-label" })
+                            <div class="col-lg-12 choiceAnswer hidden">
+                                <div class="input-group choice" style="background-color: lightgray">
+                                    <span class="input-group-addon" id="basic-addon1">
+                                    </span>
+                                    <span class="input-group-addon" id="basic-addon1">
+                                        <input type="radio" class="form-check-input" name="answers[0]" id="answers-0" value="0" disabled>
+                                    </span>
+                                    <input type="text" class="form-control" placeholder="" aria-describedby="basic-addon1" disabled>
+                                    <img src="#" style="padding: 5px; max-height: 100px" />
+                                </div>
+                            </div>
+                            <div class="col-lg-12 essayAnswer hidden">
+                                @Html.TextBox("Answer", "", new { @class = "form-control", @disabled = "disabled" })
+                            </div>
+                            <div class="col-lg-12 caseAnswer hidden">
+                                @Html.TextArea("Answer", "", new { @class = "form-control", @rows = 5, @disabled = "disabled" })
+                            </div>
+                        </div>
+                        <div class="form-group answerImage">
+                            @Html.Label("Region", "Gambar Jawaban", new { @class = "col-lg-12 u-control-label" })
+                            <div class="col-lg-12">
+                                <img src="#" class="" style="max-height: 100px" name="AnswerImage" id="Image" alt="Gambar rusak" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("Region", "Grup ke soal", new { @class = "col-lg-12 u-control-label" })
+                            <div class="col-lg-12">
+                                @Html.TextBox("Group", "", new { @class = "form-control", @disabled = "disabled" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("Region", "Referensi", new { @class = "col-lg-12 u-control-label" })
+                            <div class="col-lg-12">
+                                @Html.TextBox("Referensi", "", new { @class = "form-control", @disabled = "disabled" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("Region", "Review", new { @class = "col-lg-12 u-control-label" })
+                            <div class="col-lg-12">
+                                <div contenteditable="false" class="form-control" id="Review" name="Review" style="min-height: 100px;"></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("Region", "Hasil Akhir", new { @class = "col-lg-12 u-control-label" })
+                            <div class="col-lg-12 hasilAkhir">
+                                <div class="form-check">
+                                    <label class="form-check-label">
+                                        <input type="radio" class="form-check-input" name="review[0]" id="answers-0" value="1" disabled>
+                                        Diterima
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <label class="form-check-label">
+                                        <input type="radio" class="form-check-input" name="review[1]" id="answers-1" value="0" disabled>
+                                        Revisi
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <label class="form-check-label">
+                                        <input type="radio" class="form-check-input" name="review[2]" id="answers-2" value="-1" disabled>
+                                        Ditolak
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/CaseMaking/case-making-detail-script.js"></script>
+}

@@ -1,0 +1,691 @@
+G:\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.csprojResolveAssemblyReference.cache
+G:\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.csproj.CoreCompileInputs.cache
+G:\OneProject\IAICertification\IAICertification\bin\ApplicationInsights.config
+G:\OneProject\IAICertification\IAICertification\bin\IAICertification.dll.config
+G:\OneProject\IAICertification\IAICertification\bin\IAICertification.dll
+G:\OneProject\IAICertification\IAICertification\bin\IAICertification.pdb
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\csc.exe
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\csc.exe.config
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\csc.rsp
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\csi.exe
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\csi.exe.config
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\csi.rsp
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CSharp.Core.targets
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.VisualBasic.Core.targets
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.Win32.Primitives.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.AppContext.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Collections.Immutable.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Console.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Diagnostics.Process.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Diagnostics.StackTrace.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.Compression.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.FileSystem.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.FileSystem.DriveInfo.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.FileSystem.Primitives.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.Pipes.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Reflection.Metadata.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.AccessControl.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Claims.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.Encoding.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.Primitives.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Principal.Windows.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Text.Encoding.CodePages.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Threading.Thread.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.ValueTuple.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Xml.ReaderWriter.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Xml.XmlDocument.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Xml.XPath.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Xml.XPath.XDocument.dll
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\vbc.exe
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\vbc.exe.config
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\vbc.rsp
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\VBCSCompiler.exe
+G:\OneProject\IAICertification\IAICertification\bin\roslyn\VBCSCompiler.exe.config
+G:\OneProject\IAICertification\IAICertification\bin\Antlr3.Runtime.dll
+G:\OneProject\IAICertification\IAICertification\bin\EntityFramework.dll
+G:\OneProject\IAICertification\IAICertification\bin\EntityFramework.SqlServer.dll
+G:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.Agent.Intercept.dll
+G:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.DependencyCollector.dll
+G:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.PerfCounterCollector.dll
+G:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.ServerTelemetryChannel.dll
+G:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.Web.dll
+G:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.WindowsServer.dll
+G:\OneProject\IAICertification\IAICertification\bin\Microsoft.ApplicationInsights.dll
+G:\OneProject\IAICertification\IAICertification\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+G:\OneProject\IAICertification\IAICertification\bin\Microsoft.Web.Infrastructure.dll
+G:\OneProject\IAICertification\IAICertification\bin\Newtonsoft.Json.dll
+G:\OneProject\IAICertification\IAICertification\bin\System.Web.Helpers.dll
+G:\OneProject\IAICertification\IAICertification\bin\System.Web.Mvc.dll
+G:\OneProject\IAICertification\IAICertification\bin\System.Web.Optimization.dll
+G:\OneProject\IAICertification\IAICertification\bin\System.Web.Razor.dll
+G:\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.Deployment.dll
+G:\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.dll
+G:\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.Razor.dll
+G:\OneProject\IAICertification\IAICertification\bin\WebGrease.dll
+G:\OneProject\IAICertification\IAICertification\bin\EntityFramework.xml
+G:\OneProject\IAICertification\IAICertification\bin\EntityFramework.SqlServer.xml
+G:\OneProject\IAICertification\IAICertification\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+G:\OneProject\IAICertification\IAICertification\bin\System.Web.Helpers.xml
+G:\OneProject\IAICertification\IAICertification\bin\System.Web.Mvc.xml
+G:\OneProject\IAICertification\IAICertification\bin\System.Web.Optimization.xml
+G:\OneProject\IAICertification\IAICertification\bin\System.Web.Razor.xml
+G:\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.xml
+G:\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.Deployment.xml
+G:\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.Razor.xml
+G:\OneProject\IAICertification\IAICertification\bin\Antlr3.Runtime.pdb
+G:\OneProject\IAICertification\IAICertification\bin\Newtonsoft.Json.xml
+G:\OneProject\IAICertification\IAICertification\bin\Microsoft.ApplicationInsights.xml
+G:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.DependencyCollector.xml
+G:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.ServerTelemetryChannel.xml
+G:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.WindowsServer.xml
+G:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.Web.xml
+G:\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.csproj.CopyComplete
+G:\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.dll
+G:\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.pdb
+E:\OneProject\IAICertification\IAICertification\bin\ApplicationInsights.config
+E:\OneProject\IAICertification\IAICertification\bin\IAICertification.dll.config
+E:\OneProject\IAICertification\IAICertification\bin\IAICertification.dll
+E:\OneProject\IAICertification\IAICertification\bin\IAICertification.pdb
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\csc.exe
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\csc.exe.config
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\csc.rsp
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\csi.exe
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\csi.exe.config
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\csi.rsp
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CSharp.Core.targets
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.VisualBasic.Core.targets
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.Win32.Primitives.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.AppContext.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Collections.Immutable.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Console.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Diagnostics.Process.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Diagnostics.StackTrace.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.Compression.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.FileSystem.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.FileSystem.DriveInfo.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.FileSystem.Primitives.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.Pipes.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Reflection.Metadata.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.AccessControl.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Claims.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.Encoding.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.Primitives.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Principal.Windows.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Text.Encoding.CodePages.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Threading.Thread.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.ValueTuple.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Xml.ReaderWriter.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Xml.XmlDocument.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Xml.XPath.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Xml.XPath.XDocument.dll
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\vbc.exe
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\vbc.exe.config
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\vbc.rsp
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\VBCSCompiler.exe
+E:\OneProject\IAICertification\IAICertification\bin\roslyn\VBCSCompiler.exe.config
+E:\OneProject\IAICertification\IAICertification\bin\Antlr3.Runtime.dll
+E:\OneProject\IAICertification\IAICertification\bin\EntityFramework.dll
+E:\OneProject\IAICertification\IAICertification\bin\EntityFramework.SqlServer.dll
+E:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.Agent.Intercept.dll
+E:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.DependencyCollector.dll
+E:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.PerfCounterCollector.dll
+E:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.ServerTelemetryChannel.dll
+E:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.Web.dll
+E:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.WindowsServer.dll
+E:\OneProject\IAICertification\IAICertification\bin\Microsoft.ApplicationInsights.dll
+E:\OneProject\IAICertification\IAICertification\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+E:\OneProject\IAICertification\IAICertification\bin\Microsoft.Web.Infrastructure.dll
+E:\OneProject\IAICertification\IAICertification\bin\Newtonsoft.Json.dll
+E:\OneProject\IAICertification\IAICertification\bin\System.Web.Helpers.dll
+E:\OneProject\IAICertification\IAICertification\bin\System.Web.Mvc.dll
+E:\OneProject\IAICertification\IAICertification\bin\System.Web.Optimization.dll
+E:\OneProject\IAICertification\IAICertification\bin\System.Web.Razor.dll
+E:\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.Deployment.dll
+E:\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.dll
+E:\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.Razor.dll
+E:\OneProject\IAICertification\IAICertification\bin\WebGrease.dll
+E:\OneProject\IAICertification\IAICertification\bin\EntityFramework.xml
+E:\OneProject\IAICertification\IAICertification\bin\EntityFramework.SqlServer.xml
+E:\OneProject\IAICertification\IAICertification\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+E:\OneProject\IAICertification\IAICertification\bin\System.Web.Helpers.xml
+E:\OneProject\IAICertification\IAICertification\bin\System.Web.Mvc.xml
+E:\OneProject\IAICertification\IAICertification\bin\System.Web.Optimization.xml
+E:\OneProject\IAICertification\IAICertification\bin\System.Web.Razor.xml
+E:\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.xml
+E:\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.Deployment.xml
+E:\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.Razor.xml
+E:\OneProject\IAICertification\IAICertification\bin\Antlr3.Runtime.pdb
+E:\OneProject\IAICertification\IAICertification\bin\Newtonsoft.Json.xml
+E:\OneProject\IAICertification\IAICertification\bin\Microsoft.ApplicationInsights.xml
+E:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.DependencyCollector.xml
+E:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.ServerTelemetryChannel.xml
+E:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.WindowsServer.xml
+E:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.Web.xml
+E:\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.csprojResolveAssemblyReference.cache
+E:\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.csproj.CoreCompileInputs.cache
+E:\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.dll
+E:\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.pdb
+F:\OneProject\IAICertification\IAICertification\bin\ApplicationInsights.config
+F:\OneProject\IAICertification\IAICertification\bin\IAICertification.dll.config
+F:\OneProject\IAICertification\IAICertification\bin\IAICertification.dll
+F:\OneProject\IAICertification\IAICertification\bin\IAICertification.pdb
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\csc.exe
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\csc.exe.config
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\csc.rsp
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\csi.exe
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\csi.exe.config
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\csi.rsp
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CSharp.Core.targets
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.VisualBasic.Core.targets
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.Win32.Primitives.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.AppContext.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Collections.Immutable.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Console.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Diagnostics.Process.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Diagnostics.StackTrace.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.Compression.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.FileSystem.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.FileSystem.DriveInfo.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.FileSystem.Primitives.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.Pipes.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Reflection.Metadata.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.AccessControl.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Claims.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.Encoding.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.Primitives.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Principal.Windows.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Text.Encoding.CodePages.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Threading.Thread.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.ValueTuple.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Xml.ReaderWriter.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Xml.XmlDocument.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Xml.XPath.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\System.Xml.XPath.XDocument.dll
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\vbc.exe
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\vbc.exe.config
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\vbc.rsp
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\VBCSCompiler.exe
+F:\OneProject\IAICertification\IAICertification\bin\roslyn\VBCSCompiler.exe.config
+F:\OneProject\IAICertification\IAICertification\bin\Antlr3.Runtime.dll
+F:\OneProject\IAICertification\IAICertification\bin\EntityFramework.dll
+F:\OneProject\IAICertification\IAICertification\bin\EntityFramework.SqlServer.dll
+F:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.Agent.Intercept.dll
+F:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.DependencyCollector.dll
+F:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.PerfCounterCollector.dll
+F:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.ServerTelemetryChannel.dll
+F:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.Web.dll
+F:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.WindowsServer.dll
+F:\OneProject\IAICertification\IAICertification\bin\Microsoft.ApplicationInsights.dll
+F:\OneProject\IAICertification\IAICertification\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+F:\OneProject\IAICertification\IAICertification\bin\Microsoft.Web.Infrastructure.dll
+F:\OneProject\IAICertification\IAICertification\bin\Newtonsoft.Json.dll
+F:\OneProject\IAICertification\IAICertification\bin\System.Web.Helpers.dll
+F:\OneProject\IAICertification\IAICertification\bin\System.Web.Mvc.dll
+F:\OneProject\IAICertification\IAICertification\bin\System.Web.Optimization.dll
+F:\OneProject\IAICertification\IAICertification\bin\System.Web.Razor.dll
+F:\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.Deployment.dll
+F:\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.dll
+F:\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.Razor.dll
+F:\OneProject\IAICertification\IAICertification\bin\WebGrease.dll
+F:\OneProject\IAICertification\IAICertification\bin\EntityFramework.xml
+F:\OneProject\IAICertification\IAICertification\bin\EntityFramework.SqlServer.xml
+F:\OneProject\IAICertification\IAICertification\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+F:\OneProject\IAICertification\IAICertification\bin\System.Web.Helpers.xml
+F:\OneProject\IAICertification\IAICertification\bin\System.Web.Mvc.xml
+F:\OneProject\IAICertification\IAICertification\bin\System.Web.Optimization.xml
+F:\OneProject\IAICertification\IAICertification\bin\System.Web.Razor.xml
+F:\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.xml
+F:\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.Deployment.xml
+F:\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.Razor.xml
+F:\OneProject\IAICertification\IAICertification\bin\Antlr3.Runtime.pdb
+F:\OneProject\IAICertification\IAICertification\bin\Newtonsoft.Json.xml
+F:\OneProject\IAICertification\IAICertification\bin\Microsoft.ApplicationInsights.xml
+F:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.DependencyCollector.xml
+F:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.ServerTelemetryChannel.xml
+F:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.WindowsServer.xml
+F:\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.Web.xml
+F:\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.csprojResolveAssemblyReference.cache
+F:\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.csproj.CoreCompileInputs.cache
+F:\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.csproj.CopyComplete
+F:\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.dll
+F:\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.pdb
+D:\IAI\OneProject\IAICertification\IAICertification\bin\ApplicationInsights.config
+D:\IAI\OneProject\IAICertification\IAICertification\bin\IAICertification.dll.config
+D:\IAI\OneProject\IAICertification\IAICertification\bin\IAICertification.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\IAICertification.pdb
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\csc.exe
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\csc.exe.config
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\csc.rsp
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\csi.exe
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\csi.exe.config
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\csi.rsp
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CSharp.Core.targets
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.VisualBasic.Core.targets
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.Win32.Primitives.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.AppContext.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.Collections.Immutable.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.Console.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.Diagnostics.Process.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.Diagnostics.StackTrace.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.Compression.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.FileSystem.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.FileSystem.DriveInfo.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.FileSystem.Primitives.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.Pipes.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.Reflection.Metadata.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.AccessControl.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Claims.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.Encoding.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.Primitives.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Principal.Windows.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.Text.Encoding.CodePages.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.Threading.Thread.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.ValueTuple.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.Xml.ReaderWriter.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.Xml.XmlDocument.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.Xml.XPath.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\System.Xml.XPath.XDocument.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\vbc.exe
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\vbc.exe.config
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\vbc.rsp
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\VBCSCompiler.exe
+D:\IAI\OneProject\IAICertification\IAICertification\bin\roslyn\VBCSCompiler.exe.config
+D:\IAI\OneProject\IAICertification\IAICertification\bin\Antlr3.Runtime.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\EntityFramework.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\EntityFramework.SqlServer.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.Agent.Intercept.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.DependencyCollector.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.PerfCounterCollector.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.ServerTelemetryChannel.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.Web.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.WindowsServer.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\Microsoft.ApplicationInsights.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\Microsoft.Web.Infrastructure.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\Newtonsoft.Json.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\System.Web.Helpers.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\System.Web.Mvc.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\System.Web.Optimization.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\System.Web.Razor.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.Deployment.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.Razor.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\WebGrease.dll
+D:\IAI\OneProject\IAICertification\IAICertification\bin\EntityFramework.xml
+D:\IAI\OneProject\IAICertification\IAICertification\bin\EntityFramework.SqlServer.xml
+D:\IAI\OneProject\IAICertification\IAICertification\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+D:\IAI\OneProject\IAICertification\IAICertification\bin\System.Web.Helpers.xml
+D:\IAI\OneProject\IAICertification\IAICertification\bin\System.Web.Mvc.xml
+D:\IAI\OneProject\IAICertification\IAICertification\bin\System.Web.Optimization.xml
+D:\IAI\OneProject\IAICertification\IAICertification\bin\System.Web.Razor.xml
+D:\IAI\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.xml
+D:\IAI\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.Deployment.xml
+D:\IAI\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.Razor.xml
+D:\IAI\OneProject\IAICertification\IAICertification\bin\Antlr3.Runtime.pdb
+D:\IAI\OneProject\IAICertification\IAICertification\bin\Newtonsoft.Json.xml
+D:\IAI\OneProject\IAICertification\IAICertification\bin\Microsoft.ApplicationInsights.xml
+D:\IAI\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.DependencyCollector.xml
+D:\IAI\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.ServerTelemetryChannel.xml
+D:\IAI\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.WindowsServer.xml
+D:\IAI\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.Web.xml
+D:\IAI\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.csprojResolveAssemblyReference.cache
+D:\IAI\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.csproj.CoreCompileInputs.cache
+D:\IAI\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.dll
+D:\IAI\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.pdb
+E:\New\OneProject\IAICertification\IAICertification\bin\ApplicationInsights.config
+E:\New\OneProject\IAICertification\IAICertification\bin\IAICertification.dll.config
+E:\New\OneProject\IAICertification\IAICertification\bin\IAICertification.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\IAICertification.pdb
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\csc.exe
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\csc.exe.config
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\csc.rsp
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\csi.exe
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\csi.exe.config
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\csi.rsp
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.CSharp.Core.targets
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.VisualBasic.Core.targets
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\Microsoft.Win32.Primitives.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.AppContext.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.Collections.Immutable.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.Console.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.Diagnostics.Process.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.Diagnostics.StackTrace.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.Compression.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.FileSystem.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.FileSystem.DriveInfo.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.FileSystem.Primitives.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.IO.Pipes.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.Reflection.Metadata.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.AccessControl.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Claims.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.Encoding.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.Primitives.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.Security.Principal.Windows.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.Text.Encoding.CodePages.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.Threading.Thread.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.ValueTuple.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.Xml.ReaderWriter.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.Xml.XmlDocument.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.Xml.XPath.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\System.Xml.XPath.XDocument.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\vbc.exe
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\vbc.exe.config
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\vbc.rsp
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\VBCSCompiler.exe
+E:\New\OneProject\IAICertification\IAICertification\bin\roslyn\VBCSCompiler.exe.config
+E:\New\OneProject\IAICertification\IAICertification\bin\Antlr3.Runtime.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\EntityFramework.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\EntityFramework.SqlServer.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.Agent.Intercept.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.DependencyCollector.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.PerfCounterCollector.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.ServerTelemetryChannel.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.Web.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.WindowsServer.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\Microsoft.ApplicationInsights.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\Microsoft.Web.Infrastructure.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\Newtonsoft.Json.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\System.Web.Helpers.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\System.Web.Mvc.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\System.Web.Optimization.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\System.Web.Razor.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.Deployment.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.Razor.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\WebGrease.dll
+E:\New\OneProject\IAICertification\IAICertification\bin\EntityFramework.xml
+E:\New\OneProject\IAICertification\IAICertification\bin\EntityFramework.SqlServer.xml
+E:\New\OneProject\IAICertification\IAICertification\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+E:\New\OneProject\IAICertification\IAICertification\bin\System.Web.Helpers.xml
+E:\New\OneProject\IAICertification\IAICertification\bin\System.Web.Mvc.xml
+E:\New\OneProject\IAICertification\IAICertification\bin\System.Web.Optimization.xml
+E:\New\OneProject\IAICertification\IAICertification\bin\System.Web.Razor.xml
+E:\New\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.xml
+E:\New\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.Deployment.xml
+E:\New\OneProject\IAICertification\IAICertification\bin\System.Web.WebPages.Razor.xml
+E:\New\OneProject\IAICertification\IAICertification\bin\Antlr3.Runtime.pdb
+E:\New\OneProject\IAICertification\IAICertification\bin\Newtonsoft.Json.xml
+E:\New\OneProject\IAICertification\IAICertification\bin\Microsoft.ApplicationInsights.xml
+E:\New\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.DependencyCollector.xml
+E:\New\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.ServerTelemetryChannel.xml
+E:\New\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.WindowsServer.xml
+E:\New\OneProject\IAICertification\IAICertification\bin\Microsoft.AI.Web.xml
+E:\New\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.csprojResolveAssemblyReference.cache
+E:\New\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.csproj.CoreCompileInputs.cache
+E:\New\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.dll
+E:\New\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.pdb
+F:\New\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.csprojResolveAssemblyReference.cache
+F:\New\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.csproj.CoreCompileInputs.cache
+F:\New\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.dll
+F:\New\OneProject\IAICertification\IAICertification\obj\Debug\IAICertification.pdb
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\ApplicationInsights.config
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\IAICertification.dll.config
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\IAICertification.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\IAICertification.pdb
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\csc.exe
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\csc.exe.config
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\csc.rsp
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\csi.exe
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\csi.exe.config
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\csi.rsp
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\Microsoft.CSharp.Core.targets
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\Microsoft.VisualBasic.Core.targets
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\Microsoft.Win32.Primitives.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.AppContext.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Collections.Immutable.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Console.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Diagnostics.Process.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Diagnostics.StackTrace.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.IO.Compression.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.IO.FileSystem.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.IO.FileSystem.DriveInfo.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.IO.FileSystem.Primitives.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.IO.Pipes.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Reflection.Metadata.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Security.AccessControl.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Security.Claims.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.Encoding.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.Primitives.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Security.Principal.Windows.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Text.Encoding.CodePages.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Threading.Thread.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.ValueTuple.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Xml.ReaderWriter.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Xml.XmlDocument.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Xml.XPath.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Xml.XPath.XDocument.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\vbc.exe
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\vbc.exe.config
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\vbc.rsp
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\VBCSCompiler.exe
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\VBCSCompiler.exe.config
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\Antlr3.Runtime.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\EntityFramework.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\EntityFramework.SqlServer.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.AI.Agent.Intercept.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.AI.DependencyCollector.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.AI.PerfCounterCollector.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.AI.ServerTelemetryChannel.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.AI.Web.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.AI.WindowsServer.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.ApplicationInsights.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.Web.Infrastructure.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\Newtonsoft.Json.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.Helpers.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.Mvc.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.Optimization.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.Razor.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.WebPages.Deployment.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.WebPages.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.WebPages.Razor.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\WebGrease.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\EntityFramework.xml
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\EntityFramework.SqlServer.xml
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.Helpers.xml
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.Mvc.xml
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.Optimization.xml
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.Razor.xml
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.WebPages.xml
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.WebPages.Deployment.xml
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.WebPages.Razor.xml
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\Antlr3.Runtime.pdb
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\Newtonsoft.Json.xml
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.ApplicationInsights.xml
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.AI.DependencyCollector.xml
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.AI.ServerTelemetryChannel.xml
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.AI.WindowsServer.xml
+E:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.AI.Web.xml
+E:\New\OneProject - Copy\IAICertification\IAICertification\obj\Debug\IAICertification.csprojResolveAssemblyReference.cache
+E:\New\OneProject - Copy\IAICertification\IAICertification\obj\Debug\IAICertification.csproj.CoreCompileInputs.cache
+E:\New\OneProject - Copy\IAICertification\IAICertification\obj\Debug\IAICertification.dll
+E:\New\OneProject - Copy\IAICertification\IAICertification\obj\Debug\IAICertification.pdb
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\ApplicationInsights.config
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\IAICertification.dll.config
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\IAICertification.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\IAICertification.pdb
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\csc.exe
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\csc.exe.config
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\csc.rsp
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\csi.exe
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\csi.exe.config
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\csi.rsp
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\Microsoft.CSharp.Core.targets
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\Microsoft.VisualBasic.Core.targets
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\Microsoft.Win32.Primitives.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.AppContext.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Collections.Immutable.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Console.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Diagnostics.Process.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Diagnostics.StackTrace.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.IO.Compression.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.IO.FileSystem.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.IO.FileSystem.DriveInfo.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.IO.FileSystem.Primitives.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.IO.Pipes.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Reflection.Metadata.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Security.AccessControl.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Security.Claims.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.Encoding.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.Primitives.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Security.Principal.Windows.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Text.Encoding.CodePages.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Threading.Thread.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.ValueTuple.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Xml.ReaderWriter.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Xml.XmlDocument.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Xml.XPath.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\System.Xml.XPath.XDocument.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\vbc.exe
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\vbc.exe.config
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\vbc.rsp
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\VBCSCompiler.exe
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\roslyn\VBCSCompiler.exe.config
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\Antlr3.Runtime.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\EntityFramework.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\EntityFramework.SqlServer.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.AI.Agent.Intercept.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.AI.DependencyCollector.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.AI.PerfCounterCollector.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.AI.ServerTelemetryChannel.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.AI.Web.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.AI.WindowsServer.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.ApplicationInsights.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.Web.Infrastructure.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\Newtonsoft.Json.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.Helpers.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.Mvc.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.Optimization.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.Razor.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.WebPages.Deployment.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.WebPages.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.WebPages.Razor.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\WebGrease.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\EntityFramework.xml
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\EntityFramework.SqlServer.xml
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.Helpers.xml
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.Mvc.xml
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.Optimization.xml
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.Razor.xml
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.WebPages.xml
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.WebPages.Deployment.xml
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.Web.WebPages.Razor.xml
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\Antlr3.Runtime.pdb
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\Newtonsoft.Json.xml
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.ApplicationInsights.xml
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.AI.DependencyCollector.xml
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.AI.ServerTelemetryChannel.xml
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.AI.WindowsServer.xml
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\Microsoft.AI.Web.xml
+G:\New\OneProject - Copy\IAICertification\IAICertification\obj\Debug\IAICertification.csprojResolveAssemblyReference.cache
+G:\New\OneProject - Copy\IAICertification\IAICertification\obj\Debug\IAICertification.csproj.CoreCompileInputs.cache
+G:\New\OneProject - Copy\IAICertification\IAICertification\obj\Debug\IAICertification.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\obj\Debug\IAICertification.pdb
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\ClosedXML.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\DocumentFormat.OpenXml.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\ExcelNumberFormat.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\FastMember.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.IO.FileSystem.Primitives.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\System.IO.Packaging.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\ClosedXML.pdb
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\ClosedXML.xml
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\DocumentFormat.OpenXml.xml
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\ExcelNumberFormat.xml
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\CrystalDecisions.CrystalReports.Engine.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\CrystalDecisions.ReportSource.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\CrystalDecisions.Shared.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\CrystalDecisions.ReportAppServer.DataDefModel.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\CrystalDecisions.ReportAppServer.ClientDoc.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\CrystalDecisions.ReportAppServer.ReportDefModel.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\CrystalDecisions.ReportAppServer.Controllers.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\CrystalDecisions.ReportAppServer.CommLayer.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\CrystalDecisions.ReportAppServer.DataSetConversion.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\CrystalDecisions.ReportAppServer.Prompting.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\CrystalDecisions.ReportAppServer.XmlSerialize.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\CrystalDecisions.ReportAppServer.CubeDefModel.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\CrystalDecisions.ReportAppServer.CommonObjectModel.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\CrystalDecisions.ReportAppServer.ObjectFactory.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\CrystalDecisions.ReportAppServer.CommonControls.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\stdole.dll
+G:\New\OneProject - Copy\IAICertification\IAICertification\bin\CrystalDecisions.Web.dll

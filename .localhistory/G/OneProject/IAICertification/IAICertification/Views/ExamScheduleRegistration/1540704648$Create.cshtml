@@ -1,0 +1,250 @@
+﻿@model IAICertification.ViewModels.ExamScheduleRegistration.CreateViewModel
+@using IAICertification.Extensions;
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+}
+
+<div class="panel">
+    <div class="panel-header">
+        <h3 class="panel-title">Registrasi Ujian</h3>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            @using (Html.BeginForm("SearchExamSchedule", "ExamSchedule", FormMethod.Post, new { @class = "form-horizontal" }))
+            {
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        @Html.Label("MemberID", "No Anggota", new { @class = "col-lg-4 u-control-label" })
+                        <div class="col-lg-8">
+                            @Html.TextBox("MemberID", Model.MemberId, new { @class = "form-control", @disabled = "true" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.Label("MembershipType", "Jenis Kepesertaan", new { @class = "col-lg-4 u-control-label" })
+                        <div class="col-lg-8">
+                            @Html.DropDownList("MembershipTypeId", new SelectList(Model.MembershipTypes, "Id", "Name", TempData["MembershipType"]), "Pilih Jenis Kepesertaan", new { @class = "form-control", @validationName = "Jenis Kepesertaan" })
+                            <span class="red-text" type="error-msg" for="MembershipTypeId"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.Label("Certification", "Sertifikasi", new { @class = "col-lg-4 u-control-label" })
+                        <div class="col-lg-8">
+                            @Html.DropDownList("CertificationId", new SelectList(Model.Certifications, "Id", "Name", TempData["Certification"]), "Pilih Sertifikasi", new { @class = "form-control", @validationName = "Sertifikasi" })
+                            <span class="red-text" type="error-msg" for="CertificationId"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-lg-12">
+                            <button type="submit" class="btn btn-default u-next-toggle-btn" id="btnSearch">Cari</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        @Html.Label("Period", "Periode", new { @class = "col-lg-4 u-control-label" })
+                        <div class="col-lg-8">
+                            @Html.DropDownList("PeriodId", new SelectList(Model.Periods, "Id", "Name", TempData["Period"]), "Semua", new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.Label("Region", "Wilayah", new { @class = "col-lg-4 u-control-label" })
+                        <div class="col-lg-8">
+                            @Html.DropDownList("RegionId", new SelectList(Model.Regions, "Id", "Name", TempData["Region"]), "Semua", new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.Label("Location", "Lokasi", new { @class = "col-lg-4 u-control-label" })
+                        <div class="col-lg-8">
+                            @Html.DropDownList("LocationId", new SelectList(Model.Locations, "Id", "Name", TempData["Location"]), "Semua", new { @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @if (Model.ExamSchedules != null && Model.Documents != null)
+            {
+                <div name="registration-data">
+                    <div class="col-lg-12" style="margin-bottom: 20px;">
+                        <ul class="nav nav-tabs">
+                            <li class="active"><a data-to="document">Dokumen</a></li>
+                            <li><a data-to="exam-schedule">Jadwal Ujian</a></li>
+                        </ul>
+                    </div>
+
+                    <div name="document" class="col-lg-12 u-panel">
+                        <table class="table" >
+                            <thead>
+                                <tr>
+                                    <th>Dokumen</th>
+                                    <th>Status Dokumen</th>
+                                    <th>Upload Dokumen</th>
+                                    <th>File</th>
+                                    <th>Tanggal Upload</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.Documents)
+                                {
+                                    <tr>
+                                        <td>@item.Name</td>
+                                        <td id="status-@item.Id">
+                                            @{ 
+                                                var data = item.Documents.Where(x => x.MemberId == Model.MemberId)
+                                                            .Where(x => x.CertificationId == (int)TempData["Certification"]);
+                                            }
+                                            @(data.Count() == 0 ? "" :
+                                                                (data.LastOrDefault().DocumentVerifications.Count() < 1 ? "Belum Diverifikasi" :
+                                                                (data.LastOrDefault().DocumentVerifications
+                                                                .OrderByDescending(x => x.Date)
+                                                                .FirstOrDefault().Approved == -1 ? "Ditolak" : "Diterima")))
+                                        </td>
+                                        <td>
+                                            @if (data.Count() == 0 || data.LastOrDefault().DocumentVerifications.Count() <= 0 ||
+                                                data.LastOrDefault().DocumentVerifications
+                                                                .OrderByDescending(x => x.Date)
+                                                                .FirstOrDefault().Approved == -1)
+                                            {
+                                            <div class="col-lg-12">
+                                                <input type="file" class="btn btn-default col-lg-9" id="file-@item.Id">
+                                                <button type="button" class="col-lg-3 btn btn-primary btn-upload" onclick="upload(@item.Id)">Upload</button>
+                                            </div>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (data.Count() > 0)
+                                            {
+                                            <a download="" id="link-@item.Id" href="@(data.Count() == 0 ? "" : "/Document/Download/?url=" + data.LastOrDefault().Path)"><span class="glyphicon glyphicon-cloud-download"></span></a>
+                                            }
+                                        </td>
+                                        <td>@(data.Count() == 0 ? "" : data.FirstOrDefault().UploadedDate.ToShortDateString())</td>
+                                    </tr>
+                                    }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div name="exam-schedule" class="col-lg-12 hidden u-panel">
+                        @if (Model.IsPacket(Model.MemberId, (int)TempData["Certification"], (int)TempData["MembershipType"], 0))
+                        {
+                            <h2>Harga Paket: Rp. @Model.GetPrice((int)TempData["Certification"], (int)TempData["MembershipType"]).ToMoney()</h2>
+                        }
+
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>@Html.CheckBox("select-all")</th>
+                                    <th>Subjek Ujian</th>
+                                    <th>Tanggal Ujian</th>
+                                    <th>Waktu Ujian</th>
+                                    <th>Status Kepersertaan</th>
+                                    <th>Wilayah</th>
+                                    <th>Lokasi</th>
+                                    <th>Biaya</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{ int i = 0; }
+                                @foreach (var item in Model.ExamSchedules)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.Hidden("Ids[" + @i + "].Key", item.Id)
+                                            @Html.CheckBox("Ids[" + @i + "].Value")
+                                        </td>
+                                        <td>@item.ExamSchedule.Course.Name</td>
+                                        <td>@item.GetStartDateTime().ToShortDateString()</td>
+                                        <td>@item.GetStartDateTime().TimeOfDay.ToTime() - @item.GetEndDateTime().TimeOfDay.ToTime()</td>
+                                        <td> 
+                                            @Model.GetStatus(item.ExamSchedule.CourseId, Model.MemberId)
+                                        </td>
+                                        <td>@Model.GetRegion(item.Location.RegionId)</td>
+                                        <td>@item.Location.Name</td>
+                                        <td>@(Model.IsPacket(Model.MemberId, item.ExamSchedule.Course.CertificationId, (int)TempData["MembershipType"], item.ExamSchedule.CourseId) ? "Harga Paket" : "Rp. " + Model.GetPrice((int)TempData["MembershipType"], item.ExamSchedule.CourseId, Model.MemberId).ToMoney())</td>
+                                    </tr>
+                                    i++;
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="col-lg-12">
+                        <button type="button" class="btn btn-primary" btn-type="save">Simpan</button>
+                        <button type="button" class="btn btn-default" btn-type="back">Kembali</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="agreementModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="exampleModalLabel">Surat Pernyataan</h4>
+            </div>
+            <div class="modal-body">
+                @if (Model.Certification == 0 && Model.Certifications.Count() > 0)
+                {
+                    <span>
+                        @Html.Raw(Server.HtmlDecode(Model.Certifications.FirstOrDefault().Agreement))
+                    </span>
+                }
+
+                <div class="form-group">
+                    @Html.CheckBox("Agreement", new { @class = "col-lg-1 u-control-label", @validationName = "Surat pernyataan" })
+                    <div class="col-lg-11">
+                        Saya Menyetujui Surat Pernyataan ini dalam keadaan sadar dan tidak dibawah tekanan.
+                        <br />
+                        <span class="red-text" type="error-msg" for="Agreement"></span>
+                    </div>
+                </div>
+                <br />
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" btn-type="save">Simpan</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Kembali</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script type="text/javascript">
+        function upload(id) {
+            var files = $('#file-' + id).get(0).files;
+
+            if (files.length <= 0) {
+
+            }
+
+            if (files.length > 0) {
+                var data = new FormData();
+                data.append('file', files[0]);
+                data.append('typeId', id);
+                data.append('certification', $('#CertificationId').val())
+                $.ajax({
+                    url: '/Document/Upload',
+                    type: 'post',
+                    data: data,
+                    processData: false,
+                    contentType: false,
+                    success: function (response) {
+                        $.growl({ message: "Dokumen sudah diupload", style: 'notice', title: 'Berhasil', duration: 1000 });
+
+                        $('#status-' + id).html("Belum Diverifikasi");
+                        $('#link-' + id).attr('href', '/Document/Download/?url=' + response);
+                        $('#file-' + id).val('');
+                    },
+                    error: function (jqXhr, status, error) {
+                        $('#status-' + id).html("");
+                    }
+                });
+            }
+        }
+    </script>
+    <script src="~/Scripts/ExamScheduleRegistration/create-script.js"></script>
+}

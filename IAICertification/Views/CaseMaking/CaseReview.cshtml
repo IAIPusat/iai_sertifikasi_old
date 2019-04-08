@@ -1,0 +1,61 @@
+﻿@model IAICertification.ViewModels.CaseMaking.CaseReviewViewModel
+@using IAICertification.Extensions;
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+}
+
+<div>
+    <br />
+    <div class="row">
+        <div class="panel">
+            <div class="panel-header">
+                <h3 class="panel-title">Histori Review Soal</h3>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <hr class="navbar-inverse" />
+
+                        <table class="table table-bordered u-ble-center">
+                            <thead>
+                                <tr>
+                                    <th>Sertifikasi</th>
+                                    <th>Subjek Ujian</th>
+                                    <th>Tipe Soal</th>
+                                    <th>ID Pembuatan Soal</th>
+                                    <th>Tanggal Mulai</th>
+                                    <th>Tanggal Selesai</th>
+                                    <th>Jumlah Soal direview</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.reviewerDetails)
+                                {
+                                    <tr>
+                                        <td>@item.CaseMaking.Course.Certification.Name</td>
+                                        <td>@item.CaseMaking.Course.Name</td>
+                                        <td>@item.CaseMaking.CaseType.Name</td>
+                                        <td>@item.CaseMakingId</td>
+                                        <td>@item.StartDate.ToShortDateString()</td>
+                                        <td>@item.EndDate.ToShortDateString()</td>
+                                        <td>@item.CaseReviews.Select(r => r.CaseId).Distinct().Count() / @item.Count</td>
+                                        <td>
+                                            @(item.CaseReviews.Select(x => x.Case).Distinct().Where(x => x.CaseReviews.Count() > 0 && x.CaseReviews.OrderByDescending(y => y.ReviewDate).FirstOrDefault().Status == 1).Count() == item.Count ?
+                                                    "" : "Belum ") Selesai
+                                        </td>
+                                        <td>
+                                            <a href="/CaseMaking/CaseReviewDetail?id=@item.Id" class="btn-edit"><i class="fa fa-pencil"></i></a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

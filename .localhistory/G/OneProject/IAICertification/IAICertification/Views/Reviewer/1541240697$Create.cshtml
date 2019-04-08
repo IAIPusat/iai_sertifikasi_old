@@ -1,0 +1,532 @@
+﻿@model IAICertification.ViewModels.Reviewer.CreateViewModel
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Reviewer
+}
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">Tambah Reviewer</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            @using (Html.BeginForm("Create", "Reviewer", FormMethod.Post, new { id = "form" }))
+            {
+                <div class="row">
+                    <div class="col-lg-3">
+                        <div class="col-lg-12" align="center">
+                            <img src="~/Content/Images/ikatan-akuntansi-indonesia.png" alt="Alternate Text" onclick="$('#changeFoto').click()" id="foto" width="200" height="200" />
+                            <input type="file" style="display: none" id="changeFoto" name="file" onchange="readURL(this)" value="" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-lg-9">
+                        <div class="form-group">
+                            <ul class="nav nav-tabs">
+                                <li class="active"><a to="#info">Informasi Personal</a></li>
+                                <li><a to="#history">Riwayat</a></li>
+                                <li><a to="#account">Akun</a></li>
+                                <li><a to="#honor">Honor</a></li>
+                            </ul>
+                        </div>
+
+                        <hr />
+
+                        <div id="info" class="u-panel">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div>
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="row">
+                                                    <div class="col-lg-6">
+                                                        <div class="form-group">
+                                                            @Html.Label("IAIMemberNumber", "Nomor Anggota IAI", new { @class = "control-label" })
+                                                            @Html.TextBox("IAIMemberNumber", "", new { @class = "form-control", @disabled = "disabled" })
+                                                            <span class="red-text">
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <div class="form-group">
+                                                            <br />
+                                                            <button type="button" class="form-control btn btn-primary" id="btnFetch">Generate</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <div class="form-group">
+                                                    @Html.Label("Name", "Nama", new { @class = "control-label" })
+                                                    @Html.TextBox("Name", "", new { @class = "form-control", @id = "Name", @validationName = "Nama" })
+                                                    <span class="red-text" type="error-msg" for="Name"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <div class="row">
+                                                    <div class="col-lg-6">
+                                                        <div class="form-group">
+                                                            @Html.Label("User.IdentityCardNumber", "No. KTP", new { @class = "control-label" })
+                                                            @Html.TextBox("User.IdentityCardNumber", "", new { @class = "form-control", @type = "number", @validationName = "No. KTP" })
+                                                            <span class="red-text" type="error-msg" for="User.IdentityCardNumber"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-6">
+                                                        <div class="form-group">
+                                                            @Html.Label("User.TaxNumber", "No. NPWP", new { @class = "control-label" })
+                                                            @Html.TextBox("User.TaxNumber", "", new { @class = "form-control", @type = "number" })
+                                                            <span class="red-text">
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <div class="row">
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            @Html.Label("User.BirthPlace", "Tempat Lahir", new { @class = "control-label" })
+                                                            @Html.TextBox("User.BirthPlace", "", new { @class = "form-control", @validationName = "Tempat lahir" })
+                                                            <span class="red-text" type="error-msg" for="User.BirthPlace"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            @Html.Label("User.BirthDate", "BirthDate", new { @class = "control-label" })
+                                                            <div class="input-group date">
+                                                                <input id="User.BirthDate" name="User.BirthDate" type="datetime" class="form-control" validationName="Tanggal lahir" />
+                                                                <span class="input-group-addon">
+                                                                    <span class="glyphicon glyphicon-calendar"></span>
+                                                                </span>
+                                                            </div>
+                                                            <span class="red-text" type="error-msg" for="User.BirthDate"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            @Html.Label("User.Gender", "Jenis Kelamin", new { @class = "control-label" })
+                                                            <select id="User.Gender" name="User.Gender" class="form-control" validationName="Jenis kelamin">
+                                                                <option value="">Pilih Jenis Kelamin</option>
+                                                                <option id="male" value="male">Laki-Laki</option>
+                                                                <option id="female" value="female">Perempuan</option>
+                                                            </select>
+                                                            <span class="red-text" type="error-msg" for="User.Gender"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <div class="form-group">
+                                                    @Html.Label("User.Address", "Alamat", new { @class = "control-label" })
+                                                    @Html.TextArea("User.Address", new { @class = "form-control" })
+                                                    <span class="red-text">
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <div class="row">
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            @Html.Label("User.Province", "Provinsi", new { @class = "control-label" })
+                                                            @Html.DropDownList("User.Province", new SelectList(Model.Provinces, "Id", "Name"), "Pilih Provinsi", new { @class = "form-control" })
+                                                            <span class="red-text">
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            @Html.Label("User.City", "Kota/Kabupaten", new { @class = "control-label" })
+                                                            @Html.DropDownList("User.City", new SelectList(new List<String>()), "Pilih Kota/Kabupaten", new { @class = "form-control" })
+                                                            <span class="red-text">
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            @Html.Label("User.District", "Kecamatan", new { @class = "control-label" })
+                                                            @Html.TextBox("User.District", "", new { @class = "form-control" })
+                                                            <span class="red-text">
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <div class="row">
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            @Html.Label("User.Job", "Profesi", new { @class = "control-label" })
+                                                            @Html.TextBox("User.Job", "", new { @class = "form-control" })
+                                                            <span class="red-text">
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            @Html.Label("User.EmailIAI", "Email IAI", new { @class = "control-label" })
+                                                            @Html.TextBox("User.EmailIAI", "", new { @class = "form-control", @id = "Email1" })
+                                                            <span class="red-text">
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <div class="form-group">
+                                                            @Html.Label("User.Phonenumber", "No. Telp", new { @class = "control-label" })
+                                                            @Html.TextBox("User.Phonenumber", "", new { @class = "form-control", @type = "tel" })
+                                                            <span class="red-text">
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-lg-12">
+                                                <div class="row">
+                                                    <div class="col-lg-6">
+                                                        <div class="form-group">
+                                                            @Html.Label("User.BankName", "Nama Bank", new { @class = "control-label" })
+                                                            @Html.TextBox("User.BankName", "", new { @class = "form-control" })
+                                                            <span class="red-text">
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-6">
+                                                        <div class="form-group">
+                                                            @Html.Label("User.BankAccountNumber", "No. Rekening", new { @class = "control-label" })
+                                                            @Html.TextBox("User.BankAccountNumber", "", new { @class = "form-control", @type = "number" })
+                                                            <span class="red-text">
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="history" class="u-panel hidden">
+                            <div class="form-group">
+                                <ul class="nav nav-tabs">
+                                    <li class="active"><a to="#education">Pendidikan</a></li>
+                                    <li><a to="#work">Pekerjaan</a></li>
+                                    <li><a to="#certification">Sertifikasi</a></li>
+                                </ul>
+                            </div>
+
+                            <hr />
+
+                            <div id="education" class="u-panel">
+                                <div class="row">
+                                    <div class="col-lg-3">
+                                        <div class="form-group">
+                                            @Html.Label("info-1", "Pendidikan", new { @class = "control-label" })
+                                            @Html.TextBox("info-1", "", new { @class = "form-control", @validationName = "Pendidikan" })
+                                            <span class="red-text" type="error-msg" for="info-1"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="form-group">
+                                            @Html.Label("info-2", "Instansi Pendidikan", new { @class = "control-label" })
+                                            @Html.TextBox("info-2", "", new { @class = "form-control", @validationName = "Instansi pendidikan" })
+                                            <span class="red-text" type="error-msg" for="info-2"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            @Html.Label("info-3", "Periode", new { @class = "control-label" })
+                                            @Html.TextBox("info-3", "", new { @class = "form-control", @validationName = "Periode" })
+                                            <span class="red-text" type="error-msg" for="info-3"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2">
+                                        <div class="form-group">
+                                            <label class="control-label"></label>
+                                            <button type="button" class="form-control btn btn-danger btnSaveToTable">Simpan</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Pendidikan</th>
+                                                    <th>Instansi Pendidikan</th>
+                                                    <th>Periode</th>
+                                                    <th>Hapus</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="work" class="u-panel hidden">
+                                <div class="row">
+                                    <div class="col-lg-3">
+                                        <div class="form-group">
+                                            @Html.Label("info-1", "Jabatan", new { @class = "control-label" })
+                                            @Html.TextBox("info-1", "", new { @class = "form-control", @validationName = "Jabatan" })
+                                            <span class="red-text" type="error-msg" for="info-1"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="form-group">
+                                            @Html.Label("info-2", "Nama Perusahaan", new { @class = "control-label" })
+                                            @Html.TextBox("info-2", "", new { @class = "form-control", @validationName = "Nama perusahaan" })
+                                            <span class="red-text" type="error-msg" for="info-2"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            @Html.Label("info-3", "Periode Kerja", new { @class = "control-label" })
+                                            @Html.TextBox("info-3", "", new { @class = "form-control", @validationName = "Periode kerja" })
+                                            <span class="red-text" type="error-msg" for="info-3"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2">
+                                        <div class="form-group">
+                                            <label class="control-label"></label>
+                                            <button type="button" class="form-control btn btn-danger btnSaveToTable">Simpan</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Jabatan</th>
+                                                    <th>Nama Perusahaan</th>
+                                                    <th>Periode Kerja</th>
+                                                    <th>Hapus</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="certification" class="u-panel hidden">
+                                <div class="row">
+                                    <div class="col-lg-3">
+                                        <div class="form-group">
+                                            @Html.Label("info-1", "Jenis Sertifikasi", new { @class = "control-label" })
+                                            @Html.TextBox("info-1", "", new { @class = "form-control", @validationName = "Jenis sertifikasi" })
+                                            <span class="red-text" type="error-msg" for="info-1"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="form-group">
+                                            @Html.Label("info-2", "Tgl Sertifikasi", new { @class = "control-label" })
+
+                                            <div class="input-group date">
+                                                <input id="info-2" name="info-2" type="datetime" validationName="Tanggal sertifikasi" class="form-control" />
+                                                <span class="input-group-addon">
+                                                    <span class="glyphicon glyphicon-calendar"></span>
+                                                </span>
+                                            </div>
+                                            <span class="red-text" type="error-msg" for="info-2"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            @Html.Label("info-3", "File Pendukung", new { @class = "control-label" })
+                                            <input type="file" class="form-control" name="info-3" validationName="File pendukung" value="" />
+                                            <span class="red-text" type="error-msg" for="info-3"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2">
+                                        <div class="form-group">
+                                            <label class="control-label"></label>
+                                            <button type="button" class="form-control btn btn-danger btnSaveToTable">Simpan</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Jenis Sertifikasi</th>
+                                                    <th>Tgl Sertifikasi</th>
+                                                    <th>File Pendukung</th>
+                                                    <th>Hapus</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="account" class="u-panel hidden">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div>
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="form-group">
+                                                    @Html.Label("User.Email", "Email", new { @class = "control-label" })
+                                                    @Html.TextBox("User.Email", "", new { @class = "form-control", @id = "Email2", @validationName = "Email" })
+                                                    <span class="red-text" type="error-msg" for="User.Email"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <div class="row">
+                                                    <div class="col-lg-6">
+                                                        <div class="form-group">
+                                                            @Html.Label("User.Password", "Password", new { @class = "control-label" })
+                                                            @Html.TextBox("User.Password", "", new { @class = "form-control", @type = "password", @id = "Password", @validationName = "Password" })
+                                                            <span class="red-text" type="error-msg" for="User.Password"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-2">
+                                                        <div class="form-group">
+                                                            <br />
+                                                            <button type="button" class="form-control btn btn-primary" id="btnResetPassword">Reset</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="honor" class="u-panel hidden">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                @Html.Label("Certification", "Sertifikasi", new { @class = "control-label" })
+                                                @Html.DropDownList("Certification", new SelectList(Model.Certifications, "Id", "Name"), "Pilih Sertifikasi", new { @validationName = "Sertifikasi", @class = "form-control" })
+                                                <span class="red-text" type="error-msg" for="Certification"></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                @Html.Label("CaseRole", "Tipe Soal", new { @class = "control-label" })
+                                                @Html.DropDownList("CaseRole", new SelectList(Model.CaseRoles, "Id", "Name"), "Pilih Tipe Soal", new { @validationName = "Tipe soal", @class = "form-control" })
+                                                <span class="red-text" type="error-msg" for="CaseRole"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                @Html.Label("MaxReview", "Maximum Review", new { @class = "control-label" })
+                                                @Html.TextBox("MaxReview", "", new { @validationName = "Jumlah mmaksimum review", @type = "number", @class = "form-control" })
+                                                <span class="red-text" type="error-msg" for="MaxReview"></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                @Html.Label("CaseType", "Jenis Soal", new { @class = "control-label" })
+                                                @Html.DropDownList("CaseType", new SelectList(Model.CaseTypes, "Id", "Name"), "Pilih Jenis Soal", new { @validationName = "Jenis soal", @class = "form-control" })
+                                                <span class="red-text" type="error-msg" for="CaseType"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <div class="form-group">
+                                                @Html.Label("Fee", "Honor", new { @class = "control-label" })
+                                                @Html.TextBox("Fee", "", new { @validationName = "Honor", @type = "number", @class = "form-control" })
+                                                <span class="red-text" type="error-msg" for="Fee"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row" style="float: right">
+                                        <div class="col-lg-2">
+                                            <div class="form-group">
+                                                <button type="button" class="btn btn-danger btn-add">Tambah Spesifikasi Honor</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr />
+                                <div class="col-lg-12">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Sertifikasi</th>
+                                                <th>Tipe Soal</th>
+                                                <th>Jenis Soal</th>
+                                                <th>Max Review</th>
+                                                <th>Honor</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel-button-group" style="margin-top: 20px">
+                            <button type="button" class="btn btn-danger" id="btnSaveAll">Simpan</button>
+                            <button type="button" class="btn btn-default" btn-type="back">Kembali</button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        function readURL(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+
+                reader.onload = function (e) {
+                    $('#foto')
+                        .attr('src', e.target.result);
+
+                    var data = new FormData();
+                    data.append("url", input.files[0]);
+                    $.ajax({
+                        url: '/Image/Save',
+                        data: data,
+                        type: 'POST',
+                        processData: false,
+                        contentType: false,
+                        success: function (response, status, jqXhr) {
+
+                        }
+                    });
+                };
+
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+    <script src="~/Scripts/Tutor/script.js"></script>
+    <script src="~/Scripts/Reviewer/create-script.js"></script>
+}

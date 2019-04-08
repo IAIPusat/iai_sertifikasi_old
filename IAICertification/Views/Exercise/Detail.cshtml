@@ -1,0 +1,87 @@
+﻿@model IAICertification.ViewModels.Exercise.DetailViewModel
+
+@{
+    ViewBag.Title = "Detail";
+    Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+}
+
+<div class="panel">
+    <div class="panel-header">
+        <h3 class="panel-title">Ujian</h3>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            @using (Html.BeginForm("Detail", "Exercise", FormMethod.Post, new { @class = "form-horizontal", @id = "form-exam" }))
+    {
+        @Html.AntiForgeryToken();
+int i = 0;
+foreach (var caseIn in Model.Cases)
+{
+        <div class="col-lg-12" style="padding: 15px">
+            <div class="form-check">
+                <div class="form-check-label" type="question">
+                    @Html.Hidden("answers[" + @i + "].Key", caseIn.Id)
+                    @(i + 1). @Html.Raw(Server.HtmlDecode(caseIn.Question))
+                </div>
+                @if (caseIn.Image != null && caseIn.Image != "")
+        {
+            <img src="@("/Files/" + caseIn.Image)" style="max-height: 200px; margin-bottom: 20px" alt="Alternate Text" />
+}
+            </div>
+
+            @if (caseIn.CaseChoices.Count == 0)
+    {
+        <textarea name="answers[@i].Value" id="editor-@caseIn.Id" identifier="@caseIn.Id" class="ck-editor editor-answer form-control" rows="10" cols="80">@(Model.Answers != null ? Model.Answers.Where(x => x.Key == caseIn.Id).FirstOrDefault().Value : "")</textarea>
+if (caseIn.AnswerImage != null && caseIn.AnswerImage != "")
+{
+        <img src="@("/Files/" + caseIn.AnswerImage)" style="padding: 5px; max-height: 200px" />
+}
+}
+else
+{
+int j = 0;
+foreach (var choice in caseIn.CaseChoices)
+{
+        <div class="input-group choice" style="background-color: lightgray">
+            <span class="input-group-addon" id="basic-addon1">@((char)(j + 'A'))</span>
+            <span class="input-group-addon" id="basic-addon1">
+                <input type="radio" class="form-check-input" name="answers[@i].Value" id="answers-@caseIn.Id" value="@choice.Id" @(Model.Answers != null && choice.Id.ToString() == Model.Answers.Where(x => x.Key == caseIn.Id).FirstOrDefault().Value ? "checked" : "")>
+            </span>
+            <input type="text" class="form-control" placeholder="" aria-describedby="basic-addon1" value="@Html.Raw(Server.HtmlDecode(choice.Answer))" disabled>
+            @if (choice.AnswerImage != null && choice.AnswerImage != "")
+    {
+        <img src="@("/Files/" + choice.AnswerImage)" style="padding: 5px; max-height: 200px" />
+}
+        </div>
+        <br />
+j++;
+}
+}
+
+            @if (Model.Answers != null)
+    {
+        <div class="form-check" style="margin-top: 10px;">
+            <div class="form-check-label">
+                Jawaban Benar: @(caseIn.CaseMakerDetail.CaseMaking.CaseType.Name.ToLower() == "pilihan ganda" ? caseIn.CaseChoice.Answer : caseIn.Answer)
+            </div>
+        </div>
+}
+        </div>
+i++;
+}
+
+if (Model.Answers == null)
+{
+        <div class="col-lg-12" style="margin-top: 10px;">
+            <div class="form-group">
+                <div class="col-lg-3">
+                    <button type="submit" class="btn btn-primary form-control">Lihat Penjelasan</button>
+                </div>
+            </div>
+        </div>
+}
+}
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,78 @@
+﻿@model IAICertification.ViewModels.Member.DetailViewModel
+
+@{
+    ViewBag.Title = "Detail";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Peserta
+}
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">Lihat Peserta</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="row u-next-toggle form-horizontal">
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                @Html.Label("Certification", "Nomor Anggota", new { @class = "col-lg-4 u-control-label" })
+                                <div class="col-lg-8">
+                                    @Html.TextBox("CertificationId", (Model.Member.MemberId == null || Model.Member.MemberId == "" ? "" : Model.Member.MemberId) , new { @class = "form-control", @disabled = "disabled" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("CaseRole", "Nama Anggota", new { @class = "col-lg-4 u-control-label" })
+                                <div class="col-lg-8">
+                                    @Html.TextBox("CaseRoleId", Model.Member.Name, new { @class = "form-control", @disabled = "disabled" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row u-next-toggle">
+                        <div class="col-lg-12">
+                            <table class="table table-bordered u-table-center">
+                                <thead>
+                                    <tr>
+                                        <th>No Peserta Ujian</th>
+                                        <th>Periode</th>
+                                        <th>Sertifikasi</th>
+                                        <th>Subjek Ujian</th>
+                                        <th>Status Kepesertaan</th>
+                                        <th>Hasil Ujian</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.ExamScheduleRegistrations)
+                                    {
+                                        <tr>
+                                            <td>@item.ExamScheduleLocation.ExamSchedule.Course.Certification.CertificationMembers.Where(x => item.ExamScheduleRegistration.Date >= x.Date && item.ExamScheduleRegistration.Date <= x.Date.AddYears(x.Certification.Duration) && x.MemberId == item.ExamScheduleRegistration.MemberId).LastOrDefault().ExamMemberId</td>
+                                            <td>@item.ExamScheduleLocation.ExamSchedule.Period.Name</td>
+                                            <td>@item.ExamScheduleLocation.ExamSchedule.Course.Certification.Name</td>
+                                            <td>@item.ExamScheduleLocation.ExamSchedule.Course.Name</td>
+                                            <td>
+                                                @Model.GetMembershipStatus(item.ExamScheduleLocation.ExamSchedule.CourseId, item.ExamScheduleRegistration.MemberId, item)
+                                        </td>
+                                        <td>@Model.GetGraduationStatus(item.ExamScheduleLocation.ExamScheduleId, item.ExamScheduleRegistration.MemberId)</td>
+                                    </tr>
+                                }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

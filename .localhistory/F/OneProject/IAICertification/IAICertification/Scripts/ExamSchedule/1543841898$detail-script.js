@@ -1,0 +1,8 @@
+﻿$('.nav-tabs a').on('click', function () {
+    $(this).parents('ul').find('li.active').removeClass('active');
+    $(this).parent('li').addClass('active');
+
+    var container = $(this).parents('form');
+    container.find('.u-panel').not('.hidden').addClass('hidden');
+    container.find('[name="' + $(this).attr('to') + '"]').removeClass('hidden');
+});

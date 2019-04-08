@@ -1,0 +1,1880 @@
+﻿body {
+    margin : 0px;
+    padding : 0px;
+    font-family : 'Open Sans';
+    background-color : white;
+}
+
+[type="question"] p {
+    display: inline-block;
+}
+
+.footer1{
+    background-color :#ecf0f1;
+    width : 100%;
+    height : auto;
+    padding-bottom : 25px;
+    /*background-image : url('../Images/triangle2.png');*/
+    background-size : cover;
+}
+
+.iaiAddress{
+    line-height : 20px;
+}
+
+.footerHeader{
+    color : #333;
+    padding-top : 16px;
+    font-size : 18px;
+    font-weight : 600;
+    letter-spacing: 1px;
+}
+
+.underlinerBox{
+    background-color : #990000;
+    width : 30px;
+    height : 4px;
+    position : relative;
+    margin-bottom : 18px;
+}
+
+
+.footerTabList1{
+    padding : 0px;
+}
+
+
+.footerTabList1 li{
+    color : white;
+    width : auto;
+    display: inline-block;
+    list-style : none;
+    padding-bottom : 4px;
+    padding-top: 8px;
+    font-size : 18px;
+    border-bottom :1px solid transparent;
+    transition: all 0.5s ease;
+    
+    cursor: pointer;
+
+}
+.footerTabList1 li:hover{
+    border-bottom : 1px solid white;
+}
+.footerTabList1 li a{
+    color : white;
+    list-style : none;
+    font-size : 16px;
+    text-decoration : none;
+}
+
+
+.footerGroup1{
+    background-color : transparent;
+    float : left;
+    color : #666;
+    font-size : 110%;
+    padding-top :6px;
+}
+
+.imageLogoFooter{
+    padding-top : 0px;
+    padding-bottom : 4px;
+    width : 75%;
+    float : left;
+    color : white;
+    font-size : 110%;
+}
+
+
+.footerGroup2{
+    padding-top : 0px;
+    padding-bottom : 4px;
+    width : 90%;
+    float : left;
+    color : white;
+    font-size : 110%;
+}
+
+.footerGroup3{
+    padding-top : 0px;
+    float : left;
+    width : 90%;
+    color : #666;
+    font-size : 14px;
+}
+
+.header100{
+    width :100%;
+    float : left;
+}
+
+.sub-title{
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* GUTTER */
+.header1{
+    width : 100%;
+    padding : 8px 0px;
+    background : #fff;
+    position : fixed;
+    z-index : 1000!important;
+    box-shadow: 0px 0px 2px 2px rgba(0,0,0,0.1);
+    transition : all ease-in 0.3s;
+}
+.header1WhitOn{
+    background-color : white;
+}
+
+.header1.headerOnTop{
+    box-shadow: none;
+}
+
+
+/* NAVBAR */
+.fright{
+    float : right;
+}
+
+.navbarHeader li{
+    list-style : none;
+    display : inline; 
+    margin-left : 24px;
+    padding : 5px;
+    background-color : transparent;
+    border-bottom : 4px solid transparent;
+    transition : all ease-in 0.1s;
+}
+.navbarHeader a{color : black;
+                text-decoration :none;
+}
+/*.navbarHeader li:hover{
+    border-bottom : 4px solid #e74c3c;
+    color: #e74c3c;
+}*/
+
+
+.navbarHeader{
+    padding : 0px;
+    padding-top : 16px;
+}
+
+.perpelIcon{
+    color : white;
+    font-size : 36px!important;
+    padding-top : 8px;
+}
+
+.navProfileLink{
+    bottom : 0px;
+    position : relative;
+}
+
+.navbar{
+    width : 100%;
+    margin-bottom : 0px !important;
+}
+
+.navbarProfpicContent{
+    float : left;
+    list-style : none;
+}
+
+.navbarProfpicContent img{
+    height : 30px;
+    border-radius : 50%;
+}
+
+.navbarProfpicNama{
+    font-size : 120%;
+    color : white;
+    margin-left : 8px;
+}
+
+.fmLink{
+    float : left;
+    margin-right : 8px;
+    color : #9e061e;
+}
+
+.fmState {
+    letter-spacing : 4px;
+}
+
+.fmName { 
+    font-size : 160%;
+}
+
+.whiteScreen{
+    background-color : white;
+    width : 100%;
+    height : 100%;
+    position : fixed;
+    z-index : 100;
+    opacity : 0.9;
+    overflow : hidden;
+}
+.fmProfilePhoto img{
+    border-radius : 100%; float : left;
+}
+.fmProfilePhoto{
+    width : 25%; float : left;
+    margin-left : 8%;
+    margin-top : 10%;
+}
+.fmMenuAndStuff{
+    margin-left : 5%;
+    margin-top : 12%;
+    width : 56%;
+    border-radius : 100; float : left;
+}
+
+.fmMenuHeader{
+    background-color : grey;
+    position :  relative;
+    width : 100%;
+    height : auto;
+}
+
+.fmMenuBody{
+    
+    background-color : transparent;
+    position :  relative;
+    margin-top : 10%;   
+}
+
+.fmMenuBody ul li{
+    background-color : white;
+    width : 100%;
+    text-decoration : none;
+    color : red;
+    list-style : none;
+    font-size : 160%;
+    padding : 20px 40px;
+}
+
+.fmMenuBody ul li:first-child{
+    background-color : white;
+    width : 100%;
+    text-decoration : none;
+    color : red;
+    list-style : none;
+    font-size : 160%;
+    padding : 20px 40px;
+}
+
+.fmMenuBody ul{
+    padding-left:  0px;
+}
+
+
+.columnProfile{
+    height : auto;
+}
+
+#fm {
+    display :none;
+}
+
+.photoCircle img{
+    width : 80%;
+    margin-top : 0px;
+    border-radius : 100%;
+    border : 12px solid white;
+    box-shadow :2px 2px 5px 0px rgba(0,0,0,0.25);
+}
+
+.columnNavbar{
+    padding : 2px 0px 16px 0px;
+    background-color : white;
+    margin-bottom : 25px;
+    height : 60px;
+    box-shadow: 0 4px 2px -2px #efefef;
+}
+
+.navbarSecond li div{
+    padding : 5px 16px;
+    float : left;
+    list-style : none;
+    text-decoration : none;
+    font-size : 120%;
+    border-radius : 20px;
+    margin : 0px;
+    margin-right : 8px;
+    color : #9e061e;
+    border : 2px solid transparent;
+}
+
+.navbarSecond li div:hover{
+    border : 2px solid #9e061e;
+    background-color : #9e061e;
+    color : white;
+}
+
+.linkProfileBox{
+    color : black;
+    list-style : none;
+}
+
+
+.linkProfileBox{
+    cursor : pointer;
+}
+.linkProfileBox div{
+    background-size : cover;
+}
+
+.linkProfileBox ul{
+    padding : 0px;
+}
+
+.linkProfileBox ul li{
+    color : black;
+    list-style : none;
+    margin : 0px;
+}
+
+.navbarSecond li{
+    list-style : none;
+    margin : 0px;
+}
+
+.navbarSecond{
+    padding: 0px;
+    margin : 0px;
+    margin-top : 10px;
+}
+
+.topan{
+    position : fixed;
+    background-color : pink;
+    bottom : 0px;
+    font-size : 200%;
+}
+
+.navbarMobile{
+    width : 100%;
+    height : 100%;
+}
+
+/* LOGIN PAGE */
+.loginWrapper {
+    width: 320px;
+    height: auto;
+    background-color: white;
+    padding: 35px;
+    margin-top: 100px;
+}
+
+
+/* NAVBAR */
+.navbar1stlogo{
+    
+    margin-top : 12px;
+    color : white;
+    float : left;
+    padding-right : 16px;
+    margin-left : 0px;
+    font-size : 128%;
+    margin-bottom : 8px;
+}
+
+.navbar1stlinks{
+    margin-top : 12px;
+    margin-left : 24px;
+    color : white;
+    float : left;
+    padding-right : 16px;
+}
+
+.navbar1stlinks li {
+    list-style : none;
+    float : left;
+    margin-right : 8px;
+}
+
+.navbar1stlinks ul{
+    padding : 0px;
+}
+
+.navbar1stlinks li a{
+    color : white; 
+    text-decoration : none;
+    font-weight : 600;
+}
+
+.navbar1stlinks {
+    margin-left : 15px;
+}
+
+.navbar1stlogoAfter {
+    width : 1px;
+    background-color : white;
+    height : 30px;
+    float : left;
+    margin-top : 10px;
+}
+
+.nav2ndActive div{
+    color :  #9e061e ;
+    border-color : #9e061e !important;
+    border : 2px solid #9e061e;
+}
+
+.columnNavbar ul li:hover {
+    color : white !important;
+    background-color : #9e061e;
+}
+
+.hammyButton{
+    color : #9e061e;
+    background-color : transparent;
+    font-size : 160%;
+    padding-top : 4px;
+}
+
+
+/* PROFILE PANEL */
+.nameTitle{
+    margin-top : 25px;
+
+}
+
+#nameTag{
+    font-size : 140%;
+    font-weight : 600;
+}
+
+#titleTag{
+    font-size : 140%;
+    letter-spacing: 4px;
+}
+
+.numberBox {
+    text-align : center;
+    font-size : 120%;
+}
+
+.registerLink{
+    margin-top : 0px;
+    background-color : transparent;
+    padding : 25px 0px;
+    padding-top : 10px;
+    color : #454545;
+    border-radius : 16px;
+}
+
+.portalLinks{
+    margin-top : 25px;
+    background-color : #efefef;
+    padding : 25px;
+    padding-top : 10px;
+    color : red;
+    border-radius : 16px;
+}
+
+.form-group  label{
+    font-weight : 600;
+    letter-spacing : 2px;
+}
+
+.portalLinks a{
+    text-decoration : none;
+    list-style : none;
+    padding : 0px;
+    color : red;
+}
+
+.portalLinks li:hover{
+    font-weight : 600;
+    text-decoration : none;
+    color : red;
+}
+
+.portalLinks a:hover{
+    text-decoration : none;
+}
+
+.portalLinks ul{
+    text-decoration : none;
+    list-style : none;
+    padding : 0px;
+}
+
+.profileLink{
+    margin-top : 50px;
+}
+.profileLinkPrimary{
+    padding : 0px;
+}
+
+.profileLinkPrimary li {
+    list-style : none;
+    font-size : 160%;
+}
+
+
+/* PROFILE PANEL */
+.postProfilePicture{
+
+}
+
+.postProfilePicture img{
+    width : 100%;
+    border-radius : 50%;
+}
+
+.nopadding {
+   padding: 0 !important;
+   margin: 0 !important;
+}
+
+.nopaddingright {
+   padding-left: 0px !important;
+   margin: 0 !important;
+}
+
+.postText{
+    font-size : 136%;
+}
+
+.profileName{
+    font-size : 160%;
+    font-weight : 600;
+}
+
+.profileClass{
+    font-size : 140%;
+    letter-spacing : 2px;
+    padding-top : 0px;
+}
+
+.forceFull{
+    width : 100%;
+    height : 100%;
+}
+
+.makanEvent {
+}
+
+.post1{
+    padding-bottom : 20px;
+}
+
+.makanEvent img {
+    border-radius : 25px;
+}
+
+.postactionBox{
+    padding-top : 10px;
+}
+
+
+/* COLUMN ADS PART*/
+.columnAds{
+}
+
+.columnAds img{
+    border-radius : 25px;
+}
+
+.adsImg {
+    height : 100%;
+    width : 100%;
+    margin-bottom : 20px;
+}
+
+#lean_overlay {
+    position: fixed;
+    z-index:100;
+    top: 0px;
+    left: 0px;
+    height:100%;
+    width:100%;
+    background: #000;
+    display: none;
+}
+ 
+
+/* MODAL OR POPUP BOX */
+.popupContainer{
+	position:absolute;
+	width:330px;
+	height: auto;
+	left:45%;
+    padding : 24px 32px;
+    padding-top : 16px;
+    border-radius : 24px;
+	top:80px;
+	background: #FFF;
+}
+
+.fcText{
+    background-color : #efefef !important;
+}
+
+.iaiLogo{
+    width : 40%;
+}
+
+.loginText{
+    letter-spacing : 3px;
+    margin-top : 12px;
+    color : blue;
+}
+
+.popupHeader2{
+    background-color : transparent;
+    width : 100%;
+    margin-top : 16px;
+    margin-bottom : 24px;
+}
+
+.superListTitle{
+    color : #333;
+    font-weight : 700;
+    padding : 4px;
+}
+
+.superList{
+    border-left : 3px solid #afafaf;
+    padding : 0px;
+    padding-left : 24px;
+    margin : 0px;
+    margin-bottom : 0px !important;
+}
+
+
+.superList.active{
+    border-left : 3px solid #9e061e;
+    padding-left : 24px;
+}
+
+.superSubList li{
+    list-style : none;
+    color : #222;
+    padding: 4px 0px;
+}
+
+.superSubList {
+    padding-left : 20px;
+    margin : 0px;
+}
+
+.futeru{
+    padding : 40px 0px;
+    padding-bottom : 140PX;
+}
+
+.futeru hr { 
+    display: block;
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+    margin-left: auto;
+    margin-right: auto;
+    border-style: solid;
+    border-width: 0px;
+    border-top-width : 1px;
+    border-color : #888;
+    margin-bottom : 25px;
+}
+
+.footerFooter{
+    background-color : #303b3d;
+
+    padding-top : 10px;
+    padding-bottom : 10px;
+    color : white;
+    font-size : 16px;
+    
+}
+
+.footerFooterText{
+    margin-top : 0px;
+    font-size : 14px;
+}
+
+.footerFooterIcon{
+}
+
+
+
+
+
+/*=========================
+  Icons
+ ================= */
+
+/* footer social icons */
+ul.social-network {
+	list-style: none;
+	display: block;
+	margin-left:0 !important;
+	padding: 0;
+}
+ul.social-network li {
+	display: block;
+	margin: 0 4px;
+    color : #333;
+    font-weight : 400;
+}
+ul.social-network li:hover {
+	display: block;
+	margin: 0 4px;
+    color : #333;
+    font-weight : 800;
+    cursor : pointer
+}
+ul.social-network li:hover a.icoFacebook{
+	background-color:#3B5998;
+}
+ul.social-network li:hover a.icoTwitter{
+	background-color:#33ccff;
+}
+ul.social-network li:hover a.icoLinkedin{
+	background-color:#007bb7;
+}
+ul.social-network li:hover a.icoYoutube{
+	background-color:red;
+}
+ul.social-network li:hover a.icoFacebook{
+	background-color:#3B5998;
+}
+
+
+/* footer social icons */
+.social-network a.icoRss:hover {
+	background-color: #F56505;
+}
+.social-network a.icoFacebook:hover {
+	background-color:#3B5998;
+}
+.social-network a.icoTwitter:hover {
+	background-color:#33ccff;
+}
+.social-network a.icoGoogle:hover {
+	background-color:#BD3518;
+}
+.social-network a.icoVimeo:hover {
+	background-color:#0590B8;
+}
+.social-network a.icoLinkedin:hover {
+	background-color:#007bb7;
+}
+.social-network a.icoYoutube:hover {
+	background-color:red;
+}
+.social-network a.icoRss:hover i, .social-network a.icoFacebook:hover i, .social-network a.icoTwitter:hover i,
+.social-network a.icoGoogle:hover i, .social-network a.icoVimeo:hover i, .social-network a.icoLinkedin:hover i {
+	color:#fff;
+}
+a.socialIcon:hover, .socialHoverClass {
+	color:#44BCDD;
+}
+
+.social-circle li a {
+	display:inline-block;
+	position:relative;
+	margin:10px auto 0 auto;
+    margin-right : 12px;
+	-moz-border-radius:50%;
+	-webkit-border-radius:50%;
+	border-radius:50%;
+	text-align:center;
+	width: 32px;
+	height: 32px;
+	font-size:14px;
+}
+.social-circle li i {
+	margin:0;
+	line-height:32px;
+	text-align: center;
+}
+
+.social-circle li a:hover i, .triggeredHover {
+	-moz-transform: rotate(360deg);
+	-webkit-transform: rotate(360deg);
+	-ms--transform: rotate(360deg);
+	transform: rotate(360deg);
+	-webkit-transition: all 0.2s;
+	-moz-transition: all 0.2s;
+	-o-transition: all 0.2s;
+	-ms-transition: all 0.2s;
+	transition: all 0.2s;
+}
+.social-circle i {
+	color: #fff;
+	-webkit-transition: all 0.8s;
+	-moz-transition: all 0.8s;
+	-o-transition: all 0.8s;
+	-ms-transition: all 0.8s;
+	transition: all 0.8s;
+}
+
+.social-circle a {
+ background-color: #303b3d;   
+}
+
+
+.footerFooterText{
+    float : left;
+    text-align : center;
+}
+
+.footerFooterIcon{
+    float : right;
+    text-align : center;
+}
+
+
+    .contactReel{
+        font-size : 90%;
+        color : #ffffff;
+        opacity : 0.9;
+        
+        display : inline;
+    }.contactReelText{
+         margin-left: 4px;
+         margin-right: 4px;
+    }.contactReelText i{
+         margin-left: 2px;
+         margin-right: 2px;
+    }
+
+/*FS HOME */
+.fullSlideHome{
+    height : 95vh;
+    width : 100%;
+    position : relative;
+    background-image :  url('../Images/bg-landing.jpg');
+    background-size : cover;
+}
+
+.spanTexts span{
+    font-size : 25px;
+}
+.spanTexts .headerHome {
+    font-size : 7rem;
+    font-family: 'Raleway', sans-serif;
+    font-weight : 200;
+}
+.spanTexts .flatOutlineButton{    
+    background-color : #333;
+    padding : 10px 24px;
+    font-size : 18px;
+    cursor : pointer;
+    color :  #efefef;
+    border : 2px solid #333;
+    margin : 12px;
+    transition: all 0.3s ease;
+}
+.spanTexts .flatOutlineButton:hover{    
+    background-color : #222;
+    color : #efefef; 
+    transition: all 0.3s ease;
+}
+
+.spanTexts2 .flatOutlineButton{    
+    background-color : #333;
+    padding : 12px 20px;
+    font-size : 18px;
+    font-weight : 400;
+    cursor : pointer;
+    color :  #efefef;
+    margin : 12px;
+    transition: all 0.3s ease;
+}
+.spanTexts2 .flatOutlineButton:hover{
+    
+    background-color : #222;
+    transition: all 0.3s ease;
+}
+
+
+
+/*footer1*/
+.linkFeature{
+    background-color : white;
+    padding-top : 30px;
+    padding-bottom: 30px;
+}
+
+.gutterController{
+
+}
+
+.linkProfileBox{
+    background-color : white;
+    
+  
+}
+.linkProfileBox div{
+    margin : 10px;
+    margin-top : 0px;
+    margin-bottom : 0px;
+}
+.linkProfileBox div .linkProfileBox2{opacity :0;
+}
+.linkProfileBox div .linkProfileBox2:hover{opacity :0.7;
+}
+
+
+.linkProfileBox1{
+    position : relative; 
+    z-index : 5;
+}
+.linkProfileBox2{
+    top : 0px;
+    position : relative; 
+    transition: all 0.2s ease;
+    z-index : 7;
+}
+
+.linkProfileBox span{
+    position : absolute;
+    width : auto;
+    bottom : 0px;
+    right : 15px;
+    padding : 8px 18px;
+    background-color : #333;
+    color : #fff;
+    font-size : 18px;
+    z-index : 6;
+}
+
+
+.pageProfileHome{
+    padding : 0px;
+    padding-top : 150px;
+    background-color : white;
+}
+
+.pageProfileSlide{
+    background-color : transparent;
+    min-height : 300px;
+    background-size : cover;
+    padding-left :25px!important;
+        
+
+}
+.homeSliderImage{
+    background-image :  url("../Images/u1.png");
+    background-size : cover;
+    margin-right : 0px;
+    height : 400px;
+
+}
+
+
+.homeSlideText{
+    padding : 50px;
+}
+
+.homeSlideText span{
+    font-size : 18px;
+    background-color : rgba(255,255,255,0.7);
+    padding : 5px;
+    line-height: 1.8;
+
+}
+.pageProfileMenuProfPic img {}
+
+.pageProfileMenu{
+    background-color : transparent;
+    position : relative;
+    border: 1px solid #dedede;
+}
+.pageProfileMenuName{
+    background-color :rgba(0,0,0,0.7);
+    width : 100%;
+    position : relative;
+    margin-top : -55px;
+    height : 55px;
+    padding : 8px;
+    color : white;
+}
+
+.pageProfileMenu ul li{
+    text-decoration : none;
+    list-style : none;
+    background-color : white;
+    color : black;
+    padding : 6px 16px;
+    transition : all ease-in 0.2s;
+}
+
+.pageProfileMenu ul{
+    padding : 0px;
+}
+
+.pageProfileMenu ul li a{
+    color: black;
+    text-decoration: none;
+}
+
+.pageProfileMenu ul li:hover {
+    background-color :  #990000;
+}
+
+.pageProfileMenu ul li:hover a {
+    color: white !important;
+}
+
+.pageProfileMenu ul li:active{
+    background-color : #990000;
+    color : white !important;
+}
+
+
+
+.content-page{
+    margin-left: 22.5%;
+}
+
+
+.perpelBox{
+    background-color : transparent;
+    color : #990000;
+    outline : 2px solid #990000;
+    height : 100px;
+}
+
+.perpelChild div{ 
+    background-color : #990000;
+    width : 100%;
+    height : 100px;
+    padding-top: 22px;
+}
+
+.perpelChild2{
+    padding-top : 8px;
+}
+
+
+.gutter-10.row {
+  margin-right: -10px;
+  margin-left: -10px;
+}
+.gutter-10 > [class^="col-"], .gutter-10 > [class^=" col-"] {
+  padding-right: 10px;
+  padding-left: 10px;
+}
+
+.dropdownInside{
+    padding-left : 0px!important;
+    padding-right : 0px!important;
+    line-height : 28px;
+
+}
+
+.dropdownButton{
+        padding: 6px 16px!important;
+        color : #000000;
+        text-decoration : none;
+}
+
+ .dropdownButton:focus {
+        color : black;
+}
+.dropdownInside:hover .dropdownButton{
+        color : white;
+        text-decoration : none;
+}
+
+.dropdownInsideMenu{
+    
+    margin-top : 8px!important;
+}
+
+
+.dropdownInsideMenu li a:hover{
+    background-color : transparent!important;
+    color : white;
+
+}
+
+.dropdownInsideMenu li:hover a{
+    color : white;
+
+}
+
+/* dropdowm */
+
+.navbarProfpicDdn:before {
+    z-index: 150;
+    content: '';
+    display: inline-block;
+    position: absolute;
+    color: #313a43;
+    right: 28px;
+    top: -7px;
+    width: 0;
+    height: 0;
+    border: 7px solid black;
+    border-color: white transparent transparent white;
+    transform: rotate(45deg);  
+    
+    box-shadow: -2px -2px 2px 0px rgba(0,0,0,0.1);
+}
+
+.navbarProfpicDdn {
+    background-color: #fff;
+    color: #e54a4e;
+    position: absolute;
+    font-size: 12px;
+    border-radius: 8px;
+    text-align: center;
+    padding: 0px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    min-width: 190px;
+    display: none;
+    margin: 20px;
+    top: 50px;
+    z-index: 150;
+    right: 0px;
+    box-shadow: 0px 0px 2px 2px rgba(0,0,0,0.1);
+}
+
+.navbarProfpicDdn li{
+    width : 100%;
+    margin-left : 0px !important;
+    list-style : none;
+    padding : 8px 20px;
+    color : #aaa;
+    border-bottom : none;
+    display : block;
+    font-size : 14px;
+
+}
+
+.navbarProfpicDdn li:hover{
+    border-bottom : none;
+    background-color : #990000;
+    color : white !important;
+    cursor:pointer;
+}
+
+#NotifDot{
+    position: absolute;
+    background: #990000;
+    height:2rem;
+    top:3rem;
+    right:10rem;
+    width:2rem;
+    text-align: center;
+    line-height: 2rem;
+    font-size: 1rem;
+    border-radius: 50%;
+    color:white;
+    border:1px solid #990000;
+}
+
+/*Jasny*/
+.navmenu-default, .navbar-default .navbar-offcanvas{
+    background-color : white !important;
+    z-index : -5 !important;
+    border: 0px;
+}
+
+.pageProfileSlide{
+    width :80%;
+    float : right;
+    position : relative;
+    padding-left : 0px;
+}
+.pageProfileMenu{
+    width :20%;
+    float : left;
+    position : relative;
+}
+
+.nav>li>a{
+    padding-top : 12px!important;
+    padding-bottom : 12px!important;
+}
+
+    .navmenu-default .navmenu-nav > .active > a, .navbar-default .navbar-offcanvas .navmenu-nav > .active > a, .navmenu-default .navmenu-nav > .active > a:hover, .navbar-default .navbar-offcanvas .navmenu-nav > .active > a:hover, .navmenu-default .navmenu-nav > .active > a:focus, .navbar-default .navbar-offcanvas .navmenu-nav > .active > a:focus {
+    background-color : #990000!important;
+    color : white!important;
+    }
+    
+    .navmenu-default .navmenu-nav > .active > a, .navbar-default .navbar-offcanvas .navmenu-nav > .active > a, .navmenu-default .navmenu-nav > .active > a:hover, .navbar-default .navbar-offcanvas .navmenu-nav > .active > a:hover, .navmenu-default .navmenu-nav > .active > a:focus, .navbar-default .navbar-offcanvas .navmenu-nav > .active > a:focus {
+    background-color : #990000!important;
+    color : white!important;
+    }
+
+    .nav>li>a:focus, .nav>li>a:hover{
+        background-color : #990000!important;
+        color : white!important;
+    }
+
+    
+    .dropdown-menu li{
+        background-color : #efefef!important;
+        padding-top : 6px!important;
+        padding-bottom : 6px!important;
+    }
+    .dropdown-menu li:hover{
+        background-color : #991111!important;
+        color : white!important;
+
+    }
+    
+    .perpelChildSpanRight{
+        position : relative !important;
+    }
+
+@media (max-width: 1200px) {
+
+
+    .navmenu-default .navmenu-nav>li>a:hover, .navbar-default .navbar-offcanvas .navmenu-nav>li>a:hover, .navmenu-default .navmenu-nav>li>a:focus, .navbar-default .navbar-offcanvas .navmenu-nav>li>a:focus{
+        color : white!important;
+    }
+
+    .dropdown-menu li:hover a{
+        color : white!important;
+    }
+    .perpelChildSpanRight{
+        text-align : right!important;
+        position : relative!important;
+    }
+    
+    .pageProfileSlide{
+        width :100%;
+        float : left;
+        position : relative;
+    }
+    .perpelBoxParent{
+        padding-bottom : 25px;
+        position : relative;
+    }
+    
+    .perpelChild2{
+        color : #990000!important;
+        z-index : 100;
+        border-bottom : 0px;
+        height : 54px;
+        background-color : #fff!important;
+    }
+    .perpelChild{
+        background-color : #fff;
+
+    }
+    .perpelBox{
+        background-color : #fff;
+
+    }
+
+    ul.social-network li {
+        display: inline;
+        margin: 0px 6px;
+    }
+    
+    ul.social-network li:hover {
+	    display: inline;
+        color : #333;
+            margin: 0px 6px;
+        font-weight : 800;
+        cursor : pointer
+    }
+
+    
+    ul.social-network {
+	    list-style: none;
+        display : block;
+	    margin-left:0 !important;
+	    padding: 0;
+        text-align : center;
+    }
+    .footerGroup2 {
+        width: 100%;
+    }
+
+    .columnProfileWrapper {
+        display: none;
+    }
+
+    .columnContent {
+        margin: 0px 36px;
+    }
+
+
+    .footerFooterText {
+        width: 100%;
+        margin-bottom: 14px;
+    }
+
+    .footerFooterIcon {
+        padding-bottom: 8px;
+        width: 100%;
+    }
+
+
+
+
+
+
+
+    .social-circle li a {
+        display: inline-block;
+        position: relative;
+        margin: 0 auto 0 auto;
+        -moz-border-radius: 50%;
+        -webkit-border-radius: 50%;
+        border-radius: 50%;
+        text-align: center;
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+
+    .social-circle li i {
+        margin: 0;
+        line-height: 36px;
+        text-align: center;
+    }
+
+
+
+    .footerGroup3 {
+        margin-left: 5%;
+        padding-bottom: 28px;
+        color: #666;
+    }
+
+    .header100 {
+        text-align: center;
+    }
+
+    .imageLogoFooter {
+        margin-left: 12.5%;
+        margin-right: 12.5%;
+    }
+
+    .contactReel {
+    }
+
+    .contactReelText {
+        margin: 0px 0px 6px 0px;
+        display: block;
+    }
+
+        .contactReelText i {
+            margin-left: 2px;
+            margin-right: 2px;
+        }
+
+    .footerSocial {
+        padding-top: 24px;
+        margin-top: 24px;
+    }
+
+
+    .linkProfileBox {
+        margin-bottom: 32px;
+        height: 160px;
+        background-size: contain;
+    }
+
+        .linkProfileBox img {
+            height: 160px;
+            background-size: contain;
+            content: url("../Images/hoverMob.png");
+        }
+
+
+    .spanTexts span{
+        font-size : 20px;
+    }
+    .spanTexts .headerHome {
+        font-size: 5rem;
+        font-family: 'Raleway', sans-serif;
+        font-weight: 200;
+        font-style: normal;
+    }
+
+    .boldfontpart {
+        margin-left : 50px;
+        display :block;
+        color : pink;
+    }
+
+    .lista{
+        display : none;
+    }
+
+    .header2{
+        
+    }
+
+}
+.notificationHomepage i{
+    color : white;
+    cursor : pointer;
+    margin-left : 10px;
+}
+
+/* SLICK.CSS*/
+
+
+@charset 'UTF-8';
+/* Slider */
+.slick-loading .slick-list
+{
+    background: #fff url('./ajax-loader.gif') center center no-repeat;
+}
+
+/* Icons */
+@font-face
+{
+    font-family: 'slick';
+    font-weight: normal;
+    font-style: normal;
+
+    src: url('./fonts/slick.eot');
+    src: url('./fonts/slick.eot?#iefix') format('embedded-opentype'), url('./fonts/slick.woff') format('woff'), url('./fonts/slick.ttf') format('truetype'), url('./fonts/slick.svg#slick') format('svg');
+}
+/* Arrows */
+.slick-prev,
+.slick-next
+{
+    font-size: 0;
+    line-height: 0;
+
+    position: absolute;
+    top: 50%;
+
+    display: block;
+
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    -webkit-transform: translate(0, -50%);
+    -ms-transform: translate(0, -50%);
+    transform: translate(0, -50%);
+
+    cursor: pointer;
+
+    color: transparent;
+    border: none;
+    outline: none;
+    background-color : rgba(0,0,0, 0.2);
+    z-index : 10;
+    transition : all ease-out 0.1s;
+}
+.slick-prev:hover,
+.slick-prev:focus,
+.slick-next:hover,
+.slick-next:focus
+{
+    color: transparent;
+    outline: none;
+    background-color : rgba(0,0,0, 0.6);
+}
+.slick-prev:hover:before,
+.slick-prev:focus:before,
+.slick-next:hover:before,
+.slick-next:focus:before
+{
+    opacity: 1;
+}
+.slick-prev.slick-disabled:before,
+.slick-next.slick-disabled:before
+{
+    opacity: .25;
+}
+
+.slick-prev:before,
+.slick-next:before
+{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 20px;
+    line-height: 1;
+
+    opacity: .75;
+    color: white;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.slick-prev
+{
+    left: 10px;
+}
+[dir='rtl'] .slick-prev
+{
+    left: 10px;
+    left: auto;
+}
+.slick-prev:before
+{
+    content: '<';
+}
+[dir='rtl'] .slick-prev:before
+{
+    content: '<';
+}
+
+.slick-next
+{
+    right: 10px;
+}
+[dir='rtl'] .slick-next
+{
+    right: auto;
+    right: 10px;
+}
+.slick-next:before
+{
+    content: '>';
+}
+[dir='rtl'] .slick-next:before
+{
+    content: '>';
+}
+
+/* Dots */
+.slick-dotted.slick-slider
+{
+    margin-bottom: 30px;
+}
+
+.slick-dots
+{
+    position: absolute;
+    bottom: -25px;
+
+    display: block;
+
+    width: 100%;
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+
+    text-align: center;
+}
+.slick-dots li
+{
+    position: relative;
+
+    display: inline-block;
+
+    width: 20px;
+    height: 20px;
+    margin: 0 5px;
+    padding: 0;
+
+    cursor: pointer;
+}
+.slick-dots li button
+{
+    font-size: 0;
+    line-height: 0;
+
+    display: block;
+
+    width: 20px;
+    height: 20px;
+    padding: 5px;
+
+    cursor: pointer;
+
+    color: transparent;
+    border: 0;
+    outline: none;
+    background: transparent;
+}
+.slick-dots li button:hover,
+.slick-dots li button:focus
+{
+    outline: none;
+}
+.slick-dots li button:hover:before,
+.slick-dots li button:focus:before
+{
+    opacity: 1;
+}
+.slick-dots li button:before
+{
+    font-family: sans-serif;
+    font-size: 12px;
+    line-height: 20px;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 20px;
+    height: 20px;
+
+    content: 'â€¢';
+    text-align: center;
+
+    opacity: .25;
+    color: black;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+.slick-dots li.slick-active button:before
+{
+    opacity: .75;
+    color: black;
+}
+
+/*END SLICK.CSS*/
+/* START IAI 404 */
+
+.boxBesar{
+    width : 600px;
+    height : auto;
+    text-align : left;
+}
+
+.empatkosongempat-header{
+    font-size : 240%;
+    color : darkred;
+}
+.empatkosongempat-text{
+    font-size : 120%;
+    color : black;
+}
+
+.red-text{
+    color : darkred;
+}
+
+
+.underlink{
+    color : black!important;
+    text-align : right;
+    float : left;
+    margin-top : 0px!important;
+    margin-bottom : 18px!important;
+    margin-right : 16px;
+    font-size : 120%;
+    font-weight : 400;
+}
+
+.underlink a{
+    display : inline-block!important;
+    position : relative!important;
+    text-decoration : none;
+    padding-bottom : 2px!important;
+    color : darkred;
+}
+
+.underlink a:after{
+    display : block!important;
+    width : 0%!important;
+    content : ''!important;
+    margin : auto!important;
+    transition : all 0.2s!important;
+    height:2px!important;
+    background-color : darkred!important;
+}
+.underlink a:hover:after{
+    width : 100%!important;
+
+}
+/* END IAI 404 */
+
+/* #region Panel */
+.panel{
+    padding: 1em;
+}
+.panel-header {
+    color: #676767;
+    padding: 10px;
+    padding-bottom : 0px;
+    font-weight : 600;
+}
+.panel-title {
+    color: #676767;
+    font-size: 20px;
+}
+@media(min-width: 768px){
+    .panel-button-group{
+        text-align: right;
+        margin-top: -10px;
+    }
+}
+@media(max-width: 767px){
+    .panel-button-group{
+        margin-top: 10px;
+    }
+}
+.panel-body {
+    padding: 1em;
+    margin-top: 1em;
+}
+/* #endregion */
+
+/* #region accrodion & tabs */
+.panel-default {    
+    border:  1px solid #a7a7a7;
+    padding : 25px;
+}
+.panel-default>.panel-heading{
+    background:white;
+    padding : 0px;
+}
+.panel-default>.panel-heading+.panel-collapse>.panel-body{
+    border-top : 1px solid #D9534F;
+}
+.panel-body { 
+    padding : 0px;
+    padding-top : 14px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+.panel-title a:focus,.panel-title a:hover,.panel-title a:active {
+    text-decoration: none;
+}
+
+.control-icon{   
+    float: right;
+}
+.div-buttons{
+    margin-top:-1em;
+    margin-bottom:1em;
+}
+.tab-content{
+    border:  1px solid #a7a7a7;
+    margin-bottom:  26px;
+    padding : 25px;
+    padding-top : 0px;
+    z-index : 10;
+    border-bottom-left-radius : 4px;
+    border-bottom-right-radius : 4px;
+    border-top-right-radius : 4px;
+}
+.nav-tabs {
+    margin-bottom : -8px;
+    border-bottom: 0px;
+}
+.nav-tabs li a{
+    border:  1px solid #a7a7a7;
+    background-color : white;
+    border-top-left-radius : 5px;
+    border-top-right-radius : 5px;
+    color : #222;
+    z-index : 5;
+}
+.nav-tabs li a:hover{
+    border:  1px solid #D9534F;
+    background-color : #D9534F;
+    color : white;
+    border-top-left-radius : 5px;
+    border-top-right-radius : 5px;
+}
+.nav-tabs>li.active>a, .nav-tabs>li.active>a:focus, .nav-tabs>li.active>a:hover{
+    border:  1px solid #D9534F;
+    background-color : #D9534F;
+    border-top-left-radius : 5px;
+    border-top-right-radius : 5px;
+    color : white;
+    z-index : 5;
+}
+.whiteOverlay{
+    background-color : white;
+    width : 99%;
+    height : 7px;
+    position : absolute;
+    bottom : 0px;
+    z-index : 10;
+    margin-right : 1px;
+    margin-left : 1px;
+}
+
+.navContainer {
+    margin-top: 50px !important;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+/* #endregion*/
+
+/* #region Site Content */
+.body-content {
+    padding-top: 50px;
+}
+@media (min-width: 992px) {
+    .body-content {
+        padding-left: 250px;
+    }
+}
+
+.content-container{
+    padding-top: 70px;
+    padding-left: 1.3em;
+    padding-right: 1.3em;
+    min-height: calc(100vh - 140px);
+}
+
+footer{
+    background: #dedede;
+    color: #777;
+    padding: 1em;
+    margin-top: 3em;
+}
+/* #endregion */
+
+.loading-screen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    z-index: 100000;
+    background-color: lightgray;
+    opacity: 0.7;
+}
+
+.loading-bar {
+    width: 120px;
+    height: 120px;
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid darkgray;
+    margin: auto;
+    margin-top: 150px;
+    -webkit-animation: rotate 2s linear infinite; /* Safari */
+    animation: rotate 2s linear infinite;
+}
+
+@-webkit-keyframes rotate {
+    0% {
+        -webkit-transform: rotate(0deg);
+    }
+
+    100% {
+        -webkit-transform: rotate(360deg);
+    }
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.choicesAnswer {
+    padding: 5px;
+    border: 1px solid #c3c3c3;
+    border-radius: 0px 5px 5px 0px;
+    max-width: 480px;
+    overflow: auto;
+}

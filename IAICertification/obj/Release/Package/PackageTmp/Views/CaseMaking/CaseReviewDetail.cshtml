@@ -1,0 +1,81 @@
+﻿@model IAICertification.ViewModels.CaseMaking.CaseReviewDetailViewModel
+@using IAICertification.Extensions
+@{
+    ViewBag.Title = "Detail";
+    Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+}
+
+<div>
+    <br />
+    <div class="row">
+        <div class="panel">
+            <div class="panel-header">
+                <h3 class="panel-title">Lihat Soal</h3>
+            </div>
+            <div class="panel-body">
+                <div class="row u-next-toggle form-horizontal">
+                    <div class="col-lg-12">
+                        <div class="form-group">
+                            @Html.Label("Sertifikasi", new { @class = "col-lg-2 u-control-label" })
+                            <div class="col-lg-10">
+                                <span class="form-control">@Model.reviewerDetail.CaseMaking.Course.Certification.Name</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("Subjek Ujian", new { @class = "col-lg-2 u-control-label" })
+                            <div class="col-lg-10">
+                                <span class="form-control">@Model.reviewerDetail.CaseMaking.Course.Name</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("Tipe Soal", new { @class = "col-lg-2 u-control-label" })
+                            <div class="col-lg-10">
+                                <span class="form-control">@Model.reviewerDetail.CaseMaking.CaseType.Name</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("ID Pembuatan Soal", new { @class = "col-lg-2 u-control-label" })
+                            <div class="col-lg-10">
+                                <span class="form-control">@Model.reviewerDetail.CaseMakingId</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row u-next-toggle">
+                    <hr class="navbar-inverse" />
+
+                    <table class="table table-bordered u-ble-center">
+                        <thead>
+                            <tr>
+                                <th>Nomor Soal</th>
+                                <th>Tanggal Buat</th>
+                                <th>Status</th>
+                                <th>Batas Revisi</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.reviewerDetail.CaseMaking.CaseMakerDetails
+                                .SelectMany(md => md.Cases)
+                                .Where(x => x.CaseIndex() >= Model.Skip && x.CaseIndex() < (Model.Skip + Model.reviewerDetail.Count))
+                                .ToList())
+                            {
+                                <tr>
+                                    <td>@item.Id</td>
+                                    <td>@item.CreatedDate.ToShortDateString()</td>
+                                    <td>@item.CaseStatus()</td>
+                                    <td>@(item.CaseStatus() == "-" ? "-" : item.CaseReviews.OrderBy(x => x.ReviewDate).LastOrDefault().ReviewDate.AddDays(14).ToShortDateString())</td>
+                                    <td>
+                                        <a href="/Case/Review/?id=@item.Id&reviewerId=@Model.reviewerDetail.Id" class="btn-edit">
+                                            <i class="fa @(item.CaseStatus() == Enums.CaseStatusDesc.Diterima.ToString() ? "fa-pencil": "fa-eye")"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,127 @@
+﻿@model IAICertification.ViewModels.Exam.ExamViewModel
+@{
+    ViewBag.Title = "Exam";
+    Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+    var member = (IAICertification.Models.Member)Session[IAICertification.Constants.Key.USER];
+}
+
+<div>
+    <br />
+    <div class="row">
+        <div class="panel">
+            <div class="panel-header">
+                <h3 class="panel-title">Ujian</h3>
+                <div class="panel-body">
+                    <h3 style="position: fixed; margin: 20px; top: 0px; z-index: 1000; left: 50%; transform: translateX(-50%)" id="countdown"></h3>
+                    
+                    <div class="row">
+                        @foreach (var item in Model.cases.Select(x => x.Case.CaseMakerDetail.CaseMaking.CaseType).Distinct().ToList())
+                        {
+                            <span style="margin-top: 10px; display: inline-block; margin-bottom: 5px; width: 120px;">@item.Name</span><span>:</span>
+
+                            int i = 1;
+                            foreach (var item1 in Model.cases.Where(x => x.Case.CaseMakerDetail.CaseMaking.CaseTypeId == item.Id).ToList())
+                            {
+                                <a style="padding: 5px 8px; color: white; background-color: @(item1.ExamAnswers.Where(x => x.MemberId == member.Id).Count() <= 0 ? "red" : "#4df266")" href="@Url.Action("Examination", "Exam")?caseType=@(item.Id)&caseNumber=@(item1.Id)">@i</a>
+
+                                i++;
+                            }
+
+                            <br />
+                        }
+                        <br />
+
+                        <div class="col-lg-12">
+                            @using (Html.BeginForm("Exam", "Exam", FormMethod.Post, new { @class = "form-horizontal", @id = "form-exam" }))
+                            {
+                                <fieldset class="form-group">
+                                    <div>
+                                        <span style="display: inline-block">@((Request["caseNumber"] == null ? "1" : Request["caseNumber"].ToString()) + ". ")</span>
+                                        <span style="display: inline-block">@Html.Raw(Server.HtmlDecode(Model.Case.Case.Question))</span>
+                                    </div>
+                                    @if (Model.Case.Case.Image != null && Model.Case.Case.Image != "")
+                                    {
+                                        <img src="@("/Files/" + Model.Case.Case.Image)" alt="Alternate Text" />
+                                    }
+                                    @{ int i = 0; }
+                                    @foreach (var choice in Model.Case.Case.CaseChoices)
+                                    {
+                                        <div class="input-group choice" style="background-color: lightgray">
+                                            <span class="input-group-addon" id="basic-addon1" style="width: 10px;">@((char)(i + 'A'))</span>
+                                            <span class="input-group-addon" id="basic-addon1">
+                                                <input type="hidden" name="answers[0].Key" value="@Model.Case.Id" />
+                                                <input type="radio" class="form-check-input" @(Model.GetStudentAnswer(choice.Id, Model.Case.Id) ? "checked" : "") identifier="@Model.Case.Id" name="answers[0].Value" id="answers-@Model.Case.Id" value="@choice.Id">
+                                            </span>
+                                            <input type="text" class="form-control" placeholder="" aria-describedby="basic-addon1" value="@Html.Raw(Server.HtmlDecode(choice.Answer))" disabled>
+                                            @if (choice.AnswerImage != null && choice.AnswerImage != "")
+                                            {
+                                                <img src="@("/Files/" + choice.AnswerImage)" width="100" height="100" style="padding: 5px;" />
+                                            }
+                                        </div>
+                                        <br />
+                                        i++;
+                                    }
+                                    @if (Model.Case.Case.CaseChoices.Count == 0)
+                                    {
+                                        <textarea name="answers[@Model.Case.Id]" id="editor-@Model.Case.Id" identifier="@Model.Case.Id" class="ck-editor editor-answer" rows="10" cols="80">@Html.Raw(Model.GetStudentAnswer(Model.Case.Id))</textarea>
+                                        if (Model.Case.Case.AnswerImage != null && Model.Case.Case.AnswerImage != "")
+                                        {
+                                            <img src="@Model.Case.Case.AnswerImage" class="" height="100" width="100" name="AnswerImage" id="Image" alt="Gambar rusak" />
+                                        }
+                                    }
+                                </fieldset>
+                            }
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.22.0/moment.min.js"></script>
+    <script src="~/Scripts/ckeditor/ckeditor.js"></script>
+    <script src="~/Scripts/Exam/exam-script.js"></script>
+    <script>
+        function submitAnswer() {
+            var form = $('#form-exam')[0];
+            var formData = new FormData(form);
+            $('.editor-answer').each((idx, elm) => {
+                let id = $(elm).attr('identifier');
+                formData.set('answers[' + idx + '].Key', id);
+                formData.set('answers[' + idx + '].Value', $('<div />').text(CKEDITOR.instances['editor-' + id].getData()).html());
+            });
+
+            submit({}, {
+                url: '/Exam/Examination',
+                type: 'post',
+                data: formData
+            });
+        }
+
+        let endTime = moment('@Model.end.ToUniversalTime().ToString("yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fff'Z'")');
+        var serverTime = moment('@DateTime.Now.ToUniversalTime().ToString("yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fff'Z'")');
+        let bool = false;
+        setInterval(() => {
+            serverTime = serverTime.add(1, 'second');
+            let diffTime = endTime.diff(serverTime);
+            let duration = moment.duration(diffTime);
+
+            var h = duration.hours() < 0 ? 0 : duration.hours();
+            var m = duration.minutes() < 0 ? 0 : duration.minutes();
+            var s = duration.seconds() < 0 ? 0 : duration.seconds();
+
+            $('#countdown').html((h < 10 ? "0" : "") + h + ':' + (m < 10 ? "0" : "") + m + ':' + (s < 10 ? "0" : "") + s);
+            if (diffTime <= 0 && !bool) {
+                bool = true;
+                submitAnswer();
+            }
+        }, 1000);
+
+        $('button[name="btn-save"]').on('click', function () {
+            submitAnswer();
+        });
+    </script>
+}

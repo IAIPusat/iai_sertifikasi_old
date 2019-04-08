@@ -1,0 +1,26 @@
+﻿$(document).ready(function () {
+    $('.nav-tabs a').on('click', function () {
+        $(this).parents('ul').find('li.active').removeClass('active');
+        $(this).parent('li').addClass('active');
+
+        var container = $(this).parents('.panel-body');
+
+        container.find('.u-panel').not('.hidden').addClass('hidden');
+        container.find('[name="' + $(this).attr('to') + '"]').removeClass('hidden');
+    });
+
+    $('form').on('submit', function (e) {
+        e.preventDefault();
+
+        var formData = new FormData();
+        var i = 0;
+
+        $.each($('#panels').children(), function (idx, val) {
+            addFormData($('#panels')[0], '[name="' + $(val).attr('name') + '"]', function (index, data) {
+                if ($(data[0]).find('input[type="checkbox"]').is(':checked')) {
+                    formData.append('Id['']')
+                }
+            });
+        });
+    });
+});

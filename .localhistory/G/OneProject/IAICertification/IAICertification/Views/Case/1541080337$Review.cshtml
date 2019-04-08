@@ -1,0 +1,279 @@
+﻿@model IAICertification.ViewModels.Case.ReviewViewModel
+@using IAICertification.Extensions
+@{
+    ViewBag.Title = "Case Review";
+    Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+}
+
+<div>
+    <br />
+    <div class="row">
+        <div class="panel">
+            <div class="panel-header">
+                <h3 class="panel-title">Review Soal</h3>
+                <a class="pull-right" href="#" id="view-history">View History</a>
+            </div>
+            <div class="panel-body">
+                @using (Html.BeginForm("Case", "CaseReview", FormMethod.Post, new { @class = "form-horizontal", @id = "form-review" }))
+                {
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                @Html.Label("Sertifikasi", new { @class = "col-lg-3 u-control-label" })
+                                <div class="col-lg-9">
+                                    <span class="form-control">@Model.reviewerDetail.CaseMaking.Course.Certification.Name</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Subjek Ujian", new { @class = "col-lg-3 u-control-label" })
+                                <div class="col-lg-9">
+                                    <span class="form-control">@Model.reviewerDetail.CaseMaking.Course.Name</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Tipe Soal", new { @class = "col-lg-3 u-control-label" })
+                                <div class="col-lg-9">
+                                    <span class="form-control">@Model.reviewerDetail.CaseMaking.CaseType.Name</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("ID Soal", new { @class = "col-lg-3 u-control-label" })
+                                <div class="col-lg-9">
+                                    <input type="text" class="form-control" name="caseReview.CaseId" value="@Model.caseToReview.Id" readonly />
+                                    <input type="hidden" name="caseReview.CaseReviewerDetailId" value="@Model.reviewerDetail.Id" />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Referensi", new { @class = "col-lg-3 u-control-label" })
+                                <div class="col-lg-9">
+                                    <span class="form-control">@Model.caseToReview.Reference</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Silabus", new { @class = "col-lg-3 u-control-label" })
+                                <div class="col-lg-9">
+                                    <span class="form-control">@Model.caseToReview.SyllabusSubMaterial.Syllabu.Name</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Material", new { @class = "col-lg-3 u-control-label" })
+                                <div class="col-lg-9">
+                                    <span class="form-control">@Model.caseToReview.SyllabusSubMaterial.Syllabu.Material</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Sub Materi", new { @class = "col-lg-3 u-control-label" })
+                                <div class="col-lg-9">
+                                    <span class="form-control">@Model.caseToReview.SyllabusSubMaterial.Name</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Level Pemahaman", new { @class = "col-lg-3 u-control-label" })
+                                <div class="col-lg-9">
+                                    <span class="form-control">@Model.caseToReview.SyllabusSubMaterial.Syllabu.UnderstandingLevel.Name</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Tingkat Kesulitan", new { @class = "col-lg-3 u-control-label" })
+                                <div class="col-lg-9">
+                                    <span class="form-control">@Model.caseToReview.CaseDifficulty.Name</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                @Html.Label("Case", "Soal", new { @class = "col-lg-3 u-control-label" })
+                                <div class="col-lg-9">
+                                    <div contenteditable="false" name="Case" id="editor-description" identifier="case" class="editor-case" style="min-height: 100px">
+                                        @Html.Raw(Server.HtmlDecode(Model.caseToReview.Question))
+                                    </div>
+                                </div>
+                            </div>
+                            @if (Model.caseToReview.Image != null && Model.caseToReview.Image != "")
+                            {
+                            <div class="form-group">
+                                @Html.Label("Region", "Gambar Soal", new { @class = "col-lg-3 u-control-label" })
+                                <div class="col-lg-9">
+                                    <img src="/Files/@Model.caseToReview.Image" class="" style="max-height: 200px" name="Image" id="Image" alt="Gambar rusak" />
+                                </div>
+                            </div>
+                            }
+                            <div class="form-group">
+                                @Html.Label("Answer", "Jawaban", new { @class = "col-lg-3 u-control-label" })
+                                <div class="col-lg-9">
+                                    @{ int i = 0; }
+                                    @foreach (var choice in Model.caseToReview.CaseChoices)
+                                    {
+                                        <div class="input-group choice" style="background-color: lightgray">
+                                            <span class="input-group-addon" id="basic-addon1">@((char)(i + 'A'))</span>
+                                            <span class="input-group-addon" id="basic-addon1">
+                                                <input type="radio" class="form-check-input" name="answers[@Model.caseToReview.Id]" id="answers-@Model.caseToReview.Id" value="@choice.Id" @(choice.Id == Model.caseToReview.CaseChoiceId.Value ? "checked" : "") disabled>
+                                            </span>
+                                            <input type="text" class="form-control" placeholder="" aria-describedby="basic-addon1" value="@Html.Raw(Server.HtmlDecode(choice.Answer))" disabled>
+                                            @if (choice.AnswerImage != null && choice.AnswerImage != "")
+                                            {
+                                            <img src="@("/Files/" + choice.AnswerImage)" width="100" height="100" style="padding: 5px;" />
+                                            }
+                                        </div>
+                                        { i++; }
+                                    }
+                                    @if (Model.caseToReview.CaseChoices.Count == 0)
+                                    {
+                                        <textarea name="answers[@Model.caseToReview.Id]" id="editor-@Model.caseToReview.Id" identifier="@Model.caseToReview.Id" class="ck-editor editor-answer" rows="10" cols="80" readonly>@Html.Raw(Server.HtmlDecode(Model.caseToReview.Answer))</textarea>
+                                    }
+                                </div>
+                            </div>
+                            @if (Model.caseToReview.CaseChoices.Count == 0 && Model.caseToReview.AnswerImage != null && Model.caseToReview.AnswerImage != "")
+                            {
+                                <div class="form-group answerImage">
+                                    @Html.Label("Region", "Gambar Jawaban", new { @class = "col-lg-3 u-control-label" })
+                                    <div class="col-lg-9">
+                                        <img src="@Model.caseToReview.AnswerImage" class="" height="100" width="100" name="AnswerImage" id="Image" alt="Gambar rusak" />
+                                    </div>
+                                </div>
+                            }
+                            <div class="form-group">
+                                @Html.Label("Case", "Catatan", new { @class = "col-lg-3 u-control-label" })
+                                <div class="col-lg-9">
+                                    <div contenteditable="false" name="Case" id="editor-description" identifier="case" class="editor-case form-control" style="min-height: 100px">
+                                        @Model.Notes
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Review", "Review", new { @class = "col-lg-3 u-control-label" })
+                                <div class="col-lg-9">
+                                    <textarea name="Review" id="Review" identifier="review" class="ckeditor editor-review form-control" rows="10" cols="80"></textarea>
+                                    <span class="red-text" type="error-msg" for="Review"></span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Status", new { @class = "col-lg-3 u-control-label" })
+                                <div class="col-lg-9">
+                                    <input type="radio" value="1" id="accepted-@Model.caseToReview.Id" name="Status"
+                                           @(Model.caseToReview.CaseStatus() == Enums.CaseStatusDesc.Diterima.ToString() ? "checked" : "")
+                                           @(Model.editable ? "disabled" : "") /> @Enums.CaseStatusDesc.Diterima.ToString()
+                                        <input type="radio" value="-1" id="rejected-@Model.caseToReview.Id" name="Status"
+                                               @(Model.caseToReview.CaseStatus() == Enums.CaseStatusDesc.Ditolak.ToString() ? "checked" : "")
+                                               @(Model.editable ? "disabled" : "") /> @Enums.CaseStatusDesc.Ditolak.ToString()
+                                            <input type="radio" value="0" id="revision-@Model.caseToReview.Id" name="Status"
+                                                   @(Model.caseToReview.CaseStatus() == Enums.CaseStatusDesc.Revisi.ToString() ? "checked" : "")
+                                                   @(Model.editable ? "disabled" : "") /> @Enums.CaseStatusDesc.Revisi.ToString()
+                                            </div>
+                                            <span class="red-text" type="error-msg" for="Review"></span>
+                                        </div>
+                            <div class="form-group">
+                                <div class="col-lg-12">
+                                    <button type="button" class="btn btn-primary" id="btn-submit" @(Model.editable ? "disabled" : "")>Simpan</button>
+                                    <button type="button" class="btn btn-default" btn-type="back">Kembali</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="historyModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="exampleModalLabel">History</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row u-next-toggle">
+                    <div class="col-lg-12 form-horizontal" style="max-height: 470px; overflow-y: scroll">
+                        @{
+                            int count = Model.reviewerDetail.CaseReviews.Where(x => x.CaseId == Model.caseToReview.Id).Count();
+                        }
+                        @foreach (var review in Model.reviewerDetail.CaseReviews.Where(x => x.CaseId == Model.caseToReview.Id).OrderByDescending(r => r.ReviewDate).ToList())
+                        {
+                            var caseInTemp = Model.caseToReview.CaseHistories.LastOrDefault(h => h.Date >= review.ReviewDate);
+                            var caseIn = caseInTemp == null ? Model.caseToReview : Json.Decode(caseInTemp.Changes);
+                        <div class="form-group">
+                            @Html.Label("Revision", "Revisi", new { @class = "col-lg-2 u-control-label" })
+                            @Html.Label("count", "#" + @count, new { @class = "col-lg-10 u-control-label" })
+                        </div>
+                            <div class="form-group">
+                                @Html.Label("Case", "Soal", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-10">
+                                    <div id="editor-description" identifier="case" class="form-control" contenteditable="false" style="min-height: 100px">
+                                        @Html.Raw(Server.HtmlDecode(caseIn.Question))
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Region", "Gambar Soal", new { @class = "col-lg-12 u-control-label" })
+                                <div class="col-lg-12">
+                                    <img src="/Files/@Model.caseToReview.Image" class="" style="max-height: 200px" name="Image" id="Image" alt="Gambar rusak" />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Answer", "Jawaban", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-10">
+                                    @{ int i = 0; }
+                                    @foreach (var choice in caseIn.CaseChoices)
+                                    {
+                                        <div class="input-group choice" style="background-color: lightgray">
+                                            <span class="input-group-addon" id="basic-addon1">@((char)i + 'A')</span>
+                                            <span class="input-group-addon" id="basic-addon1">
+                                                <input type="radio" class="form-check-input" id="answers-history-@choice.Id" value="@choice.Id" @(choice.Id == caseIn.CaseChoiceId ? "checked" : "") disabled>
+                                            </span>
+                                            <input type="text" class="form-control" placeholder="" aria-describedby="basic-addon1" value="@Html.Raw(Server.HtmlDecode(choice.Answer))" disabled>
+                                            <img src="@("/Files/" + choice.AnswerImage)" width="100" height="100" style="padding: 5px;" />
+                                        </div>
+                                        { i++; }
+                                    }
+                                    @if (caseIn.CaseChoices.Count == 0)
+                                    {
+                                        <div id="editor-history-@review.Id" class="form-control" contenteditable="false" style="min-height: 100px">@Html.Raw(Server.HtmlDecode(caseIn.Answer))</div>
+                                    }
+                                </div>
+                            </div>
+                            if (caseIn.CaseChoices.Count == 0)
+                            {
+                                <div class="form-group answerImage">
+                                    @Html.Label("Region", "Gambar Jawaban", new { @class = "col-lg-12 u-control-label" })
+                                    <div class="col-lg-12">
+                                        <img src="@caseIn.AnswerImage" class="" height="100" width="100" name="AnswerImage" id="Image" alt="Gambar rusak" />
+                                    </div>
+                                </div>
+                            }
+                            <div class="form-group">
+                                @Html.Label("Review", "Review", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-10">
+                                    <div id="editor-review-history-@review.Id" class="form-control" contenteditable="false" style="min-height: 100px">
+                                        @Html.Raw(Server.HtmlDecode(review.Review))
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("Status", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-10">
+                                    <input type="radio" id="accepted-history-@review.Id"
+                                           @(review.CaseStatus() == Enums.CaseStatusDesc.Diterima ? "checked" : "") disabled /> Diterima
+                                    <input type="radio" id="rejected-@review.Id"
+                                           @(review.CaseStatus() == Enums.CaseStatusDesc.Ditolak ? "checked" : "") disabled /> Ditolak
+                                    <input type="radio" id="revision-@review.Id"
+                                           @(review.CaseStatus() == Enums.CaseStatusDesc.Revisi ? "checked" : "") disabled /> Revisi
+                                </div>
+                            </div>
+                            <hr />
+                            count--;
+                        }
+                    </div>
+                </div>
+
+                <br />
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/ckeditor/ckeditor.js"></script>
+    <script src="~/Scripts/Case/review-script.js"></script>
+}

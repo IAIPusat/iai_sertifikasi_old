@@ -1,0 +1,114 @@
+﻿using IAICertification.Models;
+using IAICertification.Repositories;
+using IAICertification.WebServices;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using static IAICertification.Extensions.Enums;
+
+namespace IAICertification.ViewModels.Member
+{
+    public class DetailViewModel
+    {
+        private MemberWebService memberWebService;
+        private ExamCaseRepository examCaseRepository;
+        private CaseSettingRepository caseSettingRepository;
+        private ExamScoreRepository examScoreRepository;
+        private MembershipStatusRepository membershipStatusRepository;
+        private ExamScheduleRegistrationRepository examScheduleRegistrationRepository;
+
+        public DetailViewModel()
+        {
+            memberWebService = MemberWebService.GetInstance();
+            examCaseRepository = ExamCaseRepository.GetInstance();
+            caseSettingRepository = CaseSettingRepository.GetInstance();
+            examScoreRepository = ExamScoreRepository.GetInstance();
+            membershipStatusRepository = MembershipStatusRepository.GetInstance();
+            examScheduleRegistrationRepository = ExamScheduleRegistrationRepository.GetInstance();
+        }
+
+        public Models.Member Member { get; set; }
+
+        public List<ExamScheduleRegistrationDetail> ExamScheduleRegistrations { get; set; }
+
+        public string GetMembershipStatus(int count)
+        {
+            return membershipStatusRepository.Get(x => x.Count == count).FirstOrDefault().Name;
+        }
+
+        public int GetScore(int scheduleId, string memberId)
+        {
+            int courseId = examScheduleRegistrationRepository.GetRegistrationDetails(x =>
+                x.ExamScheduleLocation.ExamScheduleId == scheduleId).FirstOrDefault().ExamScheduleLocation.ExamSchedule.CourseId;
+
+            List<CaseSettingDetail> caseSettings = caseSettingRepository.GetCaseSettingDetails(x =>
+                    x.CaseSetting.CourseId == courseId).ToList();
+            float totalDuration = caseSettings.Sum(x => x.Duration);
+
+            float score = 0;
+            foreach (var it in caseSettings.Select(x => x.CaseType).Distinct().ToList())
+            {
+                float total = 0;
+
+                //List<ExamCase> examCases = examCaseRepository.GetMany(x =>
+                //    x.ExamCaseSubHeader.ExamCaseHeader.TypeId == it.Id &&
+                //    x.ExamCaseSubHeader.ExamCaseHeader.ExamId == scheduleId).ToList();
+
+                List<ExamCase> examCases = examCaseRepository.Get(x =>
+                    x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamScheduleId == scheduleId &&
+                    x.Case.CaseMakerDetail.CaseMaking.CaseTypeId == it.Id
+                ).ToList();
+
+                float duration = caseSettings.Where(x => x.CaseTypeId == it.Id)
+                    .FirstOrDefault().Duration;
+
+                foreach (var item in examCases)
+                {
+                    //if (item.ExamCaseSubHeader.ExamCaseHeader.CaseType.Name.ToLower() == "pilihan ganda")
+                    //{
+                    //    total += item.ExamAnswers.Count() <= 0 ? 0 : (item.Case.CaseChoiceId == item.ExamAnswers.LastOrDefault().AnswerChoiceId ? 100 : 0);
+                    //}
+                    if (item.Case.CaseMakerDetail.CaseMaking.CaseType.Name.ToLower() == "pilihan ganda")
+                    {
+                        total += item.ExamAnswers.Where(x => x.MemberId == memberId).Count() <= 0 ? 0 : (item.Case.CaseChoiceId == item.ExamAnswers.Where(x => x.MemberId == memberId).LastOrDefault().AnswerChoiceId ? 100 : 0);
+                    }
+                    else
+                    {
+                        int id = item.Id;
+                        if (examScoreRepository.Get(x => x.ExamCaseId == id && x.MemberId == memberId).Count() <= 0)
+                        {
+                            return -1;
+                        }
+                        total += examScoreRepository.Get(x => x.MemberId == memberId && x.ExamCaseId == id).Count() <= 0 ? 0 :
+                            examScoreRepository.Get(x => x.MemberId == memberId && x.ExamCaseId == id).OrderBy(x => x.Date).FirstOrDefault().Score;
+
+                        //total += item.ExamAnswers.Count() <= 0 ? 0 : item.ExamAnswers.Where(x => x.MemberId == memberId).FirstOrDefault().ExamScores.OrderBy(x => x.Date).FirstOrDefault().Score;
+                    }
+                }
+                score += ((total / (float)examCases.Count()) * (duration / totalDuration));
+            }
+
+            return (int)score;
+        }
+
+        public bool IsPass(int scheduleId, string memberId)
+        {
+            int courseId = examScheduleRegistrationRepository.GetRegistrationDetails(x =>
+                x.ExamScheduleLocation.ExamScheduleId == scheduleId).FirstOrDefault().ExamScheduleLocation.ExamSchedule.CourseId;
+
+            Models.CaseSetting caseSetting = caseSettingRepository.Get(x => x.CourseId == courseId)
+                    .FirstOrDefault();
+
+            int score = GetScore(scheduleId, memberId);
+            int pass = caseSetting.PassingGrade;
+
+            return pass <= score;
+        }
+
+        public string GetGraduationStatus(int scheduleId, string memberId)
+        {
+            return IsPass(scheduleId, memberId) ? GraduationStatus.Lulus.ToString() : GraduationStatus.Belum_Lulus.ToString().Replace("_", " ");
+        }
+    }
+}

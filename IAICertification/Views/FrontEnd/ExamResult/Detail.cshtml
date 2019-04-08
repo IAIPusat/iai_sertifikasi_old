@@ -1,0 +1,111 @@
+﻿@model FrontEnd.ViewModels.ExamResult.Detail.DetailViewModel
+@using DataAccess.Extension
+@{
+    ViewBag.Title = "DetailViewModel";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="panel">
+    <div class="panel-header">
+        <h3 class="panel-title">Hasil Ujian Sertifikasi</h3>
+    </div>
+
+    <div class="panel-body">
+        <div class="row">
+            @using (Html.BeginForm("Detail", "ExamResult", FormMethod.Post, new { @class = "form-horizontal" }))
+            {
+                <div class="col-lg-12">
+                    <div class="form-group">
+                        @Html.Label("CertificationId", "Sertifikasi", new { @class = "col-lg-2 u-control-label" })
+                        <div class="col-lg-10">
+                            @Html.DropDownList("CertificationId", new SelectList(Model.Certifications, "Id", "Name", TempData["CertificationId"]), "Pilih Sertifikasi", new { @class = "form-control", @validationName = "Sertifikasi" })
+                            <span class="red-text" type="error-msg" for="CertificationId"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.Label("PeriodId", "Periode", new { @class = "col-lg-2 u-control-label" })
+                        <div class="col-lg-10">
+                            @Html.DropDownList("PeriodId", new SelectList(Model.Periods, "Id", "Name", TempData["PeriodId"]), "Semua", new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.Label("Status", "No. Peserta Ujian", new { @class = "col-lg-2 u-control-label" })
+                        <div class="col-lg-10">
+                            @Html.DropDownList("ExamMemberId", new SelectList(Model.CertificationMembers, "ExamMemberId", "ExamMemberId", TempData["ExamMemberId"]), "Semua", new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-lg-12">
+                            <button type="submit" class="btn btn-default u-next-toggle-btn">Cari</button>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @if (Model.ExamScheduleRegistrationDetails != null)
+            {
+                <div name="exam-result-container">
+                    <div class="col-lg-12">
+                        <table class="table table-bordered u-table-center">
+                            <thead>
+                                <tr>
+                                    <th>Period</th>
+                                    <th>Subjek Ujian</th>
+                                    <th>Status Kepesertaan</th>
+                                    <th>Tanggal Ujian</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    bool isPass = false;
+                                 }
+                                @foreach (var item in Model.ExamScheduleRegistrationDetails)
+                                {
+                                    <tr>
+                                        <td>@item.ExamScheduleLocation.ExamSchedule.Period.Name</td>
+                                        <td>@item.ExamScheduleLocation.ExamSchedule.Course.Name</td>
+                                        <td>
+                                            @Model.GetMembershipStatus(Model.ExamScheduleRegistrationDetails
+                                                             .Where(x => x.ExamScheduleLocation.ExamSchedule.CourseId == item.ExamScheduleLocation.ExamSchedule.CourseId).ToList()
+                                                             .FindIndex(x => x.Id == item.Id))
+                                        </td>
+                                        <td>@item.ExamScheduleLocation.ExamSchedule.ExamDate.ToShortDateString()</td>
+                                        <td>@Model.GetStatus(item.ExamScheduleLocation.ExamScheduleId, item.ExamScheduleRegistration.MemberId)</td>
+                                    </tr>
+                                    isPass = !isPass ? (Model.GetStatus(item.ExamScheduleLocation.ExamScheduleId, item.ExamScheduleRegistration.MemberId) == ModelExtension.GraduationStatus.Belum_Lulus.ToString().Replace("_", " ") ? false : true) : isPass;
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    @if (isPass)
+                    {
+                        <div class="col-lg-12 form-horizontal">
+                            <div class="form-group">
+                                @Html.Label("CertificationStatus", "Status Sertifikasi", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-10">
+                                    @Html.TextBox("CertificationStatus", Model.GetCertificationStatus((int)TempData["CertificationId"]), new { @class = "form-control", @disabled = "true" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.Label("CertificationDate", "Tanggal Sertifikasi", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-10">
+                                    @Html.TextBox("CertificationDate", Model.GetCertificationDate((int)TempData["CertificationId"]), new { @class = "form-control", @disabled = "true" })
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/ExamResult/detail-script.js"></script>
+}
+
+
+
