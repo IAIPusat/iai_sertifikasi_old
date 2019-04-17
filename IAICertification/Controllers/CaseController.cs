@@ -219,6 +219,7 @@ namespace IAICertification.Controllers
             old.Question = temp.Case.Question;
             old.Reference = temp.Case.Reference;
             old.SyllabusSubMaterialId = temp.Case.SyllabusSubMaterialId;
+            old.UpdatedDate = DateTime.Now;
 
             CaseType c = caseTypeRepository.Find(old.CaseMakerDetail.CaseMaking.CaseTypeId);
             if (c.Name.ToLower() == "kasus")

@@ -1,30 +1,469 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Schema Namespace="IAISertifikasiModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityContainer Name="IAISertifikasiEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Accesses" EntityType="IAISertifikasiModel.Access" />
+    <EntitySet Name="ActivityLogs" EntityType="IAISertifikasiModel.ActivityLog" />
+    <EntitySet Name="Applications" EntityType="IAISertifikasiModel.Application" />
+    <EntitySet Name="BackUpDatas" EntityType="IAISertifikasiModel.BackUpData" />
+    <EntitySet Name="Cases" EntityType="IAISertifikasiModel.Case" />
+    <EntitySet Name="CaseChoices" EntityType="IAISertifikasiModel.CaseChoice" />
+    <EntitySet Name="CaseDifficulties" EntityType="IAISertifikasiModel.CaseDifficulty" />
+    <EntitySet Name="CaseHistories" EntityType="IAISertifikasiModel.CaseHistory" />
+    <EntitySet Name="CaseMakerDetails" EntityType="IAISertifikasiModel.CaseMakerDetail" />
+    <EntitySet Name="CaseMakings" EntityType="IAISertifikasiModel.CaseMaking" />
+    <EntitySet Name="CaseReviews" EntityType="IAISertifikasiModel.CaseReview" />
+    <EntitySet Name="CaseReviewerDetails" EntityType="IAISertifikasiModel.CaseReviewerDetail" />
+    <EntitySet Name="CaseRoles" EntityType="IAISertifikasiModel.CaseRole" />
+    <EntitySet Name="CaseSettings" EntityType="IAISertifikasiModel.CaseSetting" />
+    <EntitySet Name="CaseSettingDetails" EntityType="IAISertifikasiModel.CaseSettingDetail" />
+    <EntitySet Name="CaseSettingDetailDifficulties" EntityType="IAISertifikasiModel.CaseSettingDetailDifficulty" />
+    <EntitySet Name="CaseTypes" EntityType="IAISertifikasiModel.CaseType" />
+    <EntitySet Name="Certifications" EntityType="IAISertifikasiModel.Certification" />
+    <EntitySet Name="CertificationMembers" EntityType="IAISertifikasiModel.CertificationMember" />
+    <EntitySet Name="CertificationMembershipTypes" EntityType="IAISertifikasiModel.CertificationMembershipType" />
+    <EntitySet Name="Costs" EntityType="IAISertifikasiModel.Cost" />
+    <EntitySet Name="Courses" EntityType="IAISertifikasiModel.Course" />
+    <EntitySet Name="CourseHistories" EntityType="IAISertifikasiModel.CourseHistory" />
+    <EntitySet Name="Documents" EntityType="IAISertifikasiModel.Document" />
+    <EntitySet Name="DocumentTypes" EntityType="IAISertifikasiModel.DocumentType" />
+    <EntitySet Name="DocumentVerifications" EntityType="IAISertifikasiModel.DocumentVerification" />
+    <EntitySet Name="Emails" EntityType="IAISertifikasiModel.Email" />
+    <EntitySet Name="ExamAnswers" EntityType="IAISertifikasiModel.ExamAnswer" />
+    <EntitySet Name="ExamCases" EntityType="IAISertifikasiModel.ExamCase" />
+    <EntitySet Name="ExamCorrectors" EntityType="IAISertifikasiModel.ExamCorrector" />
+    <EntitySet Name="ExamLogs" EntityType="IAISertifikasiModel.ExamLog" />
+    <EntitySet Name="ExamReports" EntityType="IAISertifikasiModel.ExamReport" />
+    <EntitySet Name="ExamResults" EntityType="IAISertifikasiModel.ExamResult" />
+    <EntitySet Name="ExamResultVerifications" EntityType="IAISertifikasiModel.ExamResultVerification" />
+    <EntitySet Name="ExamResultVerificationDetails" EntityType="IAISertifikasiModel.ExamResultVerificationDetail" />
+    <EntitySet Name="ExamSchedules" EntityType="IAISertifikasiModel.ExamSchedule" />
+    <EntitySet Name="ExamScheduleLocations" EntityType="IAISertifikasiModel.ExamScheduleLocation" />
+    <EntitySet Name="ExamScheduleLocationInvigilators" EntityType="IAISertifikasiModel.ExamScheduleLocationInvigilator" />
+    <EntitySet Name="ExamScheduleRegistrations" EntityType="IAISertifikasiModel.ExamScheduleRegistration" />
+    <EntitySet Name="ExamScheduleRegistrationDetails" EntityType="IAISertifikasiModel.ExamScheduleRegistrationDetail" />
+    <EntitySet Name="ExamScheduleVerifications" EntityType="IAISertifikasiModel.ExamScheduleVerification" />
+    <EntitySet Name="ExamScores" EntityType="IAISertifikasiModel.ExamScore" />
+    <EntitySet Name="Locations" EntityType="IAISertifikasiModel.Location" />
+    <EntitySet Name="LoginExams" EntityType="IAISertifikasiModel.LoginExam" />
+    <EntitySet Name="MembershipStatus" EntityType="IAISertifikasiModel.MembershipStatu" />
+    <EntitySet Name="MembershipTypes" EntityType="IAISertifikasiModel.MembershipType" />
+    <EntitySet Name="Menus" EntityType="IAISertifikasiModel.Menu" />
+    <EntitySet Name="Notifications" EntityType="IAISertifikasiModel.Notification" />
+    <EntitySet Name="PacketCosts" EntityType="IAISertifikasiModel.PacketCost" />
+    <EntitySet Name="PacketCostDetails" EntityType="IAISertifikasiModel.PacketCostDetail" />
+    <EntitySet Name="Periods" EntityType="IAISertifikasiModel.Period" />
+    <EntitySet Name="Regions" EntityType="IAISertifikasiModel.Region" />
+    <EntitySet Name="Syllabus" EntityType="IAISertifikasiModel.Syllabu" />
+    <EntitySet Name="SyllabusSubMaterials" EntityType="IAISertifikasiModel.SyllabusSubMaterial" />
+    <EntitySet Name="TimeExtensions" EntityType="IAISertifikasiModel.TimeExtension" />
+    <EntitySet Name="UnderstandingLevels" EntityType="IAISertifikasiModel.UnderstandingLevel" />
+    <EntitySet Name="Users" EntityType="IAISertifikasiModel.User" />
+    <EntitySet Name="UserCertifications" EntityType="IAISertifikasiModel.UserCertification" />
+    <EntitySet Name="UserEducations" EntityType="IAISertifikasiModel.UserEducation" />
+    <EntitySet Name="UserJobHistories" EntityType="IAISertifikasiModel.UserJobHistory" />
+    <EntitySet Name="UserMenuAccesses" EntityType="IAISertifikasiModel.UserMenuAccess" />
+    <EntitySet Name="UserRoles" EntityType="IAISertifikasiModel.UserRole" />
+    <EntitySet Name="UserTypes" EntityType="IAISertifikasiModel.UserType" />
+    <EntitySet Name="UserTypeDetails" EntityType="IAISertifikasiModel.UserTypeDetail" />
+    <EntitySet Name="Yudisiums" EntityType="IAISertifikasiModel.Yudisium" />
+    <AssociationSet Name="FK_UserMenuAccess_Access" Association="IAISertifikasiModel.FK_UserMenuAccess_Access">
+      <End Role="Access" EntitySet="Accesses" />
+      <End Role="UserMenuAccess" EntitySet="UserMenuAccesses" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ActivityLog_Application" Association="IAISertifikasiModel.FK_ActivityLog_Application">
+      <End Role="Application" EntitySet="Applications" />
+      <End Role="ActivityLog" EntitySet="ActivityLogs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Case__CaseChoice__2057CCD0" Association="IAISertifikasiModel.FK__Case__CaseChoice__2057CCD0">
+      <End Role="CaseChoice" EntitySet="CaseChoices" />
+      <End Role="Case" EntitySet="Cases" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Case__CaseMakerD__1E6F845E" Association="IAISertifikasiModel.FK__Case__CaseMakerD__1E6F845E">
+      <End Role="CaseMakerDetail" EntitySet="CaseMakerDetails" />
+      <End Role="Case" EntitySet="Cases" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Case__GroupId__0F624AF8" Association="IAISertifikasiModel.FK__Case__GroupId__0F624AF8">
+      <End Role="Case" EntitySet="Cases" />
+      <End Role="Case1" EntitySet="Cases" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Case__SyllabusSu__1F63A897" Association="IAISertifikasiModel.FK__Case__SyllabusSu__1F63A897">
+      <End Role="SyllabusSubMaterial" EntitySet="SyllabusSubMaterials" />
+      <End Role="Case" EntitySet="Cases" />
+    </AssociationSet>
+    <AssociationSet Name="FK__CaseChoic__CaseI__2334397B" Association="IAISertifikasiModel.FK__CaseChoic__CaseI__2334397B">
+      <End Role="Case" EntitySet="Cases" />
+      <End Role="CaseChoice" EntitySet="CaseChoices" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ExamCase__CaseId__24285DB4" Association="IAISertifikasiModel.FK__ExamCase__CaseId__24285DB4">
+      <End Role="Case" EntitySet="Cases" />
+      <End Role="ExamCase" EntitySet="ExamCases" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Case_CaseDifficulty" Association="IAISertifikasiModel.FK_Case_CaseDifficulty">
+      <End Role="CaseDifficulty" EntitySet="CaseDifficulties" />
+      <End Role="Case" EntitySet="Cases" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CaseHistory_Case" Association="IAISertifikasiModel.FK_CaseHistory_Case">
+      <End Role="Case" EntitySet="Cases" />
+      <End Role="CaseHistory" EntitySet="CaseHistories" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CaseReview_Case" Association="IAISertifikasiModel.FK_CaseReview_Case">
+      <End Role="Case" EntitySet="Cases" />
+      <End Role="CaseReview" EntitySet="CaseReviews" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamAnswer_CaseChoice" Association="IAISertifikasiModel.FK_ExamAnswer_CaseChoice">
+      <End Role="CaseChoice" EntitySet="CaseChoices" />
+      <End Role="ExamAnswer" EntitySet="ExamAnswers" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CaseSettingDetailDifficulty_CaseDifficulty" Association="IAISertifikasiModel.FK_CaseSettingDetailDifficulty_CaseDifficulty">
+      <End Role="CaseDifficulty" EntitySet="CaseDifficulties" />
+      <End Role="CaseSettingDetailDifficulty" EntitySet="CaseSettingDetailDifficulties" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CaseMakerDetail_CaseMakingId" Association="IAISertifikasiModel.FK_CaseMakerDetail_CaseMakingId">
+      <End Role="CaseMaking" EntitySet="CaseMakings" />
+      <End Role="CaseMakerDetail" EntitySet="CaseMakerDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CaseMakerDetail_UserId" Association="IAISertifikasiModel.FK_CaseMakerDetail_UserId">
+      <End Role="User" EntitySet="Users" />
+      <End Role="CaseMakerDetail" EntitySet="CaseMakerDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CaseMaking_CaseRole" Association="IAISertifikasiModel.FK_CaseMaking_CaseRole">
+      <End Role="CaseRole" EntitySet="CaseRoles" />
+      <End Role="CaseMaking" EntitySet="CaseMakings" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CaseMaking_CaseType" Association="IAISertifikasiModel.FK_CaseMaking_CaseType">
+      <End Role="CaseType" EntitySet="CaseTypes" />
+      <End Role="CaseMaking" EntitySet="CaseMakings" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CaseMaking_Course" Association="IAISertifikasiModel.FK_CaseMaking_Course">
+      <End Role="Course" EntitySet="Courses" />
+      <End Role="CaseMaking" EntitySet="CaseMakings" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CaseReviewerDetail_CaseMaking" Association="IAISertifikasiModel.FK_CaseReviewerDetail_CaseMaking">
+      <End Role="CaseMaking" EntitySet="CaseMakings" />
+      <End Role="CaseReviewerDetail" EntitySet="CaseReviewerDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CaseReview_CaseReviewerDetail" Association="IAISertifikasiModel.FK_CaseReview_CaseReviewerDetail">
+      <End Role="CaseReviewerDetail" EntitySet="CaseReviewerDetails" />
+      <End Role="CaseReview" EntitySet="CaseReviews" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CaseReviewerDetail_User" Association="IAISertifikasiModel.FK_CaseReviewerDetail_User">
+      <End Role="User" EntitySet="Users" />
+      <End Role="CaseReviewerDetail" EntitySet="CaseReviewerDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UserTypeDetail_CaseRole" Association="IAISertifikasiModel.FK_UserTypeDetail_CaseRole">
+      <End Role="CaseRole" EntitySet="CaseRoles" />
+      <End Role="UserTypeDetail" EntitySet="UserTypeDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CaseSetting_Course" Association="IAISertifikasiModel.FK_CaseSetting_Course">
+      <End Role="Course" EntitySet="Courses" />
+      <End Role="CaseSetting" EntitySet="CaseSettings" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CaseSettingDetail_CaseSetting" Association="IAISertifikasiModel.FK_CaseSettingDetail_CaseSetting">
+      <End Role="CaseSetting" EntitySet="CaseSettings" />
+      <End Role="CaseSettingDetail" EntitySet="CaseSettingDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CaseSettingDetail_CaseType" Association="IAISertifikasiModel.FK_CaseSettingDetail_CaseType">
+      <End Role="CaseType" EntitySet="CaseTypes" />
+      <End Role="CaseSettingDetail" EntitySet="CaseSettingDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CaseSettingDetailDifficulty_CaseSettingDetail" Association="IAISertifikasiModel.FK_CaseSettingDetailDifficulty_CaseSettingDetail">
+      <End Role="CaseSettingDetail" EntitySet="CaseSettingDetails" />
+      <End Role="CaseSettingDetailDifficulty" EntitySet="CaseSettingDetailDifficulties" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UserTypeDetail_CaseType" Association="IAISertifikasiModel.FK_UserTypeDetail_CaseType">
+      <End Role="CaseType" EntitySet="CaseTypes" />
+      <End Role="UserTypeDetail" EntitySet="UserTypeDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CertificationMember_Certification" Association="IAISertifikasiModel.FK_CertificationMember_Certification">
+      <End Role="Certification" EntitySet="Certifications" />
+      <End Role="CertificationMember" EntitySet="CertificationMembers" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CertificationMembershipType_Certification" Association="IAISertifikasiModel.FK_CertificationMembershipType_Certification">
+      <End Role="Certification" EntitySet="Certifications" />
+      <End Role="CertificationMembershipType" EntitySet="CertificationMembershipTypes" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Course_Certification" Association="IAISertifikasiModel.FK_Course_Certification">
+      <End Role="Certification" EntitySet="Certifications" />
+      <End Role="Course" EntitySet="Courses" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Document_Certification" Association="IAISertifikasiModel.FK_Document_Certification">
+      <End Role="Certification" EntitySet="Certifications" />
+      <End Role="Document" EntitySet="Documents" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PacketCost_Certification" Association="IAISertifikasiModel.FK_PacketCost_Certification">
+      <End Role="Certification" EntitySet="Certifications" />
+      <End Role="PacketCost" EntitySet="PacketCosts" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Period_Certification" Association="IAISertifikasiModel.FK_Period_Certification">
+      <End Role="Certification" EntitySet="Certifications" />
+      <End Role="Period" EntitySet="Periods" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UserTypeDetail_Certification" Association="IAISertifikasiModel.FK_UserTypeDetail_Certification">
+      <End Role="Certification" EntitySet="Certifications" />
+      <End Role="UserTypeDetail" EntitySet="UserTypeDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CertificationMembershipType_MembershipType" Association="IAISertifikasiModel.FK_CertificationMembershipType_MembershipType">
+      <End Role="MembershipType" EntitySet="MembershipTypes" />
+      <End Role="CertificationMembershipType" EntitySet="CertificationMembershipTypes" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Cost_Course" Association="IAISertifikasiModel.FK_Cost_Course">
+      <End Role="Course" EntitySet="Courses" />
+      <End Role="Cost" EntitySet="Costs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Cost_MembershipStatus" Association="IAISertifikasiModel.FK_Cost_MembershipStatus">
+      <End Role="MembershipStatu" EntitySet="MembershipStatus" />
+      <End Role="Cost" EntitySet="Costs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Cost_MembershipType" Association="IAISertifikasiModel.FK_Cost_MembershipType">
+      <End Role="MembershipType" EntitySet="MembershipTypes" />
+      <End Role="Cost" EntitySet="Costs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Cost_PacketCost" Association="IAISertifikasiModel.FK_Cost_PacketCost">
+      <End Role="PacketCost" EntitySet="PacketCosts" />
+      <End Role="Cost" EntitySet="Costs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__CourseHis__Cours__4B7734FF" Association="IAISertifikasiModel.FK__CourseHis__Cours__4B7734FF">
+      <End Role="Course" EntitySet="Courses" />
+      <End Role="CourseHistory" EntitySet="CourseHistories" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamSchedule_Course" Association="IAISertifikasiModel.FK_ExamSchedule_Course">
+      <End Role="Course" EntitySet="Courses" />
+      <End Role="ExamSchedule" EntitySet="ExamSchedules" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Syllabus_Course" Association="IAISertifikasiModel.FK_Syllabus_Course">
+      <End Role="Course" EntitySet="Courses" />
+      <End Role="Syllabu" EntitySet="Syllabus" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Document_DocumentType" Association="IAISertifikasiModel.FK_Document_DocumentType">
+      <End Role="DocumentType" EntitySet="DocumentTypes" />
+      <End Role="Document" EntitySet="Documents" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DocumentVerification_User" Association="IAISertifikasiModel.FK_DocumentVerification_User">
+      <End Role="User" EntitySet="Users" />
+      <End Role="DocumentVerification" EntitySet="DocumentVerifications" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamAnswer_ExamCase" Association="IAISertifikasiModel.FK_ExamAnswer_ExamCase">
+      <End Role="ExamCase" EntitySet="ExamCases" />
+      <End Role="ExamAnswer" EntitySet="ExamAnswers" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamCase_ExamScheduleRegistrationDetail" Association="IAISertifikasiModel.FK_ExamCase_ExamScheduleRegistrationDetail">
+      <End Role="ExamScheduleRegistrationDetail" EntitySet="ExamScheduleRegistrationDetails" />
+      <End Role="ExamCase" EntitySet="ExamCases" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamScore_ExamAnswer" Association="IAISertifikasiModel.FK_ExamScore_ExamAnswer">
+      <End Role="ExamCase" EntitySet="ExamCases" />
+      <End Role="ExamScore" EntitySet="ExamScores" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamCorrector_ExamScheduleRegistrationDetail" Association="IAISertifikasiModel.FK_ExamCorrector_ExamScheduleRegistrationDetail">
+      <End Role="ExamScheduleRegistrationDetail" EntitySet="ExamScheduleRegistrationDetails" />
+      <End Role="ExamCorrector" EntitySet="ExamCorrectors" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamCorrector_User" Association="IAISertifikasiModel.FK_ExamCorrector_User">
+      <End Role="User" EntitySet="Users" />
+      <End Role="ExamCorrector" EntitySet="ExamCorrectors" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamLog_ExamScheduleRegistrationDetail" Association="IAISertifikasiModel.FK_ExamLog_ExamScheduleRegistrationDetail">
+      <End Role="ExamScheduleRegistrationDetail" EntitySet="ExamScheduleRegistrationDetails" />
+      <End Role="ExamLog" EntitySet="ExamLogs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamReport_ExamScheduleLocation" Association="IAISertifikasiModel.FK_ExamReport_ExamScheduleLocation">
+      <End Role="ExamScheduleLocationInvigilator" EntitySet="ExamScheduleLocationInvigilators" />
+      <End Role="ExamReport" EntitySet="ExamReports" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamReport_User" Association="IAISertifikasiModel.FK_ExamReport_User">
+      <End Role="User" EntitySet="Users" />
+      <End Role="ExamReport" EntitySet="ExamReports" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamResult_ExamScheduleRegistrationDetail" Association="IAISertifikasiModel.FK_ExamResult_ExamScheduleRegistrationDetail">
+      <End Role="ExamScheduleRegistrationDetail" EntitySet="ExamScheduleRegistrationDetails" />
+      <End Role="ExamResult" EntitySet="ExamResults" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamResultVerification_User" Association="IAISertifikasiModel.FK_ExamResultVerification_User">
+      <End Role="User" EntitySet="Users" />
+      <End Role="ExamResultVerification" EntitySet="ExamResultVerifications" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamResultVerificationDetail_ExamResultVerification" Association="IAISertifikasiModel.FK_ExamResultVerificationDetail_ExamResultVerification">
+      <End Role="ExamResultVerification" EntitySet="ExamResultVerifications" />
+      <End Role="ExamResultVerificationDetail" EntitySet="ExamResultVerificationDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamResultVerificationDetail_ExamScheduleRegistrationDetail" Association="IAISertifikasiModel.FK_ExamResultVerificationDetail_ExamScheduleRegistrationDetail">
+      <End Role="ExamScheduleRegistrationDetail" EntitySet="ExamScheduleRegistrationDetails" />
+      <End Role="ExamResultVerificationDetail" EntitySet="ExamResultVerificationDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamSchedule_Period" Association="IAISertifikasiModel.FK_ExamSchedule_Period">
+      <End Role="Period" EntitySet="Periods" />
+      <End Role="ExamSchedule" EntitySet="ExamSchedules" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamSchedule_User" Association="IAISertifikasiModel.FK_ExamSchedule_User">
+      <End Role="User" EntitySet="Users" />
+      <End Role="ExamSchedule" EntitySet="ExamSchedules" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamScheduleLocation_ExamSchedule" Association="IAISertifikasiModel.FK_ExamScheduleLocation_ExamSchedule">
+      <End Role="ExamSchedule" EntitySet="ExamSchedules" />
+      <End Role="ExamScheduleLocation" EntitySet="ExamScheduleLocations" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamScheduleLocation_Location" Association="IAISertifikasiModel.FK_ExamScheduleLocation_Location">
+      <End Role="Location" EntitySet="Locations" />
+      <End Role="ExamScheduleLocation" EntitySet="ExamScheduleLocations" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamScheduleLocationInvigilator_ExamScheduleLocationId" Association="IAISertifikasiModel.FK_ExamScheduleLocationInvigilator_ExamScheduleLocationId">
+      <End Role="ExamScheduleLocation" EntitySet="ExamScheduleLocations" />
+      <End Role="ExamScheduleLocationInvigilator" EntitySet="ExamScheduleLocationInvigilators" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamScheduleRegistrationDetail_ExamScheduleLocation" Association="IAISertifikasiModel.FK_ExamScheduleRegistrationDetail_ExamScheduleLocation">
+      <End Role="ExamScheduleLocation" EntitySet="ExamScheduleLocations" />
+      <End Role="ExamScheduleRegistrationDetail" EntitySet="ExamScheduleRegistrationDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamScheduleLocationInvigilator_UserId" Association="IAISertifikasiModel.FK_ExamScheduleLocationInvigilator_UserId">
+      <End Role="User" EntitySet="Users" />
+      <End Role="ExamScheduleLocationInvigilator" EntitySet="ExamScheduleLocationInvigilators" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamScheduleRegistration_MembershipType" Association="IAISertifikasiModel.FK_ExamScheduleRegistration_MembershipType">
+      <End Role="MembershipType" EntitySet="MembershipTypes" />
+      <End Role="ExamScheduleRegistration" EntitySet="ExamScheduleRegistrations" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamScheduleRegistrationDetail_ExamScheduleRegistration" Association="IAISertifikasiModel.FK_ExamScheduleRegistrationDetail_ExamScheduleRegistration">
+      <End Role="ExamScheduleRegistration" EntitySet="ExamScheduleRegistrations" />
+      <End Role="ExamScheduleRegistrationDetail" EntitySet="ExamScheduleRegistrationDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_TimeExtension_ExamScheduleRegistrationDetail" Association="IAISertifikasiModel.FK_TimeExtension_ExamScheduleRegistrationDetail">
+      <End Role="ExamScheduleRegistrationDetail" EntitySet="ExamScheduleRegistrationDetails" />
+      <End Role="TimeExtension" EntitySet="TimeExtensions" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamScore_User" Association="IAISertifikasiModel.FK_ExamScore_User">
+      <End Role="User" EntitySet="Users" />
+      <End Role="ExamScore" EntitySet="ExamScores" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Location_Region" Association="IAISertifikasiModel.FK_Location_Region">
+      <End Role="Region" EntitySet="Regions" />
+      <End Role="Location" EntitySet="Locations" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MembershipType_MembershipType" Association="IAISertifikasiModel.FK_MembershipType_MembershipType">
+      <End Role="MembershipType" EntitySet="MembershipTypes" />
+      <End Role="MembershipType1" EntitySet="MembershipTypes" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PacketCostDetail_MembershipType" Association="IAISertifikasiModel.FK_PacketCostDetail_MembershipType">
+      <End Role="MembershipType" EntitySet="MembershipTypes" />
+      <End Role="PacketCostDetail" EntitySet="PacketCostDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Menu_Menu" Association="IAISertifikasiModel.FK_Menu_Menu">
+      <End Role="Menu" EntitySet="Menus" />
+      <End Role="Menu1" EntitySet="Menus" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UserMenuAccess_Menu" Association="IAISertifikasiModel.FK_UserMenuAccess_Menu">
+      <End Role="Menu" EntitySet="Menus" />
+      <End Role="UserMenuAccess" EntitySet="UserMenuAccesses" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PacketCostDetail_PacketCost" Association="IAISertifikasiModel.FK_PacketCostDetail_PacketCost">
+      <End Role="PacketCost" EntitySet="PacketCosts" />
+      <End Role="PacketCostDetail" EntitySet="PacketCostDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Syllabus_UnderstandingLevel" Association="IAISertifikasiModel.FK_Syllabus_UnderstandingLevel">
+      <End Role="UnderstandingLevel" EntitySet="UnderstandingLevels" />
+      <End Role="Syllabu" EntitySet="Syllabus" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SyllabusSubMaterial_Syllabus" Association="IAISertifikasiModel.FK_SyllabusSubMaterial_Syllabus">
+      <End Role="Syllabu" EntitySet="Syllabus" />
+      <End Role="SyllabusSubMaterial" EntitySet="SyllabusSubMaterials" />
+    </AssociationSet>
+    <AssociationSet Name="FK__UserTypeD__UserI__5CA1C101" Association="IAISertifikasiModel.FK__UserTypeD__UserI__5CA1C101">
+      <End Role="User" EntitySet="Users" />
+      <End Role="UserTypeDetail" EntitySet="UserTypeDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_User_UserRole" Association="IAISertifikasiModel.FK_User_UserRole">
+      <End Role="UserRole" EntitySet="UserRoles" />
+      <End Role="User" EntitySet="Users" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UserCertification_User" Association="IAISertifikasiModel.FK_UserCertification_User">
+      <End Role="User" EntitySet="Users" />
+      <End Role="UserCertification" EntitySet="UserCertifications" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UserEducation_User" Association="IAISertifikasiModel.FK_UserEducation_User">
+      <End Role="User" EntitySet="Users" />
+      <End Role="UserEducation" EntitySet="UserEducations" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UserJobHistory_User" Association="IAISertifikasiModel.FK_UserJobHistory_User">
+      <End Role="User" EntitySet="Users" />
+      <End Role="UserJobHistory" EntitySet="UserJobHistories" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UserMenuAccess_User" Association="IAISertifikasiModel.FK_UserMenuAccess_User">
+      <End Role="User" EntitySet="Users" />
+      <End Role="UserMenuAccess" EntitySet="UserMenuAccesses" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Yudisium_User" Association="IAISertifikasiModel.FK_Yudisium_User">
+      <End Role="User" EntitySet="Users" />
+      <End Role="Yudisium" EntitySet="Yudisiums" />
+    </AssociationSet>
+    <AssociationSet Name="FK__UserType__UserRo__5BAD9CC8" Association="IAISertifikasiModel.FK__UserType__UserRo__5BAD9CC8">
+      <End Role="UserRole" EntitySet="UserRoles" />
+      <End Role="UserType" EntitySet="UserTypes" />
+    </AssociationSet>
+    <AssociationSet Name="FK__UserTypeD__UserT__5D95E53A" Association="IAISertifikasiModel.FK__UserTypeD__UserT__5D95E53A">
+      <End Role="UserType" EntitySet="UserTypes" />
+      <End Role="UserTypeDetail" EntitySet="UserTypeDetails" />
+    </AssociationSet>
+    <AssociationSet Name="CertificationDocumentType" Association="IAISertifikasiModel.CertificationDocumentType">
+      <End Role="Certification" EntitySet="Certifications" />
+      <End Role="DocumentType" EntitySet="DocumentTypes" />
+    </AssociationSet>
+    <AssociationSet Name="DocumentVerificationDetail" Association="IAISertifikasiModel.DocumentVerificationDetail">
+      <End Role="Document" EntitySet="Documents" />
+      <End Role="DocumentVerification" EntitySet="DocumentVerifications" />
+    </AssociationSet>
+    <AssociationSet Name="ExamScheduleCorrector" Association="IAISertifikasiModel.ExamScheduleCorrector">
+      <End Role="ExamSchedule" EntitySet="ExamSchedules" />
+      <End Role="User" EntitySet="Users" />
+    </AssociationSet>
+    <AssociationSet Name="ExamScheduleVerificationDetail" Association="IAISertifikasiModel.ExamScheduleVerificationDetail">
+      <End Role="ExamScheduleRegistrationDetail" EntitySet="ExamScheduleRegistrationDetails" />
+      <End Role="ExamScheduleVerification" EntitySet="ExamScheduleVerifications" />
+    </AssociationSet>
+    <AssociationSet Name="ReviewerCertification" Association="IAISertifikasiModel.ReviewerCertification">
+      <End Role="Certification" EntitySet="Certifications" />
+      <End Role="User" EntitySet="Users" />
+    </AssociationSet>
+    <AssociationSet Name="UserCaseRole" Association="IAISertifikasiModel.UserCaseRole">
+      <End Role="User" EntitySet="Users" />
+      <End Role="CaseRole" EntitySet="CaseRoles" />
+    </AssociationSet>
+    <AssociationSet Name="UserCaseType" Association="IAISertifikasiModel.UserCaseType">
+      <End Role="CaseType" EntitySet="CaseTypes" />
+      <End Role="User" EntitySet="Users" />
+    </AssociationSet>
+    <AssociationSet Name="UserTypeMenu" Association="IAISertifikasiModel.UserTypeMenu">
+      <End Role="Menu" EntitySet="Menus" />
+      <End Role="UserType" EntitySet="UserTypes" />
+    </AssociationSet>
+    <AssociationSet Name="YudisiumDetail" Association="IAISertifikasiModel.YudisiumDetail">
+      <End Role="ExamScheduleRegistrationDetail" EntitySet="ExamScheduleRegistrationDetails" />
+      <End Role="Yudisium" EntitySet="Yudisiums" />
+    </AssociationSet>
+  </EntityContainer>
   <EntityType Name="Access">
     <Key>
       <PropertyRef Name="Id" />
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-    <NavigationProperty Name="UserMenuAccesses" Relationship="Self.FK_UserMenuAccess_Access" FromRole="Access" ToRole="UserMenuAccess" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="UserMenuAccesses" Relationship="IAISertifikasiModel.FK_UserMenuAccess_Access" FromRole="Access" ToRole="UserMenuAccess" />
   </EntityType>
   <EntityType Name="ActivityLog">
     <Key>
       <PropertyRef Name="Id" />
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-    <Property Name="UserId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="UserId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
     <Property Name="ApplicationId" Type="Int32" Nullable="false" />
-    <NavigationProperty Name="Application" Relationship="Self.FK_ActivityLog_Application" FromRole="ActivityLog" ToRole="Application" />
+    <NavigationProperty Name="Application" Relationship="IAISertifikasiModel.FK_ActivityLog_Application" FromRole="ActivityLog" ToRole="Application" />
   </EntityType>
   <EntityType Name="Application">
     <Key>
       <PropertyRef Name="Id" />
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-    <NavigationProperty Name="ActivityLogs" Relationship="Self.FK_ActivityLog_Application" FromRole="Application" ToRole="ActivityLog" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="ActivityLogs" Relationship="IAISertifikasiModel.FK_ActivityLog_Application" FromRole="Application" ToRole="ActivityLog" />
   </EntityType>
   <EntityType Name="BackUpData">
     <Key>
@@ -53,16 +492,17 @@
     <Property Name="Image" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
     <Property Name="GroupId" Type="Int32" />
     <Property Name="AnswerImage" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-    <NavigationProperty Name="CaseChoice" Relationship="Self.FK__Case__CaseChoice__2057CCD0" FromRole="Case" ToRole="CaseChoice" />
-    <NavigationProperty Name="CaseMakerDetail" Relationship="Self.FK__Case__CaseMakerD__1E6F845E" FromRole="Case" ToRole="CaseMakerDetail" />
-    <NavigationProperty Name="Case1" Relationship="Self.FK__Case__GroupId__0F624AF8" FromRole="Case" ToRole="Case1" />
-    <NavigationProperty Name="Case2" Relationship="Self.FK__Case__GroupId__0F624AF8" FromRole="Case1" ToRole="Case" />
-    <NavigationProperty Name="SyllabusSubMaterial" Relationship="Self.FK__Case__SyllabusSu__1F63A897" FromRole="Case" ToRole="SyllabusSubMaterial" />
-    <NavigationProperty Name="CaseChoices" Relationship="Self.FK__CaseChoic__CaseI__2334397B" FromRole="Case" ToRole="CaseChoice" />
-    <NavigationProperty Name="ExamCases" Relationship="Self.FK__ExamCase__CaseId__24285DB4" FromRole="Case" ToRole="ExamCase" />
-    <NavigationProperty Name="CaseDifficulty" Relationship="Self.FK_Case_CaseDifficulty" FromRole="Case" ToRole="CaseDifficulty" />
-    <NavigationProperty Name="CaseHistories" Relationship="Self.FK_CaseHistory_Case" FromRole="Case" ToRole="CaseHistory" />
-    <NavigationProperty Name="CaseReviews" Relationship="Self.FK_CaseReview_Case" FromRole="Case" ToRole="CaseReview" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="CaseChoice" Relationship="IAISertifikasiModel.FK__Case__CaseChoice__2057CCD0" FromRole="Case" ToRole="CaseChoice" />
+    <NavigationProperty Name="CaseMakerDetail" Relationship="IAISertifikasiModel.FK__Case__CaseMakerD__1E6F845E" FromRole="Case" ToRole="CaseMakerDetail" />
+    <NavigationProperty Name="Case1" Relationship="IAISertifikasiModel.FK__Case__GroupId__0F624AF8" FromRole="Case" ToRole="Case1" />
+    <NavigationProperty Name="Case2" Relationship="IAISertifikasiModel.FK__Case__GroupId__0F624AF8" FromRole="Case1" ToRole="Case" />
+    <NavigationProperty Name="SyllabusSubMaterial" Relationship="IAISertifikasiModel.FK__Case__SyllabusSu__1F63A897" FromRole="Case" ToRole="SyllabusSubMaterial" />
+    <NavigationProperty Name="CaseChoices" Relationship="IAISertifikasiModel.FK__CaseChoic__CaseI__2334397B" FromRole="Case" ToRole="CaseChoice" />
+    <NavigationProperty Name="ExamCases" Relationship="IAISertifikasiModel.FK__ExamCase__CaseId__24285DB4" FromRole="Case" ToRole="ExamCase" />
+    <NavigationProperty Name="CaseDifficulty" Relationship="IAISertifikasiModel.FK_Case_CaseDifficulty" FromRole="Case" ToRole="CaseDifficulty" />
+    <NavigationProperty Name="CaseHistories" Relationship="IAISertifikasiModel.FK_CaseHistory_Case" FromRole="Case" ToRole="CaseHistory" />
+    <NavigationProperty Name="CaseReviews" Relationship="IAISertifikasiModel.FK_CaseReview_Case" FromRole="Case" ToRole="CaseReview" />
   </EntityType>
   <EntityType Name="CaseChoice">
     <Key>
@@ -72,18 +512,18 @@
     <Property Name="CaseId" Type="Int32" Nullable="false" />
     <Property Name="Answer" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
     <Property Name="AnswerImage" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-    <NavigationProperty Name="Cases" Relationship="Self.FK__Case__CaseChoice__2057CCD0" FromRole="CaseChoice" ToRole="Case" />
-    <NavigationProperty Name="Case" Relationship="Self.FK__CaseChoic__CaseI__2334397B" FromRole="CaseChoice" ToRole="Case" />
-    <NavigationProperty Name="ExamAnswers" Relationship="Self.FK_ExamAnswer_CaseChoice" FromRole="CaseChoice" ToRole="ExamAnswer" />
+    <NavigationProperty Name="Cases" Relationship="IAISertifikasiModel.FK__Case__CaseChoice__2057CCD0" FromRole="CaseChoice" ToRole="Case" />
+    <NavigationProperty Name="Case" Relationship="IAISertifikasiModel.FK__CaseChoic__CaseI__2334397B" FromRole="CaseChoice" ToRole="Case" />
+    <NavigationProperty Name="ExamAnswers" Relationship="IAISertifikasiModel.FK_ExamAnswer_CaseChoice" FromRole="CaseChoice" ToRole="ExamAnswer" />
   </EntityType>
   <EntityType Name="CaseDifficulty">
     <Key>
       <PropertyRef Name="Id" />
     </Key>
     <Property Name="Id" Type="Int16" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-    <NavigationProperty Name="Cases" Relationship="Self.FK_Case_CaseDifficulty" FromRole="CaseDifficulty" ToRole="Case" />
-    <NavigationProperty Name="CaseSettingDetailDifficulties" Relationship="Self.FK_CaseSettingDetailDifficulty_CaseDifficulty" FromRole="CaseDifficulty" ToRole="CaseSettingDetailDifficulty" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="Cases" Relationship="IAISertifikasiModel.FK_Case_CaseDifficulty" FromRole="CaseDifficulty" ToRole="Case" />
+    <NavigationProperty Name="CaseSettingDetailDifficulties" Relationship="IAISertifikasiModel.FK_CaseSettingDetailDifficulty_CaseDifficulty" FromRole="CaseDifficulty" ToRole="CaseSettingDetailDifficulty" />
   </EntityType>
   <EntityType Name="CaseHistory">
     <Key>
@@ -94,7 +534,7 @@
     <Property Name="Changes" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
     <Property Name="Date" Type="DateTime" Precision="3" />
     <Property Name="Notes" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-    <NavigationProperty Name="Case" Relationship="Self.FK_CaseHistory_Case" FromRole="CaseHistory" ToRole="Case" />
+    <NavigationProperty Name="Case" Relationship="IAISertifikasiModel.FK_CaseHistory_Case" FromRole="CaseHistory" ToRole="Case" />
   </EntityType>
   <EntityType Name="CaseMakerDetail">
     <Key>
@@ -107,9 +547,9 @@
     <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="3" />
     <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="3" />
     <Property Name="Notes" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-    <NavigationProperty Name="Cases" Relationship="Self.FK__Case__CaseMakerD__1E6F845E" FromRole="CaseMakerDetail" ToRole="Case" />
-    <NavigationProperty Name="CaseMaking" Relationship="Self.FK_CaseMakerDetail_CaseMakingId" FromRole="CaseMakerDetail" ToRole="CaseMaking" />
-    <NavigationProperty Name="User" Relationship="Self.FK_CaseMakerDetail_UserId" FromRole="CaseMakerDetail" ToRole="User" />
+    <NavigationProperty Name="Cases" Relationship="IAISertifikasiModel.FK__Case__CaseMakerD__1E6F845E" FromRole="CaseMakerDetail" ToRole="Case" />
+    <NavigationProperty Name="CaseMaking" Relationship="IAISertifikasiModel.FK_CaseMakerDetail_CaseMakingId" FromRole="CaseMakerDetail" ToRole="CaseMaking" />
+    <NavigationProperty Name="User" Relationship="IAISertifikasiModel.FK_CaseMakerDetail_UserId" FromRole="CaseMakerDetail" ToRole="User" />
   </EntityType>
   <EntityType Name="CaseMaking">
     <Key>
@@ -119,11 +559,11 @@
     <Property Name="CourseId" Type="Int32" Nullable="false" />
     <Property Name="CaseRoleId" Type="Int32" Nullable="false" />
     <Property Name="CaseTypeId" Type="Int16" Nullable="false" />
-    <NavigationProperty Name="CaseMakerDetails" Relationship="Self.FK_CaseMakerDetail_CaseMakingId" FromRole="CaseMaking" ToRole="CaseMakerDetail" />
-    <NavigationProperty Name="CaseRole" Relationship="Self.FK_CaseMaking_CaseRole" FromRole="CaseMaking" ToRole="CaseRole" />
-    <NavigationProperty Name="CaseType" Relationship="Self.FK_CaseMaking_CaseType" FromRole="CaseMaking" ToRole="CaseType" />
-    <NavigationProperty Name="Course" Relationship="Self.FK_CaseMaking_Course" FromRole="CaseMaking" ToRole="Course" />
-    <NavigationProperty Name="CaseReviewerDetails" Relationship="Self.FK_CaseReviewerDetail_CaseMaking" FromRole="CaseMaking" ToRole="CaseReviewerDetail" />
+    <NavigationProperty Name="CaseMakerDetails" Relationship="IAISertifikasiModel.FK_CaseMakerDetail_CaseMakingId" FromRole="CaseMaking" ToRole="CaseMakerDetail" />
+    <NavigationProperty Name="CaseRole" Relationship="IAISertifikasiModel.FK_CaseMaking_CaseRole" FromRole="CaseMaking" ToRole="CaseRole" />
+    <NavigationProperty Name="CaseType" Relationship="IAISertifikasiModel.FK_CaseMaking_CaseType" FromRole="CaseMaking" ToRole="CaseType" />
+    <NavigationProperty Name="Course" Relationship="IAISertifikasiModel.FK_CaseMaking_Course" FromRole="CaseMaking" ToRole="Course" />
+    <NavigationProperty Name="CaseReviewerDetails" Relationship="IAISertifikasiModel.FK_CaseReviewerDetail_CaseMaking" FromRole="CaseMaking" ToRole="CaseReviewerDetail" />
   </EntityType>
   <EntityType Name="CaseReview">
     <Key>
@@ -135,8 +575,8 @@
     <Property Name="Review" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
     <Property Name="Status" Type="Int32" Nullable="false" />
     <Property Name="ReviewDate" Type="DateTime" Nullable="false" Precision="3" />
-    <NavigationProperty Name="Case" Relationship="Self.FK_CaseReview_Case" FromRole="CaseReview" ToRole="Case" />
-    <NavigationProperty Name="CaseReviewerDetail" Relationship="Self.FK_CaseReview_CaseReviewerDetail" FromRole="CaseReview" ToRole="CaseReviewerDetail" />
+    <NavigationProperty Name="Case" Relationship="IAISertifikasiModel.FK_CaseReview_Case" FromRole="CaseReview" ToRole="Case" />
+    <NavigationProperty Name="CaseReviewerDetail" Relationship="IAISertifikasiModel.FK_CaseReview_CaseReviewerDetail" FromRole="CaseReview" ToRole="CaseReviewerDetail" />
   </EntityType>
   <EntityType Name="CaseReviewerDetail">
     <Key>
@@ -149,19 +589,19 @@
     <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="3" />
     <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="3" />
     <Property Name="Notes" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-    <NavigationProperty Name="CaseMaking" Relationship="Self.FK_CaseReviewerDetail_CaseMaking" FromRole="CaseReviewerDetail" ToRole="CaseMaking" />
-    <NavigationProperty Name="CaseReviews" Relationship="Self.FK_CaseReview_CaseReviewerDetail" FromRole="CaseReviewerDetail" ToRole="CaseReview" />
-    <NavigationProperty Name="User" Relationship="Self.FK_CaseReviewerDetail_User" FromRole="CaseReviewerDetail" ToRole="User" />
+    <NavigationProperty Name="CaseMaking" Relationship="IAISertifikasiModel.FK_CaseReviewerDetail_CaseMaking" FromRole="CaseReviewerDetail" ToRole="CaseMaking" />
+    <NavigationProperty Name="CaseReviews" Relationship="IAISertifikasiModel.FK_CaseReview_CaseReviewerDetail" FromRole="CaseReviewerDetail" ToRole="CaseReview" />
+    <NavigationProperty Name="User" Relationship="IAISertifikasiModel.FK_CaseReviewerDetail_User" FromRole="CaseReviewerDetail" ToRole="User" />
   </EntityType>
   <EntityType Name="CaseRole">
     <Key>
       <PropertyRef Name="Id" />
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-    <NavigationProperty Name="CaseMakings" Relationship="Self.FK_CaseMaking_CaseRole" FromRole="CaseRole" ToRole="CaseMaking" />
-    <NavigationProperty Name="UserTypeDetails" Relationship="Self.FK_UserTypeDetail_CaseRole" FromRole="CaseRole" ToRole="UserTypeDetail" />
-    <NavigationProperty Name="Users" Relationship="Self.UserCaseRole" FromRole="CaseRole" ToRole="User" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="CaseMakings" Relationship="IAISertifikasiModel.FK_CaseMaking_CaseRole" FromRole="CaseRole" ToRole="CaseMaking" />
+    <NavigationProperty Name="UserTypeDetails" Relationship="IAISertifikasiModel.FK_UserTypeDetail_CaseRole" FromRole="CaseRole" ToRole="UserTypeDetail" />
+    <NavigationProperty Name="Users" Relationship="IAISertifikasiModel.UserCaseRole" FromRole="CaseRole" ToRole="User" />
   </EntityType>
   <EntityType Name="CaseSetting">
     <Key>
@@ -172,8 +612,8 @@
     <Property Name="PassingGrade" Type="Int32" Nullable="false" />
     <Property Name="ValidTo" Type="DateTime" Precision="3" />
     <Property Name="UsedUntil" Type="DateTime" Precision="3" />
-    <NavigationProperty Name="Course" Relationship="Self.FK_CaseSetting_Course" FromRole="CaseSetting" ToRole="Course" />
-    <NavigationProperty Name="CaseSettingDetails" Relationship="Self.FK_CaseSettingDetail_CaseSetting" FromRole="CaseSetting" ToRole="CaseSettingDetail" />
+    <NavigationProperty Name="Course" Relationship="IAISertifikasiModel.FK_CaseSetting_Course" FromRole="CaseSetting" ToRole="Course" />
+    <NavigationProperty Name="CaseSettingDetails" Relationship="IAISertifikasiModel.FK_CaseSettingDetail_CaseSetting" FromRole="CaseSetting" ToRole="CaseSettingDetail" />
   </EntityType>
   <EntityType Name="CaseSettingDetail">
     <Key>
@@ -183,9 +623,9 @@
     <Property Name="CaseSettingId" Type="Int32" Nullable="false" />
     <Property Name="CaseTypeId" Type="Int16" Nullable="false" />
     <Property Name="Duration" Type="Int32" Nullable="false" />
-    <NavigationProperty Name="CaseSetting" Relationship="Self.FK_CaseSettingDetail_CaseSetting" FromRole="CaseSettingDetail" ToRole="CaseSetting" />
-    <NavigationProperty Name="CaseType" Relationship="Self.FK_CaseSettingDetail_CaseType" FromRole="CaseSettingDetail" ToRole="CaseType" />
-    <NavigationProperty Name="CaseSettingDetailDifficulties" Relationship="Self.FK_CaseSettingDetailDifficulty_CaseSettingDetail" FromRole="CaseSettingDetail" ToRole="CaseSettingDetailDifficulty" />
+    <NavigationProperty Name="CaseSetting" Relationship="IAISertifikasiModel.FK_CaseSettingDetail_CaseSetting" FromRole="CaseSettingDetail" ToRole="CaseSetting" />
+    <NavigationProperty Name="CaseType" Relationship="IAISertifikasiModel.FK_CaseSettingDetail_CaseType" FromRole="CaseSettingDetail" ToRole="CaseType" />
+    <NavigationProperty Name="CaseSettingDetailDifficulties" Relationship="IAISertifikasiModel.FK_CaseSettingDetailDifficulty_CaseSettingDetail" FromRole="CaseSettingDetail" ToRole="CaseSettingDetailDifficulty" />
   </EntityType>
   <EntityType Name="CaseSettingDetailDifficulty">
     <Key>
@@ -197,27 +637,27 @@
     <Property Name="CaseTypeId" Type="Int16" Nullable="false" />
     <Property Name="CaseDifficultyId" Type="Int16" Nullable="false" />
     <Property Name="CaseCount" Type="Int32" Nullable="false" />
-    <NavigationProperty Name="CaseDifficulty" Relationship="Self.FK_CaseSettingDetailDifficulty_CaseDifficulty" FromRole="CaseSettingDetailDifficulty" ToRole="CaseDifficulty" />
-    <NavigationProperty Name="CaseSettingDetail" Relationship="Self.FK_CaseSettingDetailDifficulty_CaseSettingDetail" FromRole="CaseSettingDetailDifficulty" ToRole="CaseSettingDetail" />
+    <NavigationProperty Name="CaseDifficulty" Relationship="IAISertifikasiModel.FK_CaseSettingDetailDifficulty_CaseDifficulty" FromRole="CaseSettingDetailDifficulty" ToRole="CaseDifficulty" />
+    <NavigationProperty Name="CaseSettingDetail" Relationship="IAISertifikasiModel.FK_CaseSettingDetailDifficulty_CaseSettingDetail" FromRole="CaseSettingDetailDifficulty" ToRole="CaseSettingDetail" />
   </EntityType>
   <EntityType Name="CaseType">
     <Key>
       <PropertyRef Name="Id" />
     </Key>
     <Property Name="Id" Type="Int16" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-    <NavigationProperty Name="CaseMakings" Relationship="Self.FK_CaseMaking_CaseType" FromRole="CaseType" ToRole="CaseMaking" />
-    <NavigationProperty Name="CaseSettingDetails" Relationship="Self.FK_CaseSettingDetail_CaseType" FromRole="CaseType" ToRole="CaseSettingDetail" />
-    <NavigationProperty Name="UserTypeDetails" Relationship="Self.FK_UserTypeDetail_CaseType" FromRole="CaseType" ToRole="UserTypeDetail" />
-    <NavigationProperty Name="Users" Relationship="Self.UserCaseType" FromRole="CaseType" ToRole="User" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="CaseMakings" Relationship="IAISertifikasiModel.FK_CaseMaking_CaseType" FromRole="CaseType" ToRole="CaseMaking" />
+    <NavigationProperty Name="CaseSettingDetails" Relationship="IAISertifikasiModel.FK_CaseSettingDetail_CaseType" FromRole="CaseType" ToRole="CaseSettingDetail" />
+    <NavigationProperty Name="UserTypeDetails" Relationship="IAISertifikasiModel.FK_UserTypeDetail_CaseType" FromRole="CaseType" ToRole="UserTypeDetail" />
+    <NavigationProperty Name="Users" Relationship="IAISertifikasiModel.UserCaseType" FromRole="CaseType" ToRole="User" />
   </EntityType>
   <EntityType Name="Certification">
     <Key>
       <PropertyRef Name="Id" />
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-    <Property Name="Code" Type="String" MaxLength="5" FixedLength="false" Unicode="false" Nullable="false" />
-    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Code" Type="String" Nullable="false" MaxLength="5" FixedLength="false" Unicode="false" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="Duration" Type="Int32" Nullable="false" />
     <Property Name="Requirement" Type="Int32" Nullable="false" />
     <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
@@ -227,26 +667,26 @@
     <Property Name="ValidTo" Type="DateTime" Precision="3" />
     <Property Name="Image" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
     <Property Name="CertificateTemplate" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-    <NavigationProperty Name="CertificationMembers" Relationship="Self.FK_CertificationMember_Certification" FromRole="Certification" ToRole="CertificationMember" />
-    <NavigationProperty Name="CertificationMembershipTypes" Relationship="Self.FK_CertificationMembershipType_Certification" FromRole="Certification" ToRole="CertificationMembershipType" />
-    <NavigationProperty Name="Courses" Relationship="Self.FK_Course_Certification" FromRole="Certification" ToRole="Course" />
-    <NavigationProperty Name="Documents" Relationship="Self.FK_Document_Certification" FromRole="Certification" ToRole="Document" />
-    <NavigationProperty Name="PacketCosts" Relationship="Self.FK_PacketCost_Certification" FromRole="Certification" ToRole="PacketCost" />
-    <NavigationProperty Name="Periods" Relationship="Self.FK_Period_Certification" FromRole="Certification" ToRole="Period" />
-    <NavigationProperty Name="UserTypeDetails" Relationship="Self.FK_UserTypeDetail_Certification" FromRole="Certification" ToRole="UserTypeDetail" />
-    <NavigationProperty Name="DocumentTypes" Relationship="Self.CertificationDocumentType" FromRole="Certification" ToRole="DocumentType" />
-    <NavigationProperty Name="Users" Relationship="Self.ReviewerCertification" FromRole="Certification" ToRole="User" />
+    <NavigationProperty Name="CertificationMembers" Relationship="IAISertifikasiModel.FK_CertificationMember_Certification" FromRole="Certification" ToRole="CertificationMember" />
+    <NavigationProperty Name="CertificationMembershipTypes" Relationship="IAISertifikasiModel.FK_CertificationMembershipType_Certification" FromRole="Certification" ToRole="CertificationMembershipType" />
+    <NavigationProperty Name="Courses" Relationship="IAISertifikasiModel.FK_Course_Certification" FromRole="Certification" ToRole="Course" />
+    <NavigationProperty Name="Documents" Relationship="IAISertifikasiModel.FK_Document_Certification" FromRole="Certification" ToRole="Document" />
+    <NavigationProperty Name="PacketCosts" Relationship="IAISertifikasiModel.FK_PacketCost_Certification" FromRole="Certification" ToRole="PacketCost" />
+    <NavigationProperty Name="Periods" Relationship="IAISertifikasiModel.FK_Period_Certification" FromRole="Certification" ToRole="Period" />
+    <NavigationProperty Name="UserTypeDetails" Relationship="IAISertifikasiModel.FK_UserTypeDetail_Certification" FromRole="Certification" ToRole="UserTypeDetail" />
+    <NavigationProperty Name="DocumentTypes" Relationship="IAISertifikasiModel.CertificationDocumentType" FromRole="Certification" ToRole="DocumentType" />
+    <NavigationProperty Name="Users" Relationship="IAISertifikasiModel.ReviewerCertification" FromRole="Certification" ToRole="User" />
   </EntityType>
   <EntityType Name="CertificationMember">
     <Key>
       <PropertyRef Name="Id" />
     </Key>
     <Property Name="CertificationId" Type="Int32" Nullable="false" />
-    <Property Name="MemberId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-    <Property Name="ExamMemberId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MemberId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ExamMemberId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="Date" Type="DateTime" Nullable="false" Precision="3" />
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-    <NavigationProperty Name="Certification" Relationship="Self.FK_CertificationMember_Certification" FromRole="CertificationMember" ToRole="Certification" />
+    <NavigationProperty Name="Certification" Relationship="IAISertifikasiModel.FK_CertificationMember_Certification" FromRole="CertificationMember" ToRole="Certification" />
   </EntityType>
   <EntityType Name="CertificationMembershipType">
     <Key>
@@ -256,8 +696,8 @@
     <Property Name="CertificationId" Type="Int32" Nullable="false" />
     <Property Name="MembershipTypeId" Type="Int32" Nullable="false" />
     <Property Name="Packet" Type="Int32" Nullable="false" />
-    <NavigationProperty Name="Certification" Relationship="Self.FK_CertificationMembershipType_Certification" FromRole="CertificationMembershipType" ToRole="Certification" />
-    <NavigationProperty Name="MembershipType" Relationship="Self.FK_CertificationMembershipType_MembershipType" FromRole="CertificationMembershipType" ToRole="MembershipType" />
+    <NavigationProperty Name="Certification" Relationship="IAISertifikasiModel.FK_CertificationMembershipType_Certification" FromRole="CertificationMembershipType" ToRole="Certification" />
+    <NavigationProperty Name="MembershipType" Relationship="IAISertifikasiModel.FK_CertificationMembershipType_MembershipType" FromRole="CertificationMembershipType" ToRole="MembershipType" />
   </EntityType>
   <EntityType Name="Cost">
     <Key>
@@ -268,11 +708,11 @@
     <Property Name="CourseId" Type="Int32" Nullable="false" />
     <Property Name="MembershipTypeId" Type="Int32" Nullable="false" />
     <Property Name="MembershipStatusId" Type="Int32" Nullable="false" />
-    <Property Name="Amount" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-    <NavigationProperty Name="Course" Relationship="Self.FK_Cost_Course" FromRole="Cost" ToRole="Course" />
-    <NavigationProperty Name="MembershipStatu" Relationship="Self.FK_Cost_MembershipStatus" FromRole="Cost" ToRole="MembershipStatus" />
-    <NavigationProperty Name="MembershipType" Relationship="Self.FK_Cost_MembershipType" FromRole="Cost" ToRole="MembershipType" />
-    <NavigationProperty Name="PacketCost" Relationship="Self.FK_Cost_PacketCost" FromRole="Cost" ToRole="PacketCost" />
+    <Property Name="Amount" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+    <NavigationProperty Name="Course" Relationship="IAISertifikasiModel.FK_Cost_Course" FromRole="Cost" ToRole="Course" />
+    <NavigationProperty Name="MembershipStatu" Relationship="IAISertifikasiModel.FK_Cost_MembershipStatus" FromRole="Cost" ToRole="MembershipStatu" />
+    <NavigationProperty Name="MembershipType" Relationship="IAISertifikasiModel.FK_Cost_MembershipType" FromRole="Cost" ToRole="MembershipType" />
+    <NavigationProperty Name="PacketCost" Relationship="IAISertifikasiModel.FK_Cost_PacketCost" FromRole="Cost" ToRole="PacketCost" />
   </EntityType>
   <EntityType Name="Course">
     <Key>
@@ -282,13 +722,13 @@
     <Property Name="CertificationId" Type="Int32" Nullable="false" />
     <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
     <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-    <NavigationProperty Name="CaseMakings" Relationship="Self.FK_CaseMaking_Course" FromRole="Course" ToRole="CaseMaking" />
-    <NavigationProperty Name="CaseSettings" Relationship="Self.FK_CaseSetting_Course" FromRole="Course" ToRole="CaseSetting" />
-    <NavigationProperty Name="Certification" Relationship="Self.FK_Course_Certification" FromRole="Course" ToRole="Certification" />
-    <NavigationProperty Name="Costs" Relationship="Self.FK_Cost_Course" FromRole="Course" ToRole="Cost" />
-    <NavigationProperty Name="CourseHistories" Relationship="Self.FK__CourseHis__Cours__4B7734FF" FromRole="Course" ToRole="CourseHistory" />
-    <NavigationProperty Name="ExamSchedules" Relationship="Self.FK_ExamSchedule_Course" FromRole="Course" ToRole="ExamSchedule" />
-    <NavigationProperty Name="Syllabus" Relationship="Self.FK_Syllabus_Course" FromRole="Course" ToRole="Syllabus" />
+    <NavigationProperty Name="CaseMakings" Relationship="IAISertifikasiModel.FK_CaseMaking_Course" FromRole="Course" ToRole="CaseMaking" />
+    <NavigationProperty Name="CaseSettings" Relationship="IAISertifikasiModel.FK_CaseSetting_Course" FromRole="Course" ToRole="CaseSetting" />
+    <NavigationProperty Name="Certification" Relationship="IAISertifikasiModel.FK_Course_Certification" FromRole="Course" ToRole="Certification" />
+    <NavigationProperty Name="Costs" Relationship="IAISertifikasiModel.FK_Cost_Course" FromRole="Course" ToRole="Cost" />
+    <NavigationProperty Name="CourseHistories" Relationship="IAISertifikasiModel.FK__CourseHis__Cours__4B7734FF" FromRole="Course" ToRole="CourseHistory" />
+    <NavigationProperty Name="ExamSchedules" Relationship="IAISertifikasiModel.FK_ExamSchedule_Course" FromRole="Course" ToRole="ExamSchedule" />
+    <NavigationProperty Name="Syllabus" Relationship="IAISertifikasiModel.FK_Syllabus_Course" FromRole="Course" ToRole="Syllabu" />
   </EntityType>
   <EntityType Name="CourseHistory">
     <Key>
@@ -298,7 +738,7 @@
     <Property Name="CourseId" Type="Int32" />
     <Property Name="CorrectorCount" Type="Int32" />
     <Property Name="ValidTo" Type="DateTime" Precision="3" />
-    <NavigationProperty Name="Course" Relationship="Self.FK__CourseHis__Cours__4B7734FF" FromRole="CourseHistory" ToRole="Course" />
+    <NavigationProperty Name="Course" Relationship="IAISertifikasiModel.FK__CourseHis__Cours__4B7734FF" FromRole="CourseHistory" ToRole="Course" />
   </EntityType>
   <EntityType Name="Document">
     <Key>
@@ -306,23 +746,23 @@
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
     <Property Name="DocumentTypeId" Type="Int32" Nullable="false" />
-    <Property Name="MemberId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MemberId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="CertificationId" Type="Int32" />
-    <Property Name="Path" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Path" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
     <Property Name="UploadedDate" Type="DateTime" Nullable="false" Precision="3" />
-    <NavigationProperty Name="Certification" Relationship="Self.FK_Document_Certification" FromRole="Document" ToRole="Certification" />
-    <NavigationProperty Name="DocumentType" Relationship="Self.FK_Document_DocumentType" FromRole="Document" ToRole="DocumentType" />
-    <NavigationProperty Name="DocumentVerifications" Relationship="Self.DocumentVerificationDetail" FromRole="Document" ToRole="DocumentVerification" />
+    <NavigationProperty Name="Certification" Relationship="IAISertifikasiModel.FK_Document_Certification" FromRole="Document" ToRole="Certification" />
+    <NavigationProperty Name="DocumentType" Relationship="IAISertifikasiModel.FK_Document_DocumentType" FromRole="Document" ToRole="DocumentType" />
+    <NavigationProperty Name="DocumentVerifications" Relationship="IAISertifikasiModel.DocumentVerificationDetail" FromRole="Document" ToRole="DocumentVerification" />
   </EntityType>
   <EntityType Name="DocumentType">
     <Key>
       <PropertyRef Name="Id" />
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-    <NavigationProperty Name="Documents" Relationship="Self.FK_Document_DocumentType" FromRole="DocumentType" ToRole="Document" />
-    <NavigationProperty Name="Certifications" Relationship="Self.CertificationDocumentType" FromRole="DocumentType" ToRole="Certification" />
+    <NavigationProperty Name="Documents" Relationship="IAISertifikasiModel.FK_Document_DocumentType" FromRole="DocumentType" ToRole="Document" />
+    <NavigationProperty Name="Certifications" Relationship="IAISertifikasiModel.CertificationDocumentType" FromRole="DocumentType" ToRole="Certification" />
   </EntityType>
   <EntityType Name="DocumentVerification">
     <Key>
@@ -333,15 +773,15 @@
     <Property Name="Approved" Type="Int32" Nullable="false" />
     <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
     <Property Name="Date" Type="DateTime" Nullable="false" Precision="3" />
-    <NavigationProperty Name="User" Relationship="Self.FK_DocumentVerification_User" FromRole="DocumentVerification" ToRole="User" />
-    <NavigationProperty Name="Documents" Relationship="Self.DocumentVerificationDetail" FromRole="DocumentVerification" ToRole="Document" />
+    <NavigationProperty Name="User" Relationship="IAISertifikasiModel.FK_DocumentVerification_User" FromRole="DocumentVerification" ToRole="User" />
+    <NavigationProperty Name="Documents" Relationship="IAISertifikasiModel.DocumentVerificationDetail" FromRole="DocumentVerification" ToRole="Document" />
   </EntityType>
   <EntityType Name="Email">
     <Key>
       <PropertyRef Name="Id" />
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="Content" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
   </EntityType>
   <EntityType Name="ExamAnswer">
@@ -350,12 +790,12 @@
       <PropertyRef Name="MemberId" />
     </Key>
     <Property Name="ExamCaseId" Type="Int32" Nullable="false" />
-    <Property Name="MemberId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MemberId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="Answer" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
     <Property Name="AnswerChoiceId" Type="Int32" />
     <Property Name="Time" Type="DateTime" Nullable="false" Precision="3" />
-    <NavigationProperty Name="CaseChoice" Relationship="Self.FK_ExamAnswer_CaseChoice" FromRole="ExamAnswer" ToRole="CaseChoice" />
-    <NavigationProperty Name="ExamCase" Relationship="Self.FK_ExamAnswer_ExamCase" FromRole="ExamAnswer" ToRole="ExamCase" />
+    <NavigationProperty Name="CaseChoice" Relationship="IAISertifikasiModel.FK_ExamAnswer_CaseChoice" FromRole="ExamAnswer" ToRole="CaseChoice" />
+    <NavigationProperty Name="ExamCase" Relationship="IAISertifikasiModel.FK_ExamAnswer_ExamCase" FromRole="ExamAnswer" ToRole="ExamCase" />
   </EntityType>
   <EntityType Name="ExamCase">
     <Key>
@@ -365,10 +805,10 @@
     <Property Name="CaseId" Type="Int32" Nullable="false" />
     <Property Name="ExamScheduleRegistrationDetailId" Type="Int32" />
     <Property Name="GeneratedAt" Type="DateTime" Precision="3" />
-    <NavigationProperty Name="Case" Relationship="Self.FK__ExamCase__CaseId__24285DB4" FromRole="ExamCase" ToRole="Case" />
-    <NavigationProperty Name="ExamAnswers" Relationship="Self.FK_ExamAnswer_ExamCase" FromRole="ExamCase" ToRole="ExamAnswer" />
-    <NavigationProperty Name="ExamScheduleRegistrationDetail" Relationship="Self.FK_ExamCase_ExamScheduleRegistrationDetail" FromRole="ExamCase" ToRole="ExamScheduleRegistrationDetail" />
-    <NavigationProperty Name="ExamScores" Relationship="Self.FK_ExamScore_ExamAnswer" FromRole="ExamCase" ToRole="ExamScore" />
+    <NavigationProperty Name="Case" Relationship="IAISertifikasiModel.FK__ExamCase__CaseId__24285DB4" FromRole="ExamCase" ToRole="Case" />
+    <NavigationProperty Name="ExamAnswers" Relationship="IAISertifikasiModel.FK_ExamAnswer_ExamCase" FromRole="ExamCase" ToRole="ExamAnswer" />
+    <NavigationProperty Name="ExamScheduleRegistrationDetail" Relationship="IAISertifikasiModel.FK_ExamCase_ExamScheduleRegistrationDetail" FromRole="ExamCase" ToRole="ExamScheduleRegistrationDetail" />
+    <NavigationProperty Name="ExamScores" Relationship="IAISertifikasiModel.FK_ExamScore_ExamAnswer" FromRole="ExamCase" ToRole="ExamScore" />
   </EntityType>
   <EntityType Name="ExamCorrector">
     <Key>
@@ -379,8 +819,8 @@
     <Property Name="CorrectorId" Type="Int32" Nullable="false" />
     <Property Name="Deadline" Type="DateTime" Precision="3" />
     <Property Name="GeneratedAt" Type="DateTime" Precision="3" />
-    <NavigationProperty Name="ExamScheduleRegistrationDetail" Relationship="Self.FK_ExamCorrector_ExamScheduleRegistrationDetail" FromRole="ExamCorrector" ToRole="ExamScheduleRegistrationDetail" />
-    <NavigationProperty Name="User" Relationship="Self.FK_ExamCorrector_User" FromRole="ExamCorrector" ToRole="User" />
+    <NavigationProperty Name="ExamScheduleRegistrationDetail" Relationship="IAISertifikasiModel.FK_ExamCorrector_ExamScheduleRegistrationDetail" FromRole="ExamCorrector" ToRole="ExamScheduleRegistrationDetail" />
+    <NavigationProperty Name="User" Relationship="IAISertifikasiModel.FK_ExamCorrector_User" FromRole="ExamCorrector" ToRole="User" />
   </EntityType>
   <EntityType Name="ExamLog">
     <Key>
@@ -390,7 +830,7 @@
     <Property Name="ExamScheduleRegistrationDetailId" Type="Int32" Nullable="false" />
     <Property Name="StatusId" Type="Int16" Nullable="false" />
     <Property Name="Time" Type="DateTime" Nullable="false" Precision="3" />
-    <NavigationProperty Name="ExamScheduleRegistrationDetail" Relationship="Self.FK_ExamLog_ExamScheduleRegistrationDetail" FromRole="ExamLog" ToRole="ExamScheduleRegistrationDetail" />
+    <NavigationProperty Name="ExamScheduleRegistrationDetail" Relationship="IAISertifikasiModel.FK_ExamLog_ExamScheduleRegistrationDetail" FromRole="ExamLog" ToRole="ExamScheduleRegistrationDetail" />
   </EntityType>
   <EntityType Name="ExamReport">
     <Key>
@@ -401,8 +841,19 @@
     <Property Name="UserId" Type="Int32" Nullable="false" />
     <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
     <Property Name="Details" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
-    <NavigationProperty Name="ExamScheduleLocationInvigilator" Relationship="Self.FK_ExamReport_ExamScheduleLocation" FromRole="ExamReport" ToRole="ExamScheduleLocationInvigilator" />
-    <NavigationProperty Name="User" Relationship="Self.FK_ExamReport_User" FromRole="ExamReport" ToRole="User" />
+    <NavigationProperty Name="ExamScheduleLocationInvigilator" Relationship="IAISertifikasiModel.FK_ExamReport_ExamScheduleLocation" FromRole="ExamReport" ToRole="ExamScheduleLocationInvigilator" />
+    <NavigationProperty Name="User" Relationship="IAISertifikasiModel.FK_ExamReport_User" FromRole="ExamReport" ToRole="User" />
+  </EntityType>
+  <EntityType Name="ExamResult">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ExamScheduleRegistrationDetailId" Type="Int32" Nullable="false" />
+    <Property Name="TotalScore" Type="Int32" Nullable="false" />
+    <Property Name="IsPass" Type="Int32" Nullable="false" />
+    <Property Name="TransferDate" Type="DateTime" Nullable="false" Precision="3" />
+    <NavigationProperty Name="ExamScheduleRegistrationDetail" Relationship="IAISertifikasiModel.FK_ExamResult_ExamScheduleRegistrationDetail" FromRole="ExamResult" ToRole="ExamScheduleRegistrationDetail" />
   </EntityType>
   <EntityType Name="ExamResultVerification">
     <Key>
@@ -412,8 +863,8 @@
     <Property Name="UserId" Type="Int32" Nullable="false" />
     <Property Name="Approved" Type="Int32" Nullable="false" />
     <Property Name="Date" Type="DateTime" Nullable="false" Precision="3" />
-    <NavigationProperty Name="User" Relationship="Self.FK_ExamResultVerification_User" FromRole="ExamResultVerification" ToRole="User" />
-    <NavigationProperty Name="ExamResultVerificationDetails" Relationship="Self.FK_ExamResultVerificationDetail_ExamResultVerification" FromRole="ExamResultVerification" ToRole="ExamResultVerificationDetail" />
+    <NavigationProperty Name="User" Relationship="IAISertifikasiModel.FK_ExamResultVerification_User" FromRole="ExamResultVerification" ToRole="User" />
+    <NavigationProperty Name="ExamResultVerificationDetails" Relationship="IAISertifikasiModel.FK_ExamResultVerificationDetail_ExamResultVerification" FromRole="ExamResultVerification" ToRole="ExamResultVerificationDetail" />
   </EntityType>
   <EntityType Name="ExamResultVerificationDetail">
     <Key>
@@ -422,8 +873,8 @@
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
     <Property Name="ExamResultVerificationId" Type="Int32" Nullable="false" />
     <Property Name="ExamScheduleRegistrationDetailId" Type="Int32" Nullable="false" />
-    <NavigationProperty Name="ExamResultVerification" Relationship="Self.FK_ExamResultVerificationDetail_ExamResultVerification" FromRole="ExamResultVerificationDetail" ToRole="ExamResultVerification" />
-    <NavigationProperty Name="ExamScheduleRegistrationDetail" Relationship="Self.FK_ExamResultVerificationDetail_ExamScheduleRegistrationDetail" FromRole="ExamResultVerificationDetail" ToRole="ExamScheduleRegistrationDetail" />
+    <NavigationProperty Name="ExamResultVerification" Relationship="IAISertifikasiModel.FK_ExamResultVerificationDetail_ExamResultVerification" FromRole="ExamResultVerificationDetail" ToRole="ExamResultVerification" />
+    <NavigationProperty Name="ExamScheduleRegistrationDetail" Relationship="IAISertifikasiModel.FK_ExamResultVerificationDetail_ExamScheduleRegistrationDetail" FromRole="ExamResultVerificationDetail" ToRole="ExamScheduleRegistrationDetail" />
   </EntityType>
   <EntityType Name="ExamSchedule">
     <Key>
@@ -437,11 +888,11 @@
     <Property Name="StartTime" Type="Time" Nullable="false" Precision="7" />
     <Property Name="EndTime" Type="Time" Nullable="false" Precision="7" />
     <Property Name="Date" Type="DateTime" Nullable="false" Precision="3" />
-    <NavigationProperty Name="Course" Relationship="Self.FK_ExamSchedule_Course" FromRole="ExamSchedule" ToRole="Course" />
-    <NavigationProperty Name="Period" Relationship="Self.FK_ExamSchedule_Period" FromRole="ExamSchedule" ToRole="Period" />
-    <NavigationProperty Name="User" Relationship="Self.FK_ExamSchedule_User" FromRole="ExamSchedule" ToRole="User" />
-    <NavigationProperty Name="ExamScheduleLocations" Relationship="Self.FK_ExamScheduleLocation_ExamSchedule" FromRole="ExamSchedule" ToRole="ExamScheduleLocation" />
-    <NavigationProperty Name="Users" Relationship="Self.ExamScheduleCorrector" FromRole="ExamSchedule" ToRole="User" />
+    <NavigationProperty Name="Course" Relationship="IAISertifikasiModel.FK_ExamSchedule_Course" FromRole="ExamSchedule" ToRole="Course" />
+    <NavigationProperty Name="Period" Relationship="IAISertifikasiModel.FK_ExamSchedule_Period" FromRole="ExamSchedule" ToRole="Period" />
+    <NavigationProperty Name="User" Relationship="IAISertifikasiModel.FK_ExamSchedule_User" FromRole="ExamSchedule" ToRole="User" />
+    <NavigationProperty Name="ExamScheduleLocations" Relationship="IAISertifikasiModel.FK_ExamScheduleLocation_ExamSchedule" FromRole="ExamSchedule" ToRole="ExamScheduleLocation" />
+    <NavigationProperty Name="Users" Relationship="IAISertifikasiModel.ExamScheduleCorrector" FromRole="ExamSchedule" ToRole="User" />
   </EntityType>
   <EntityType Name="ExamScheduleLocation">
     <Key>
@@ -451,10 +902,10 @@
     <Property Name="ExamScheduleId" Type="Int32" Nullable="false" />
     <Property Name="LocationId" Type="Int32" Nullable="false" />
     <Property Name="IsIpAddressActive" Type="Int32" />
-    <NavigationProperty Name="ExamSchedule" Relationship="Self.FK_ExamScheduleLocation_ExamSchedule" FromRole="ExamScheduleLocation" ToRole="ExamSchedule" />
-    <NavigationProperty Name="Location" Relationship="Self.FK_ExamScheduleLocation_Location" FromRole="ExamScheduleLocation" ToRole="Location" />
-    <NavigationProperty Name="ExamScheduleLocationInvigilators" Relationship="Self.FK_ExamScheduleLocationInvigilator_ExamScheduleLocationId" FromRole="ExamScheduleLocation" ToRole="ExamScheduleLocationInvigilator" />
-    <NavigationProperty Name="ExamScheduleRegistrationDetails" Relationship="Self.FK_ExamScheduleRegistrationDetail_ExamScheduleLocation" FromRole="ExamScheduleLocation" ToRole="ExamScheduleRegistrationDetail" />
+    <NavigationProperty Name="ExamSchedule" Relationship="IAISertifikasiModel.FK_ExamScheduleLocation_ExamSchedule" FromRole="ExamScheduleLocation" ToRole="ExamSchedule" />
+    <NavigationProperty Name="Location" Relationship="IAISertifikasiModel.FK_ExamScheduleLocation_Location" FromRole="ExamScheduleLocation" ToRole="Location" />
+    <NavigationProperty Name="ExamScheduleLocationInvigilators" Relationship="IAISertifikasiModel.FK_ExamScheduleLocationInvigilator_ExamScheduleLocationId" FromRole="ExamScheduleLocation" ToRole="ExamScheduleLocationInvigilator" />
+    <NavigationProperty Name="ExamScheduleRegistrationDetails" Relationship="IAISertifikasiModel.FK_ExamScheduleRegistrationDetail_ExamScheduleLocation" FromRole="ExamScheduleLocation" ToRole="ExamScheduleRegistrationDetail" />
   </EntityType>
   <EntityType Name="ExamScheduleLocationInvigilator">
     <Key>
@@ -463,22 +914,22 @@
     </Key>
     <Property Name="ExamScheduleLocationId" Type="Int32" Nullable="false" />
     <Property Name="UserId" Type="Int32" Nullable="false" />
-    <NavigationProperty Name="ExamReport" Relationship="Self.FK_ExamReport_ExamScheduleLocation" FromRole="ExamScheduleLocationInvigilator" ToRole="ExamReport" />
-    <NavigationProperty Name="ExamScheduleLocation" Relationship="Self.FK_ExamScheduleLocationInvigilator_ExamScheduleLocationId" FromRole="ExamScheduleLocationInvigilator" ToRole="ExamScheduleLocation" />
-    <NavigationProperty Name="User" Relationship="Self.FK_ExamScheduleLocationInvigilator_UserId" FromRole="ExamScheduleLocationInvigilator" ToRole="User" />
+    <NavigationProperty Name="ExamReport" Relationship="IAISertifikasiModel.FK_ExamReport_ExamScheduleLocation" FromRole="ExamScheduleLocationInvigilator" ToRole="ExamReport" />
+    <NavigationProperty Name="ExamScheduleLocation" Relationship="IAISertifikasiModel.FK_ExamScheduleLocationInvigilator_ExamScheduleLocationId" FromRole="ExamScheduleLocationInvigilator" ToRole="ExamScheduleLocation" />
+    <NavigationProperty Name="User" Relationship="IAISertifikasiModel.FK_ExamScheduleLocationInvigilator_UserId" FromRole="ExamScheduleLocationInvigilator" ToRole="User" />
   </EntityType>
   <EntityType Name="ExamScheduleRegistration">
     <Key>
       <PropertyRef Name="Id" />
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-    <Property Name="MemberId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MemberId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="MembershipTypeId" Type="Int32" Nullable="false" />
     <Property Name="Agreed" Type="Int32" Nullable="false" />
     <Property Name="Date" Type="DateTime" Nullable="false" Precision="3" />
     <Property Name="PacketPayment" Type="Int32" />
-    <NavigationProperty Name="MembershipType" Relationship="Self.FK_ExamScheduleRegistration_MembershipType" FromRole="ExamScheduleRegistration" ToRole="MembershipType" />
-    <NavigationProperty Name="ExamScheduleRegistrationDetails" Relationship="Self.FK_ExamScheduleRegistrationDetail_ExamScheduleRegistration" FromRole="ExamScheduleRegistration" ToRole="ExamScheduleRegistrationDetail" />
+    <NavigationProperty Name="MembershipType" Relationship="IAISertifikasiModel.FK_ExamScheduleRegistration_MembershipType" FromRole="ExamScheduleRegistration" ToRole="MembershipType" />
+    <NavigationProperty Name="ExamScheduleRegistrationDetails" Relationship="IAISertifikasiModel.FK_ExamScheduleRegistrationDetail_ExamScheduleRegistration" FromRole="ExamScheduleRegistration" ToRole="ExamScheduleRegistrationDetail" />
   </EntityType>
   <EntityType Name="ExamScheduleRegistrationDetail">
     <Key>
@@ -487,15 +938,16 @@
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
     <Property Name="ExamScheduleRegistrationId" Type="Int32" Nullable="false" />
     <Property Name="ExamScheduleLocationId" Type="Int32" Nullable="false" />
-    <NavigationProperty Name="ExamCases" Relationship="Self.FK_ExamCase_ExamScheduleRegistrationDetail" FromRole="ExamScheduleRegistrationDetail" ToRole="ExamCase" />
-    <NavigationProperty Name="ExamCorrectors" Relationship="Self.FK_ExamCorrector_ExamScheduleRegistrationDetail" FromRole="ExamScheduleRegistrationDetail" ToRole="ExamCorrector" />
-    <NavigationProperty Name="ExamLogs" Relationship="Self.FK_ExamLog_ExamScheduleRegistrationDetail" FromRole="ExamScheduleRegistrationDetail" ToRole="ExamLog" />
-    <NavigationProperty Name="ExamResultVerificationDetails" Relationship="Self.FK_ExamResultVerificationDetail_ExamScheduleRegistrationDetail" FromRole="ExamScheduleRegistrationDetail" ToRole="ExamResultVerificationDetail" />
-    <NavigationProperty Name="ExamScheduleLocation" Relationship="Self.FK_ExamScheduleRegistrationDetail_ExamScheduleLocation" FromRole="ExamScheduleRegistrationDetail" ToRole="ExamScheduleLocation" />
-    <NavigationProperty Name="ExamScheduleRegistration" Relationship="Self.FK_ExamScheduleRegistrationDetail_ExamScheduleRegistration" FromRole="ExamScheduleRegistrationDetail" ToRole="ExamScheduleRegistration" />
-    <NavigationProperty Name="TimeExtensions" Relationship="Self.FK_TimeExtension_ExamScheduleRegistrationDetail" FromRole="ExamScheduleRegistrationDetail" ToRole="TimeExtension" />
-    <NavigationProperty Name="ExamScheduleVerifications" Relationship="Self.ExamScheduleVerificationDetail" FromRole="ExamScheduleRegistrationDetail" ToRole="ExamScheduleVerification" />
-    <NavigationProperty Name="Yudisiums" Relationship="Self.YudisiumDetail" FromRole="ExamScheduleRegistrationDetail" ToRole="Yudisium" />
+    <NavigationProperty Name="ExamCases" Relationship="IAISertifikasiModel.FK_ExamCase_ExamScheduleRegistrationDetail" FromRole="ExamScheduleRegistrationDetail" ToRole="ExamCase" />
+    <NavigationProperty Name="ExamCorrectors" Relationship="IAISertifikasiModel.FK_ExamCorrector_ExamScheduleRegistrationDetail" FromRole="ExamScheduleRegistrationDetail" ToRole="ExamCorrector" />
+    <NavigationProperty Name="ExamLogs" Relationship="IAISertifikasiModel.FK_ExamLog_ExamScheduleRegistrationDetail" FromRole="ExamScheduleRegistrationDetail" ToRole="ExamLog" />
+    <NavigationProperty Name="ExamResults" Relationship="IAISertifikasiModel.FK_ExamResult_ExamScheduleRegistrationDetail" FromRole="ExamScheduleRegistrationDetail" ToRole="ExamResult" />
+    <NavigationProperty Name="ExamResultVerificationDetails" Relationship="IAISertifikasiModel.FK_ExamResultVerificationDetail_ExamScheduleRegistrationDetail" FromRole="ExamScheduleRegistrationDetail" ToRole="ExamResultVerificationDetail" />
+    <NavigationProperty Name="ExamScheduleLocation" Relationship="IAISertifikasiModel.FK_ExamScheduleRegistrationDetail_ExamScheduleLocation" FromRole="ExamScheduleRegistrationDetail" ToRole="ExamScheduleLocation" />
+    <NavigationProperty Name="ExamScheduleRegistration" Relationship="IAISertifikasiModel.FK_ExamScheduleRegistrationDetail_ExamScheduleRegistration" FromRole="ExamScheduleRegistrationDetail" ToRole="ExamScheduleRegistration" />
+    <NavigationProperty Name="TimeExtensions" Relationship="IAISertifikasiModel.FK_TimeExtension_ExamScheduleRegistrationDetail" FromRole="ExamScheduleRegistrationDetail" ToRole="TimeExtension" />
+    <NavigationProperty Name="ExamScheduleVerifications" Relationship="IAISertifikasiModel.ExamScheduleVerificationDetail" FromRole="ExamScheduleRegistrationDetail" ToRole="ExamScheduleVerification" />
+    <NavigationProperty Name="Yudisiums" Relationship="IAISertifikasiModel.YudisiumDetail" FromRole="ExamScheduleRegistrationDetail" ToRole="Yudisium" />
   </EntityType>
   <EntityType Name="ExamScheduleVerification">
     <Key>
@@ -506,7 +958,7 @@
     <Property Name="Approved" Type="Int32" Nullable="false" />
     <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
     <Property Name="Date" Type="DateTime" Nullable="false" Precision="3" />
-    <NavigationProperty Name="ExamScheduleRegistrationDetails" Relationship="Self.ExamScheduleVerificationDetail" FromRole="ExamScheduleVerification" ToRole="ExamScheduleRegistrationDetail" />
+    <NavigationProperty Name="ExamScheduleRegistrationDetails" Relationship="IAISertifikasiModel.ExamScheduleVerificationDetail" FromRole="ExamScheduleVerification" ToRole="ExamScheduleRegistrationDetail" />
   </EntityType>
   <EntityType Name="ExamScore">
     <Key>
@@ -515,12 +967,12 @@
       <PropertyRef Name="CorrectorId" />
     </Key>
     <Property Name="ExamCaseId" Type="Int32" Nullable="false" />
-    <Property Name="MemberId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MemberId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="CorrectorId" Type="Int32" Nullable="false" />
     <Property Name="Score" Type="Int32" Nullable="false" />
     <Property Name="Date" Type="DateTime" Nullable="false" Precision="3" />
-    <NavigationProperty Name="ExamCase" Relationship="Self.FK_ExamScore_ExamAnswer" FromRole="ExamScore" ToRole="ExamCase" />
-    <NavigationProperty Name="User" Relationship="Self.FK_ExamScore_User" FromRole="ExamScore" ToRole="User" />
+    <NavigationProperty Name="ExamCase" Relationship="IAISertifikasiModel.FK_ExamScore_ExamAnswer" FromRole="ExamScore" ToRole="ExamCase" />
+    <NavigationProperty Name="User" Relationship="IAISertifikasiModel.FK_ExamScore_User" FromRole="ExamScore" ToRole="User" />
   </EntityType>
   <EntityType Name="Location">
     <Key>
@@ -528,19 +980,19 @@
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
     <Property Name="RegionId" Type="Int32" Nullable="false" />
-    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
     <Property Name="IpAddress" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-    <NavigationProperty Name="ExamScheduleLocations" Relationship="Self.FK_ExamScheduleLocation_Location" FromRole="Location" ToRole="ExamScheduleLocation" />
-    <NavigationProperty Name="Region" Relationship="Self.FK_Location_Region" FromRole="Location" ToRole="Region" />
+    <NavigationProperty Name="ExamScheduleLocations" Relationship="IAISertifikasiModel.FK_ExamScheduleLocation_Location" FromRole="Location" ToRole="ExamScheduleLocation" />
+    <NavigationProperty Name="Region" Relationship="IAISertifikasiModel.FK_Location_Region" FromRole="Location" ToRole="Region" />
   </EntityType>
   <EntityType Name="LoginExam">
     <Key>
       <PropertyRef Name="Id" />
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-    <Property Name="MemberId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
-    <Property Name="Token" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MemberId" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Token" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
     <Property Name="Expire" Type="DateTime" Nullable="false" Precision="3" />
   </EntityType>
   <EntityType Name="MembershipStatu">
@@ -548,49 +1000,49 @@
       <PropertyRef Name="Id" />
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="Count" Type="Int32" Nullable="false" />
     <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
     <Property Name="Removable" Type="Int32" />
-    <NavigationProperty Name="Costs" Relationship="Self.FK_Cost_MembershipStatus" FromRole="MembershipStatus" ToRole="Cost" />
+    <NavigationProperty Name="Costs" Relationship="IAISertifikasiModel.FK_Cost_MembershipStatus" FromRole="MembershipStatu" ToRole="Cost" />
   </EntityType>
   <EntityType Name="MembershipType">
     <Key>
       <PropertyRef Name="Id" />
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
     <Property Name="ParentId" Type="Int32" />
     <Property Name="Removable" Type="Int32" />
-    <NavigationProperty Name="CertificationMembershipTypes" Relationship="Self.FK_CertificationMembershipType_MembershipType" FromRole="MembershipType" ToRole="CertificationMembershipType" />
-    <NavigationProperty Name="Costs" Relationship="Self.FK_Cost_MembershipType" FromRole="MembershipType" ToRole="Cost" />
-    <NavigationProperty Name="ExamScheduleRegistrations" Relationship="Self.FK_ExamScheduleRegistration_MembershipType" FromRole="MembershipType" ToRole="ExamScheduleRegistration" />
-    <NavigationProperty Name="MembershipType1" Relationship="Self.FK_MembershipType_MembershipType" FromRole="MembershipType" ToRole="MembershipType1" />
-    <NavigationProperty Name="MembershipType2" Relationship="Self.FK_MembershipType_MembershipType" FromRole="MembershipType1" ToRole="MembershipType" />
-    <NavigationProperty Name="PacketCostDetails" Relationship="Self.FK_PacketCostDetail_MembershipType" FromRole="MembershipType" ToRole="PacketCostDetail" />
+    <NavigationProperty Name="CertificationMembershipTypes" Relationship="IAISertifikasiModel.FK_CertificationMembershipType_MembershipType" FromRole="MembershipType" ToRole="CertificationMembershipType" />
+    <NavigationProperty Name="Costs" Relationship="IAISertifikasiModel.FK_Cost_MembershipType" FromRole="MembershipType" ToRole="Cost" />
+    <NavigationProperty Name="ExamScheduleRegistrations" Relationship="IAISertifikasiModel.FK_ExamScheduleRegistration_MembershipType" FromRole="MembershipType" ToRole="ExamScheduleRegistration" />
+    <NavigationProperty Name="MembershipType1" Relationship="IAISertifikasiModel.FK_MembershipType_MembershipType" FromRole="MembershipType" ToRole="MembershipType1" />
+    <NavigationProperty Name="MembershipType2" Relationship="IAISertifikasiModel.FK_MembershipType_MembershipType" FromRole="MembershipType1" ToRole="MembershipType" />
+    <NavigationProperty Name="PacketCostDetails" Relationship="IAISertifikasiModel.FK_PacketCostDetail_MembershipType" FromRole="MembershipType" ToRole="PacketCostDetail" />
   </EntityType>
   <EntityType Name="Menu">
     <Key>
       <PropertyRef Name="Id" />
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-    <Property Name="Url" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Url" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
     <Property Name="ParentId" Type="Int32" />
-    <NavigationProperty Name="Menu1" Relationship="Self.FK_Menu_Menu" FromRole="Menu" ToRole="Menu1" />
-    <NavigationProperty Name="Menu2" Relationship="Self.FK_Menu_Menu" FromRole="Menu1" ToRole="Menu" />
-    <NavigationProperty Name="UserMenuAccesses" Relationship="Self.FK_UserMenuAccess_Menu" FromRole="Menu" ToRole="UserMenuAccess" />
-    <NavigationProperty Name="UserTypes" Relationship="Self.UserTypeMenu" FromRole="Menu" ToRole="UserType" />
+    <NavigationProperty Name="Menu1" Relationship="IAISertifikasiModel.FK_Menu_Menu" FromRole="Menu" ToRole="Menu1" />
+    <NavigationProperty Name="Menu2" Relationship="IAISertifikasiModel.FK_Menu_Menu" FromRole="Menu1" ToRole="Menu" />
+    <NavigationProperty Name="UserMenuAccesses" Relationship="IAISertifikasiModel.FK_UserMenuAccess_Menu" FromRole="Menu" ToRole="UserMenuAccess" />
+    <NavigationProperty Name="UserTypes" Relationship="IAISertifikasiModel.UserTypeMenu" FromRole="Menu" ToRole="UserType" />
   </EntityType>
   <EntityType Name="Notification">
     <Key>
       <PropertyRef Name="Id" />
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-    <Property Name="To" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-    <Property Name="From" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-    <Property Name="Subject" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="To" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="From" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Subject" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
     <Property Name="Content" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
     <Property Name="SendOn" Type="DateTime" Nullable="false" Precision="3" />
     <Property Name="ReadOn" Type="DateTime" Precision="3" />
@@ -603,9 +1055,9 @@
     <Property Name="CertificationId" Type="Int32" Nullable="false" />
     <Property Name="ValidFrom" Type="DateTime" Nullable="false" Precision="3" />
     <Property Name="ValidTo" Type="DateTime" Precision="3" />
-    <NavigationProperty Name="Certification" Relationship="Self.FK_PacketCost_Certification" FromRole="PacketCost" ToRole="Certification" />
-    <NavigationProperty Name="Costs" Relationship="Self.FK_Cost_PacketCost" FromRole="PacketCost" ToRole="Cost" />
-    <NavigationProperty Name="PacketCostDetails" Relationship="Self.FK_PacketCostDetail_PacketCost" FromRole="PacketCost" ToRole="PacketCostDetail" />
+    <NavigationProperty Name="Certification" Relationship="IAISertifikasiModel.FK_PacketCost_Certification" FromRole="PacketCost" ToRole="Certification" />
+    <NavigationProperty Name="Costs" Relationship="IAISertifikasiModel.FK_Cost_PacketCost" FromRole="PacketCost" ToRole="Cost" />
+    <NavigationProperty Name="PacketCostDetails" Relationship="IAISertifikasiModel.FK_PacketCostDetail_PacketCost" FromRole="PacketCost" ToRole="PacketCostDetail" />
   </EntityType>
   <EntityType Name="PacketCostDetail">
     <Key>
@@ -614,22 +1066,22 @@
     </Key>
     <Property Name="PacketCostId" Type="Int32" Nullable="false" />
     <Property Name="MembershipTypeId" Type="Int32" Nullable="false" />
-    <Property Name="Amount" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
-    <NavigationProperty Name="MembershipType" Relationship="Self.FK_PacketCostDetail_MembershipType" FromRole="PacketCostDetail" ToRole="MembershipType" />
-    <NavigationProperty Name="PacketCost" Relationship="Self.FK_PacketCostDetail_PacketCost" FromRole="PacketCostDetail" ToRole="PacketCost" />
+    <Property Name="Amount" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+    <NavigationProperty Name="MembershipType" Relationship="IAISertifikasiModel.FK_PacketCostDetail_MembershipType" FromRole="PacketCostDetail" ToRole="MembershipType" />
+    <NavigationProperty Name="PacketCost" Relationship="IAISertifikasiModel.FK_PacketCostDetail_PacketCost" FromRole="PacketCostDetail" ToRole="PacketCost" />
   </EntityType>
   <EntityType Name="Period">
     <Key>
       <PropertyRef Name="Id" />
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="3" />
     <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="3" />
     <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
     <Property Name="CertificationId" Type="Int32" Nullable="false" />
-    <NavigationProperty Name="Certification" Relationship="Self.FK_Period_Certification" FromRole="Period" ToRole="Certification" />
-    <NavigationProperty Name="ExamSchedules" Relationship="Self.FK_ExamSchedule_Period" FromRole="Period" ToRole="ExamSchedule" />
+    <NavigationProperty Name="Certification" Relationship="IAISertifikasiModel.FK_Period_Certification" FromRole="Period" ToRole="Certification" />
+    <NavigationProperty Name="ExamSchedules" Relationship="IAISertifikasiModel.FK_ExamSchedule_Period" FromRole="Period" ToRole="ExamSchedule" />
   </EntityType>
   <EntityType Name="Region">
     <Key>
@@ -637,7 +1089,7 @@
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" />
     <Property Name="TimeDiff" Type="Double" Nullable="false" />
-    <NavigationProperty Name="Locations" Relationship="Self.FK_Location_Region" FromRole="Region" ToRole="Location" />
+    <NavigationProperty Name="Locations" Relationship="IAISertifikasiModel.FK_Location_Region" FromRole="Region" ToRole="Location" />
   </EntityType>
   <EntityType Name="Syllabu">
     <Key>
@@ -650,9 +1102,9 @@
     <Property Name="ValidFrom" Type="DateTime" Nullable="false" Precision="3" />
     <Property Name="ValidTo" Type="DateTime" Precision="3" />
     <Property Name="Material" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-    <NavigationProperty Name="Course" Relationship="Self.FK_Syllabus_Course" FromRole="Syllabus" ToRole="Course" />
-    <NavigationProperty Name="UnderstandingLevel" Relationship="Self.FK_Syllabus_UnderstandingLevel" FromRole="Syllabus" ToRole="UnderstandingLevel" />
-    <NavigationProperty Name="SyllabusSubMaterials" Relationship="Self.FK_SyllabusSubMaterial_Syllabus" FromRole="Syllabus" ToRole="SyllabusSubMaterial" />
+    <NavigationProperty Name="Course" Relationship="IAISertifikasiModel.FK_Syllabus_Course" FromRole="Syllabu" ToRole="Course" />
+    <NavigationProperty Name="UnderstandingLevel" Relationship="IAISertifikasiModel.FK_Syllabus_UnderstandingLevel" FromRole="Syllabu" ToRole="UnderstandingLevel" />
+    <NavigationProperty Name="SyllabusSubMaterials" Relationship="IAISertifikasiModel.FK_SyllabusSubMaterial_Syllabus" FromRole="Syllabu" ToRole="SyllabusSubMaterial" />
   </EntityType>
   <EntityType Name="SyllabusSubMaterial">
     <Key>
@@ -661,8 +1113,8 @@
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
     <Property Name="SyllabusId" Type="Int32" Nullable="false" />
     <Property Name="Name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-    <NavigationProperty Name="Cases" Relationship="Self.FK__Case__SyllabusSu__1F63A897" FromRole="SyllabusSubMaterial" ToRole="Case" />
-    <NavigationProperty Name="Syllabu" Relationship="Self.FK_SyllabusSubMaterial_Syllabus" FromRole="SyllabusSubMaterial" ToRole="Syllabus" />
+    <NavigationProperty Name="Cases" Relationship="IAISertifikasiModel.FK__Case__SyllabusSu__1F63A897" FromRole="SyllabusSubMaterial" ToRole="Case" />
+    <NavigationProperty Name="Syllabu" Relationship="IAISertifikasiModel.FK_SyllabusSubMaterial_Syllabus" FromRole="SyllabusSubMaterial" ToRole="Syllabu" />
   </EntityType>
   <EntityType Name="TimeExtension">
     <Key>
@@ -673,16 +1125,16 @@
     <Property Name="ExtendTime" Type="Int32" Nullable="false" />
     <Property Name="LeftTime" Type="Time" Precision="7" />
     <Property Name="LastAccess" Type="DateTime" Precision="3" />
-    <NavigationProperty Name="ExamScheduleRegistrationDetail" Relationship="Self.FK_TimeExtension_ExamScheduleRegistrationDetail" FromRole="TimeExtension" ToRole="ExamScheduleRegistrationDetail" />
+    <NavigationProperty Name="ExamScheduleRegistrationDetail" Relationship="IAISertifikasiModel.FK_TimeExtension_ExamScheduleRegistrationDetail" FromRole="TimeExtension" ToRole="ExamScheduleRegistrationDetail" />
   </EntityType>
   <EntityType Name="UnderstandingLevel">
     <Key>
       <PropertyRef Name="Id" />
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-    <NavigationProperty Name="Syllabus" Relationship="Self.FK_Syllabus_UnderstandingLevel" FromRole="UnderstandingLevel" ToRole="Syllabus" />
+    <NavigationProperty Name="Syllabus" Relationship="IAISertifikasiModel.FK_Syllabus_UnderstandingLevel" FromRole="UnderstandingLevel" ToRole="Syllabu" />
   </EntityType>
   <EntityType Name="User">
     <Key>
@@ -703,32 +1155,32 @@
     <Property Name="BankName" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
     <Property Name="IdentityCardNumber" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
     <Property Name="TaxNumber" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-    <Property Name="Gender" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Gender" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="Address" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
     <Property Name="Province" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
     <Property Name="City" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
     <Property Name="District" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
     <Property Name="Job" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-    <NavigationProperty Name="CaseMakerDetails" Relationship="Self.FK_CaseMakerDetail_UserId" FromRole="User" ToRole="CaseMakerDetail" />
-    <NavigationProperty Name="CaseReviewerDetails" Relationship="Self.FK_CaseReviewerDetail_User" FromRole="User" ToRole="CaseReviewerDetail" />
-    <NavigationProperty Name="DocumentVerifications" Relationship="Self.FK_DocumentVerification_User" FromRole="User" ToRole="DocumentVerification" />
-    <NavigationProperty Name="ExamCorrectors" Relationship="Self.FK_ExamCorrector_User" FromRole="User" ToRole="ExamCorrector" />
-    <NavigationProperty Name="ExamReports" Relationship="Self.FK_ExamReport_User" FromRole="User" ToRole="ExamReport" />
-    <NavigationProperty Name="ExamResultVerifications" Relationship="Self.FK_ExamResultVerification_User" FromRole="User" ToRole="ExamResultVerification" />
-    <NavigationProperty Name="ExamSchedules" Relationship="Self.FK_ExamSchedule_User" FromRole="User" ToRole="ExamSchedule" />
-    <NavigationProperty Name="ExamScheduleLocationInvigilators" Relationship="Self.FK_ExamScheduleLocationInvigilator_UserId" FromRole="User" ToRole="ExamScheduleLocationInvigilator" />
-    <NavigationProperty Name="ExamScores" Relationship="Self.FK_ExamScore_User" FromRole="User" ToRole="ExamScore" />
-    <NavigationProperty Name="UserTypeDetails" Relationship="Self.FK__UserTypeD__UserI__5CA1C101" FromRole="User" ToRole="UserTypeDetail" />
-    <NavigationProperty Name="UserRole" Relationship="Self.FK_User_UserRole" FromRole="User" ToRole="UserRole" />
-    <NavigationProperty Name="UserCertifications" Relationship="Self.FK_UserCertification_User" FromRole="User" ToRole="UserCertification" />
-    <NavigationProperty Name="UserEducations" Relationship="Self.FK_UserEducation_User" FromRole="User" ToRole="UserEducation" />
-    <NavigationProperty Name="UserJobHistories" Relationship="Self.FK_UserJobHistory_User" FromRole="User" ToRole="UserJobHistory" />
-    <NavigationProperty Name="UserMenuAccesses" Relationship="Self.FK_UserMenuAccess_User" FromRole="User" ToRole="UserMenuAccess" />
-    <NavigationProperty Name="Yudisiums" Relationship="Self.FK_Yudisium_User" FromRole="User" ToRole="Yudisium" />
-    <NavigationProperty Name="ExamSchedules1" Relationship="Self.ExamScheduleCorrector" FromRole="User" ToRole="ExamSchedule" />
-    <NavigationProperty Name="Certifications" Relationship="Self.ReviewerCertification" FromRole="User" ToRole="Certification" />
-    <NavigationProperty Name="CaseRoles" Relationship="Self.UserCaseRole" FromRole="User" ToRole="CaseRole" />
-    <NavigationProperty Name="CaseTypes" Relationship="Self.UserCaseType" FromRole="User" ToRole="CaseType" />
+    <NavigationProperty Name="CaseMakerDetails" Relationship="IAISertifikasiModel.FK_CaseMakerDetail_UserId" FromRole="User" ToRole="CaseMakerDetail" />
+    <NavigationProperty Name="CaseReviewerDetails" Relationship="IAISertifikasiModel.FK_CaseReviewerDetail_User" FromRole="User" ToRole="CaseReviewerDetail" />
+    <NavigationProperty Name="DocumentVerifications" Relationship="IAISertifikasiModel.FK_DocumentVerification_User" FromRole="User" ToRole="DocumentVerification" />
+    <NavigationProperty Name="ExamCorrectors" Relationship="IAISertifikasiModel.FK_ExamCorrector_User" FromRole="User" ToRole="ExamCorrector" />
+    <NavigationProperty Name="ExamReports" Relationship="IAISertifikasiModel.FK_ExamReport_User" FromRole="User" ToRole="ExamReport" />
+    <NavigationProperty Name="ExamResultVerifications" Relationship="IAISertifikasiModel.FK_ExamResultVerification_User" FromRole="User" ToRole="ExamResultVerification" />
+    <NavigationProperty Name="ExamSchedules" Relationship="IAISertifikasiModel.FK_ExamSchedule_User" FromRole="User" ToRole="ExamSchedule" />
+    <NavigationProperty Name="ExamScheduleLocationInvigilators" Relationship="IAISertifikasiModel.FK_ExamScheduleLocationInvigilator_UserId" FromRole="User" ToRole="ExamScheduleLocationInvigilator" />
+    <NavigationProperty Name="ExamScores" Relationship="IAISertifikasiModel.FK_ExamScore_User" FromRole="User" ToRole="ExamScore" />
+    <NavigationProperty Name="UserTypeDetails" Relationship="IAISertifikasiModel.FK__UserTypeD__UserI__5CA1C101" FromRole="User" ToRole="UserTypeDetail" />
+    <NavigationProperty Name="UserRole" Relationship="IAISertifikasiModel.FK_User_UserRole" FromRole="User" ToRole="UserRole" />
+    <NavigationProperty Name="UserCertifications" Relationship="IAISertifikasiModel.FK_UserCertification_User" FromRole="User" ToRole="UserCertification" />
+    <NavigationProperty Name="UserEducations" Relationship="IAISertifikasiModel.FK_UserEducation_User" FromRole="User" ToRole="UserEducation" />
+    <NavigationProperty Name="UserJobHistories" Relationship="IAISertifikasiModel.FK_UserJobHistory_User" FromRole="User" ToRole="UserJobHistory" />
+    <NavigationProperty Name="UserMenuAccesses" Relationship="IAISertifikasiModel.FK_UserMenuAccess_User" FromRole="User" ToRole="UserMenuAccess" />
+    <NavigationProperty Name="Yudisiums" Relationship="IAISertifikasiModel.FK_Yudisium_User" FromRole="User" ToRole="Yudisium" />
+    <NavigationProperty Name="ExamSchedules1" Relationship="IAISertifikasiModel.ExamScheduleCorrector" FromRole="User" ToRole="ExamSchedule" />
+    <NavigationProperty Name="Certifications" Relationship="IAISertifikasiModel.ReviewerCertification" FromRole="User" ToRole="Certification" />
+    <NavigationProperty Name="CaseRoles" Relationship="IAISertifikasiModel.UserCaseRole" FromRole="User" ToRole="CaseRole" />
+    <NavigationProperty Name="CaseTypes" Relationship="IAISertifikasiModel.UserCaseType" FromRole="User" ToRole="CaseType" />
   </EntityType>
   <EntityType Name="UserCertification">
     <Key>
@@ -736,10 +1188,10 @@
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
     <Property Name="UserId" Type="Int32" Nullable="false" />
-    <Property Name="Certification" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Certification" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="Date" Type="DateTime" Nullable="false" Precision="3" />
     <Property Name="SupportFilePath" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-    <NavigationProperty Name="User" Relationship="Self.FK_UserCertification_User" FromRole="UserCertification" ToRole="User" />
+    <NavigationProperty Name="User" Relationship="IAISertifikasiModel.FK_UserCertification_User" FromRole="UserCertification" ToRole="User" />
   </EntityType>
   <EntityType Name="UserEducation">
     <Key>
@@ -747,10 +1199,10 @@
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
     <Property Name="UserId" Type="Int32" Nullable="false" />
-    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-    <Property Name="Institute" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-    <Property Name="Period" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-    <NavigationProperty Name="User" Relationship="Self.FK_UserEducation_User" FromRole="UserEducation" ToRole="User" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Institute" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Period" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="User" Relationship="IAISertifikasiModel.FK_UserEducation_User" FromRole="UserEducation" ToRole="User" />
   </EntityType>
   <EntityType Name="UserJobHistory">
     <Key>
@@ -758,10 +1210,10 @@
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
     <Property Name="UserId" Type="Int32" Nullable="false" />
-    <Property Name="Role" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-    <Property Name="Company" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-    <Property Name="Period" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-    <NavigationProperty Name="User" Relationship="Self.FK_UserJobHistory_User" FromRole="UserJobHistory" ToRole="User" />
+    <Property Name="Role" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Company" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Period" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="User" Relationship="IAISertifikasiModel.FK_UserJobHistory_User" FromRole="UserJobHistory" ToRole="User" />
   </EntityType>
   <EntityType Name="UserMenuAccess">
     <Key>
@@ -771,19 +1223,19 @@
     <Property Name="UserId" Type="Int32" Nullable="false" />
     <Property Name="MenuId" Type="Int32" Nullable="false" />
     <Property Name="AccessId" Type="Int32" Nullable="false" />
-    <NavigationProperty Name="Access" Relationship="Self.FK_UserMenuAccess_Access" FromRole="UserMenuAccess" ToRole="Access" />
-    <NavigationProperty Name="Menu" Relationship="Self.FK_UserMenuAccess_Menu" FromRole="UserMenuAccess" ToRole="Menu" />
-    <NavigationProperty Name="User" Relationship="Self.FK_UserMenuAccess_User" FromRole="UserMenuAccess" ToRole="User" />
+    <NavigationProperty Name="Access" Relationship="IAISertifikasiModel.FK_UserMenuAccess_Access" FromRole="UserMenuAccess" ToRole="Access" />
+    <NavigationProperty Name="Menu" Relationship="IAISertifikasiModel.FK_UserMenuAccess_Menu" FromRole="UserMenuAccess" ToRole="Menu" />
+    <NavigationProperty Name="User" Relationship="IAISertifikasiModel.FK_UserMenuAccess_User" FromRole="UserMenuAccess" ToRole="User" />
   </EntityType>
   <EntityType Name="UserRole">
     <Key>
       <PropertyRef Name="Id" />
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-    <NavigationProperty Name="Users" Relationship="Self.FK_User_UserRole" FromRole="UserRole" ToRole="User" />
-    <NavigationProperty Name="UserTypes" Relationship="Self.FK__UserType__UserRo__5BAD9CC8" FromRole="UserRole" ToRole="UserType" />
+    <NavigationProperty Name="Users" Relationship="IAISertifikasiModel.FK_User_UserRole" FromRole="UserRole" ToRole="User" />
+    <NavigationProperty Name="UserTypes" Relationship="IAISertifikasiModel.FK__UserType__UserRo__5BAD9CC8" FromRole="UserRole" ToRole="UserType" />
   </EntityType>
   <EntityType Name="UserType">
     <Key>
@@ -791,12 +1243,12 @@
     </Key>
     <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
     <Property Name="UserRoleId" Type="Int32" Nullable="false" />
-    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
     <Property Name="Removable" Type="Int32" />
-    <NavigationProperty Name="UserRole" Relationship="Self.FK__UserType__UserRo__5BAD9CC8" FromRole="UserType" ToRole="UserRole" />
-    <NavigationProperty Name="UserTypeDetails" Relationship="Self.FK__UserTypeD__UserT__5D95E53A" FromRole="UserType" ToRole="UserTypeDetail" />
-    <NavigationProperty Name="Menus" Relationship="Self.UserTypeMenu" FromRole="UserType" ToRole="Menu" />
+    <NavigationProperty Name="UserRole" Relationship="IAISertifikasiModel.FK__UserType__UserRo__5BAD9CC8" FromRole="UserType" ToRole="UserRole" />
+    <NavigationProperty Name="UserTypeDetails" Relationship="IAISertifikasiModel.FK__UserTypeD__UserT__5D95E53A" FromRole="UserType" ToRole="UserTypeDetail" />
+    <NavigationProperty Name="Menus" Relationship="IAISertifikasiModel.UserTypeMenu" FromRole="UserType" ToRole="Menu" />
   </EntityType>
   <EntityType Name="UserTypeDetail">
     <Key>
@@ -808,13 +1260,13 @@
     <Property Name="CertificationId" Type="Int32" Nullable="false" />
     <Property Name="CaseTypeId" Type="Int16" />
     <Property Name="CaseRoleId" Type="Int32" />
-    <Property Name="Cost" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+    <Property Name="Cost" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
     <Property Name="MaxReview" Type="Int32" />
-    <NavigationProperty Name="CaseRole" Relationship="Self.FK_UserTypeDetail_CaseRole" FromRole="UserTypeDetail" ToRole="CaseRole" />
-    <NavigationProperty Name="CaseType" Relationship="Self.FK_UserTypeDetail_CaseType" FromRole="UserTypeDetail" ToRole="CaseType" />
-    <NavigationProperty Name="Certification" Relationship="Self.FK_UserTypeDetail_Certification" FromRole="UserTypeDetail" ToRole="Certification" />
-    <NavigationProperty Name="User" Relationship="Self.FK__UserTypeD__UserI__5CA1C101" FromRole="UserTypeDetail" ToRole="User" />
-    <NavigationProperty Name="UserType" Relationship="Self.FK__UserTypeD__UserT__5D95E53A" FromRole="UserTypeDetail" ToRole="UserType" />
+    <NavigationProperty Name="CaseRole" Relationship="IAISertifikasiModel.FK_UserTypeDetail_CaseRole" FromRole="UserTypeDetail" ToRole="CaseRole" />
+    <NavigationProperty Name="CaseType" Relationship="IAISertifikasiModel.FK_UserTypeDetail_CaseType" FromRole="UserTypeDetail" ToRole="CaseType" />
+    <NavigationProperty Name="Certification" Relationship="IAISertifikasiModel.FK_UserTypeDetail_Certification" FromRole="UserTypeDetail" ToRole="Certification" />
+    <NavigationProperty Name="User" Relationship="IAISertifikasiModel.FK__UserTypeD__UserI__5CA1C101" FromRole="UserTypeDetail" ToRole="User" />
+    <NavigationProperty Name="UserType" Relationship="IAISertifikasiModel.FK__UserTypeD__UserT__5D95E53A" FromRole="UserTypeDetail" ToRole="UserType" />
   </EntityType>
   <EntityType Name="Yudisium">
     <Key>
@@ -824,12 +1276,12 @@
     <Property Name="UserId" Type="Int32" Nullable="false" />
     <Property Name="Approved" Type="Int32" Nullable="false" />
     <Property Name="Date" Type="DateTime" Nullable="false" Precision="3" />
-    <NavigationProperty Name="User" Relationship="Self.FK_Yudisium_User" FromRole="Yudisium" ToRole="User" />
-    <NavigationProperty Name="ExamScheduleRegistrationDetails" Relationship="Self.YudisiumDetail" FromRole="Yudisium" ToRole="ExamScheduleRegistrationDetail" />
+    <NavigationProperty Name="User" Relationship="IAISertifikasiModel.FK_Yudisium_User" FromRole="Yudisium" ToRole="User" />
+    <NavigationProperty Name="ExamScheduleRegistrationDetails" Relationship="IAISertifikasiModel.YudisiumDetail" FromRole="Yudisium" ToRole="ExamScheduleRegistrationDetail" />
   </EntityType>
   <Association Name="FK_UserMenuAccess_Access">
-    <End Role="Access" Type="Self.Access" Multiplicity="1" />
-    <End Role="UserMenuAccess" Type="Self.UserMenuAccess" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Access" Role="Access" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.UserMenuAccess" Role="UserMenuAccess" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Access">
         <PropertyRef Name="Id" />
@@ -840,8 +1292,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ActivityLog_Application">
-    <End Role="Application" Type="Self.Application" Multiplicity="1" />
-    <End Role="ActivityLog" Type="Self.ActivityLog" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Application" Role="Application" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ActivityLog" Role="ActivityLog" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Application">
         <PropertyRef Name="Id" />
@@ -852,8 +1304,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK__Case__CaseChoice__2057CCD0">
-    <End Role="CaseChoice" Type="Self.CaseChoice" Multiplicity="0..1" />
-    <End Role="Case" Type="Self.Case" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.CaseChoice" Role="CaseChoice" Multiplicity="0..1" />
+    <End Type="IAISertifikasiModel.Case" Role="Case" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="CaseChoice">
         <PropertyRef Name="Id" />
@@ -864,8 +1316,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK__Case__CaseMakerD__1E6F845E">
-    <End Role="CaseMakerDetail" Type="Self.CaseMakerDetail" Multiplicity="1" />
-    <End Role="Case" Type="Self.Case" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.CaseMakerDetail" Role="CaseMakerDetail" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.Case" Role="Case" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="CaseMakerDetail">
         <PropertyRef Name="Id" />
@@ -876,8 +1328,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK__Case__GroupId__0F624AF8">
-    <End Role="Case" Type="Self.Case" Multiplicity="0..1" />
-    <End Role="Case1" Type="Self.Case" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Case" Role="Case" Multiplicity="0..1" />
+    <End Type="IAISertifikasiModel.Case" Role="Case1" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Case">
         <PropertyRef Name="Id" />
@@ -888,8 +1340,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK__Case__SyllabusSu__1F63A897">
-    <End Role="SyllabusSubMaterial" Type="Self.SyllabusSubMaterial" Multiplicity="1" />
-    <End Role="Case" Type="Self.Case" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.SyllabusSubMaterial" Role="SyllabusSubMaterial" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.Case" Role="Case" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="SyllabusSubMaterial">
         <PropertyRef Name="Id" />
@@ -900,8 +1352,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK__CaseChoic__CaseI__2334397B">
-    <End Role="Case" Type="Self.Case" Multiplicity="1" />
-    <End Role="CaseChoice" Type="Self.CaseChoice" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Case" Role="Case" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.CaseChoice" Role="CaseChoice" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Case">
         <PropertyRef Name="Id" />
@@ -912,8 +1364,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK__ExamCase__CaseId__24285DB4">
-    <End Role="Case" Type="Self.Case" Multiplicity="1" />
-    <End Role="ExamCase" Type="Self.ExamCase" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Case" Role="Case" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamCase" Role="ExamCase" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Case">
         <PropertyRef Name="Id" />
@@ -924,8 +1376,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_Case_CaseDifficulty">
-    <End Role="CaseDifficulty" Type="Self.CaseDifficulty" Multiplicity="1" />
-    <End Role="Case" Type="Self.Case" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.CaseDifficulty" Role="CaseDifficulty" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.Case" Role="Case" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="CaseDifficulty">
         <PropertyRef Name="Id" />
@@ -936,8 +1388,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_CaseHistory_Case">
-    <End Role="Case" Type="Self.Case" Multiplicity="1" />
-    <End Role="CaseHistory" Type="Self.CaseHistory" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Case" Role="Case" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.CaseHistory" Role="CaseHistory" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Case">
         <PropertyRef Name="Id" />
@@ -948,8 +1400,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_CaseReview_Case">
-    <End Role="Case" Type="Self.Case" Multiplicity="1" />
-    <End Role="CaseReview" Type="Self.CaseReview" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Case" Role="Case" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.CaseReview" Role="CaseReview" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Case">
         <PropertyRef Name="Id" />
@@ -960,8 +1412,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ExamAnswer_CaseChoice">
-    <End Role="CaseChoice" Type="Self.CaseChoice" Multiplicity="0..1" />
-    <End Role="ExamAnswer" Type="Self.ExamAnswer" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.CaseChoice" Role="CaseChoice" Multiplicity="0..1" />
+    <End Type="IAISertifikasiModel.ExamAnswer" Role="ExamAnswer" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="CaseChoice">
         <PropertyRef Name="Id" />
@@ -972,8 +1424,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_CaseSettingDetailDifficulty_CaseDifficulty">
-    <End Role="CaseDifficulty" Type="Self.CaseDifficulty" Multiplicity="1" />
-    <End Role="CaseSettingDetailDifficulty" Type="Self.CaseSettingDetailDifficulty" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.CaseDifficulty" Role="CaseDifficulty" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.CaseSettingDetailDifficulty" Role="CaseSettingDetailDifficulty" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="CaseDifficulty">
         <PropertyRef Name="Id" />
@@ -984,8 +1436,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_CaseMakerDetail_CaseMakingId">
-    <End Role="CaseMaking" Type="Self.CaseMaking" Multiplicity="1" />
-    <End Role="CaseMakerDetail" Type="Self.CaseMakerDetail" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.CaseMaking" Role="CaseMaking" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.CaseMakerDetail" Role="CaseMakerDetail" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="CaseMaking">
         <PropertyRef Name="Id" />
@@ -996,8 +1448,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_CaseMakerDetail_UserId">
-    <End Role="User" Type="Self.User" Multiplicity="1" />
-    <End Role="CaseMakerDetail" Type="Self.CaseMakerDetail" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.User" Role="User" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.CaseMakerDetail" Role="CaseMakerDetail" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="User">
         <PropertyRef Name="Id" />
@@ -1008,8 +1460,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_CaseMaking_CaseRole">
-    <End Role="CaseRole" Type="Self.CaseRole" Multiplicity="1" />
-    <End Role="CaseMaking" Type="Self.CaseMaking" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.CaseRole" Role="CaseRole" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.CaseMaking" Role="CaseMaking" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="CaseRole">
         <PropertyRef Name="Id" />
@@ -1020,8 +1472,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_CaseMaking_CaseType">
-    <End Role="CaseType" Type="Self.CaseType" Multiplicity="1" />
-    <End Role="CaseMaking" Type="Self.CaseMaking" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.CaseType" Role="CaseType" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.CaseMaking" Role="CaseMaking" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="CaseType">
         <PropertyRef Name="Id" />
@@ -1032,8 +1484,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_CaseMaking_Course">
-    <End Role="Course" Type="Self.Course" Multiplicity="1" />
-    <End Role="CaseMaking" Type="Self.CaseMaking" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Course" Role="Course" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.CaseMaking" Role="CaseMaking" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Course">
         <PropertyRef Name="Id" />
@@ -1044,8 +1496,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_CaseReviewerDetail_CaseMaking">
-    <End Role="CaseMaking" Type="Self.CaseMaking" Multiplicity="1" />
-    <End Role="CaseReviewerDetail" Type="Self.CaseReviewerDetail" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.CaseMaking" Role="CaseMaking" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.CaseReviewerDetail" Role="CaseReviewerDetail" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="CaseMaking">
         <PropertyRef Name="Id" />
@@ -1056,8 +1508,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_CaseReview_CaseReviewerDetail">
-    <End Role="CaseReviewerDetail" Type="Self.CaseReviewerDetail" Multiplicity="1" />
-    <End Role="CaseReview" Type="Self.CaseReview" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.CaseReviewerDetail" Role="CaseReviewerDetail" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.CaseReview" Role="CaseReview" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="CaseReviewerDetail">
         <PropertyRef Name="Id" />
@@ -1068,8 +1520,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_CaseReviewerDetail_User">
-    <End Role="User" Type="Self.User" Multiplicity="1" />
-    <End Role="CaseReviewerDetail" Type="Self.CaseReviewerDetail" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.User" Role="User" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.CaseReviewerDetail" Role="CaseReviewerDetail" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="User">
         <PropertyRef Name="Id" />
@@ -1080,8 +1532,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_UserTypeDetail_CaseRole">
-    <End Role="CaseRole" Type="Self.CaseRole" Multiplicity="0..1" />
-    <End Role="UserTypeDetail" Type="Self.UserTypeDetail" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.CaseRole" Role="CaseRole" Multiplicity="0..1" />
+    <End Type="IAISertifikasiModel.UserTypeDetail" Role="UserTypeDetail" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="CaseRole">
         <PropertyRef Name="Id" />
@@ -1092,8 +1544,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_CaseSetting_Course">
-    <End Role="Course" Type="Self.Course" Multiplicity="1" />
-    <End Role="CaseSetting" Type="Self.CaseSetting" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Course" Role="Course" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.CaseSetting" Role="CaseSetting" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Course">
         <PropertyRef Name="Id" />
@@ -1104,8 +1556,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_CaseSettingDetail_CaseSetting">
-    <End Role="CaseSetting" Type="Self.CaseSetting" Multiplicity="1" />
-    <End Role="CaseSettingDetail" Type="Self.CaseSettingDetail" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.CaseSetting" Role="CaseSetting" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.CaseSettingDetail" Role="CaseSettingDetail" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="CaseSetting">
         <PropertyRef Name="Id" />
@@ -1116,8 +1568,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_CaseSettingDetail_CaseType">
-    <End Role="CaseType" Type="Self.CaseType" Multiplicity="1" />
-    <End Role="CaseSettingDetail" Type="Self.CaseSettingDetail" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.CaseType" Role="CaseType" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.CaseSettingDetail" Role="CaseSettingDetail" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="CaseType">
         <PropertyRef Name="Id" />
@@ -1128,8 +1580,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_CaseSettingDetailDifficulty_CaseSettingDetail">
-    <End Role="CaseSettingDetail" Type="Self.CaseSettingDetail" Multiplicity="1" />
-    <End Role="CaseSettingDetailDifficulty" Type="Self.CaseSettingDetailDifficulty" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.CaseSettingDetail" Role="CaseSettingDetail" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.CaseSettingDetailDifficulty" Role="CaseSettingDetailDifficulty" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="CaseSettingDetail">
         <PropertyRef Name="CaseSettingId" />
@@ -1142,8 +1594,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_UserTypeDetail_CaseType">
-    <End Role="CaseType" Type="Self.CaseType" Multiplicity="0..1" />
-    <End Role="UserTypeDetail" Type="Self.UserTypeDetail" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.CaseType" Role="CaseType" Multiplicity="0..1" />
+    <End Type="IAISertifikasiModel.UserTypeDetail" Role="UserTypeDetail" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="CaseType">
         <PropertyRef Name="Id" />
@@ -1154,8 +1606,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_CertificationMember_Certification">
-    <End Role="Certification" Type="Self.Certification" Multiplicity="1" />
-    <End Role="CertificationMember" Type="Self.CertificationMember" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Certification" Role="Certification" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.CertificationMember" Role="CertificationMember" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Certification">
         <PropertyRef Name="Id" />
@@ -1166,8 +1618,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_CertificationMembershipType_Certification">
-    <End Role="Certification" Type="Self.Certification" Multiplicity="1" />
-    <End Role="CertificationMembershipType" Type="Self.CertificationMembershipType" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Certification" Role="Certification" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.CertificationMembershipType" Role="CertificationMembershipType" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Certification">
         <PropertyRef Name="Id" />
@@ -1178,8 +1630,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_Course_Certification">
-    <End Role="Certification" Type="Self.Certification" Multiplicity="1" />
-    <End Role="Course" Type="Self.Course" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Certification" Role="Certification" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.Course" Role="Course" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Certification">
         <PropertyRef Name="Id" />
@@ -1190,8 +1642,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_Document_Certification">
-    <End Role="Certification" Type="Self.Certification" Multiplicity="0..1" />
-    <End Role="Document" Type="Self.Document" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Certification" Role="Certification" Multiplicity="0..1" />
+    <End Type="IAISertifikasiModel.Document" Role="Document" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Certification">
         <PropertyRef Name="Id" />
@@ -1202,8 +1654,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_PacketCost_Certification">
-    <End Role="Certification" Type="Self.Certification" Multiplicity="1" />
-    <End Role="PacketCost" Type="Self.PacketCost" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Certification" Role="Certification" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.PacketCost" Role="PacketCost" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Certification">
         <PropertyRef Name="Id" />
@@ -1214,8 +1666,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_Period_Certification">
-    <End Role="Certification" Type="Self.Certification" Multiplicity="1" />
-    <End Role="Period" Type="Self.Period" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Certification" Role="Certification" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.Period" Role="Period" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Certification">
         <PropertyRef Name="Id" />
@@ -1226,8 +1678,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_UserTypeDetail_Certification">
-    <End Role="Certification" Type="Self.Certification" Multiplicity="1" />
-    <End Role="UserTypeDetail" Type="Self.UserTypeDetail" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Certification" Role="Certification" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.UserTypeDetail" Role="UserTypeDetail" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Certification">
         <PropertyRef Name="Id" />
@@ -1238,8 +1690,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_CertificationMembershipType_MembershipType">
-    <End Role="MembershipType" Type="Self.MembershipType" Multiplicity="1" />
-    <End Role="CertificationMembershipType" Type="Self.CertificationMembershipType" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.MembershipType" Role="MembershipType" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.CertificationMembershipType" Role="CertificationMembershipType" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="MembershipType">
         <PropertyRef Name="Id" />
@@ -1250,8 +1702,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_Cost_Course">
-    <End Role="Course" Type="Self.Course" Multiplicity="1" />
-    <End Role="Cost" Type="Self.Cost" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Course" Role="Course" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.Cost" Role="Cost" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Course">
         <PropertyRef Name="Id" />
@@ -1262,10 +1714,10 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_Cost_MembershipStatus">
-    <End Role="MembershipStatus" Type="Self.MembershipStatu" Multiplicity="1" />
-    <End Role="Cost" Type="Self.Cost" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.MembershipStatu" Role="MembershipStatu" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.Cost" Role="Cost" Multiplicity="*" />
     <ReferentialConstraint>
-      <Principal Role="MembershipStatus">
+      <Principal Role="MembershipStatu">
         <PropertyRef Name="Id" />
       </Principal>
       <Dependent Role="Cost">
@@ -1274,8 +1726,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_Cost_MembershipType">
-    <End Role="MembershipType" Type="Self.MembershipType" Multiplicity="1" />
-    <End Role="Cost" Type="Self.Cost" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.MembershipType" Role="MembershipType" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.Cost" Role="Cost" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="MembershipType">
         <PropertyRef Name="Id" />
@@ -1286,8 +1738,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_Cost_PacketCost">
-    <End Role="PacketCost" Type="Self.PacketCost" Multiplicity="1" />
-    <End Role="Cost" Type="Self.Cost" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.PacketCost" Role="PacketCost" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.Cost" Role="Cost" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="PacketCost">
         <PropertyRef Name="Id" />
@@ -1298,8 +1750,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK__CourseHis__Cours__4B7734FF">
-    <End Role="Course" Type="Self.Course" Multiplicity="0..1" />
-    <End Role="CourseHistory" Type="Self.CourseHistory" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Course" Role="Course" Multiplicity="0..1" />
+    <End Type="IAISertifikasiModel.CourseHistory" Role="CourseHistory" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Course">
         <PropertyRef Name="Id" />
@@ -1310,8 +1762,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ExamSchedule_Course">
-    <End Role="Course" Type="Self.Course" Multiplicity="1" />
-    <End Role="ExamSchedule" Type="Self.ExamSchedule" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Course" Role="Course" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamSchedule" Role="ExamSchedule" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Course">
         <PropertyRef Name="Id" />
@@ -1322,20 +1774,20 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_Syllabus_Course">
-    <End Role="Course" Type="Self.Course" Multiplicity="1" />
-    <End Role="Syllabus" Type="Self.Syllabu" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Course" Role="Course" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.Syllabu" Role="Syllabu" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Course">
         <PropertyRef Name="Id" />
       </Principal>
-      <Dependent Role="Syllabus">
+      <Dependent Role="Syllabu">
         <PropertyRef Name="CourseId" />
       </Dependent>
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_Document_DocumentType">
-    <End Role="DocumentType" Type="Self.DocumentType" Multiplicity="1" />
-    <End Role="Document" Type="Self.Document" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.DocumentType" Role="DocumentType" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.Document" Role="Document" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="DocumentType">
         <PropertyRef Name="Id" />
@@ -1346,8 +1798,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_DocumentVerification_User">
-    <End Role="User" Type="Self.User" Multiplicity="1" />
-    <End Role="DocumentVerification" Type="Self.DocumentVerification" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.User" Role="User" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.DocumentVerification" Role="DocumentVerification" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="User">
         <PropertyRef Name="Id" />
@@ -1358,8 +1810,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ExamAnswer_ExamCase">
-    <End Role="ExamCase" Type="Self.ExamCase" Multiplicity="1" />
-    <End Role="ExamAnswer" Type="Self.ExamAnswer" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.ExamCase" Role="ExamCase" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamAnswer" Role="ExamAnswer" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="ExamCase">
         <PropertyRef Name="Id" />
@@ -1370,8 +1822,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ExamCase_ExamScheduleRegistrationDetail">
-    <End Role="ExamScheduleRegistrationDetail" Type="Self.ExamScheduleRegistrationDetail" Multiplicity="0..1" />
-    <End Role="ExamCase" Type="Self.ExamCase" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.ExamScheduleRegistrationDetail" Role="ExamScheduleRegistrationDetail" Multiplicity="0..1" />
+    <End Type="IAISertifikasiModel.ExamCase" Role="ExamCase" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="ExamScheduleRegistrationDetail">
         <PropertyRef Name="Id" />
@@ -1382,8 +1834,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ExamScore_ExamAnswer">
-    <End Role="ExamCase" Type="Self.ExamCase" Multiplicity="1" />
-    <End Role="ExamScore" Type="Self.ExamScore" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.ExamCase" Role="ExamCase" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamScore" Role="ExamScore" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="ExamCase">
         <PropertyRef Name="Id" />
@@ -1394,8 +1846,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ExamCorrector_ExamScheduleRegistrationDetail">
-    <End Role="ExamScheduleRegistrationDetail" Type="Self.ExamScheduleRegistrationDetail" Multiplicity="1" />
-    <End Role="ExamCorrector" Type="Self.ExamCorrector" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.ExamScheduleRegistrationDetail" Role="ExamScheduleRegistrationDetail" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamCorrector" Role="ExamCorrector" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="ExamScheduleRegistrationDetail">
         <PropertyRef Name="Id" />
@@ -1406,8 +1858,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ExamCorrector_User">
-    <End Role="User" Type="Self.User" Multiplicity="1" />
-    <End Role="ExamCorrector" Type="Self.ExamCorrector" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.User" Role="User" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamCorrector" Role="ExamCorrector" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="User">
         <PropertyRef Name="Id" />
@@ -1418,8 +1870,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ExamLog_ExamScheduleRegistrationDetail">
-    <End Role="ExamScheduleRegistrationDetail" Type="Self.ExamScheduleRegistrationDetail" Multiplicity="1" />
-    <End Role="ExamLog" Type="Self.ExamLog" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.ExamScheduleRegistrationDetail" Role="ExamScheduleRegistrationDetail" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamLog" Role="ExamLog" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="ExamScheduleRegistrationDetail">
         <PropertyRef Name="Id" />
@@ -1430,8 +1882,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ExamReport_ExamScheduleLocation">
-    <End Role="ExamScheduleLocationInvigilator" Type="Self.ExamScheduleLocationInvigilator" Multiplicity="1" />
-    <End Role="ExamReport" Type="Self.ExamReport" Multiplicity="0..1" />
+    <End Type="IAISertifikasiModel.ExamScheduleLocationInvigilator" Role="ExamScheduleLocationInvigilator" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamReport" Role="ExamReport" Multiplicity="0..1" />
     <ReferentialConstraint>
       <Principal Role="ExamScheduleLocationInvigilator">
         <PropertyRef Name="ExamScheduleLocationId" />
@@ -1444,8 +1896,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ExamReport_User">
-    <End Role="User" Type="Self.User" Multiplicity="1" />
-    <End Role="ExamReport" Type="Self.ExamReport" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.User" Role="User" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamReport" Role="ExamReport" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="User">
         <PropertyRef Name="Id" />
@@ -1455,9 +1907,21 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
+  <Association Name="FK_ExamResult_ExamScheduleRegistrationDetail">
+    <End Type="IAISertifikasiModel.ExamScheduleRegistrationDetail" Role="ExamScheduleRegistrationDetail" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamResult" Role="ExamResult" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ExamScheduleRegistrationDetail">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ExamResult">
+        <PropertyRef Name="ExamScheduleRegistrationDetailId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
   <Association Name="FK_ExamResultVerification_User">
-    <End Role="User" Type="Self.User" Multiplicity="1" />
-    <End Role="ExamResultVerification" Type="Self.ExamResultVerification" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.User" Role="User" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamResultVerification" Role="ExamResultVerification" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="User">
         <PropertyRef Name="Id" />
@@ -1468,8 +1932,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ExamResultVerificationDetail_ExamResultVerification">
-    <End Role="ExamResultVerification" Type="Self.ExamResultVerification" Multiplicity="1" />
-    <End Role="ExamResultVerificationDetail" Type="Self.ExamResultVerificationDetail" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.ExamResultVerification" Role="ExamResultVerification" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamResultVerificationDetail" Role="ExamResultVerificationDetail" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="ExamResultVerification">
         <PropertyRef Name="Id" />
@@ -1480,8 +1944,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ExamResultVerificationDetail_ExamScheduleRegistrationDetail">
-    <End Role="ExamScheduleRegistrationDetail" Type="Self.ExamScheduleRegistrationDetail" Multiplicity="1" />
-    <End Role="ExamResultVerificationDetail" Type="Self.ExamResultVerificationDetail" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.ExamScheduleRegistrationDetail" Role="ExamScheduleRegistrationDetail" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamResultVerificationDetail" Role="ExamResultVerificationDetail" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="ExamScheduleRegistrationDetail">
         <PropertyRef Name="Id" />
@@ -1492,8 +1956,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ExamSchedule_Period">
-    <End Role="Period" Type="Self.Period" Multiplicity="1" />
-    <End Role="ExamSchedule" Type="Self.ExamSchedule" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Period" Role="Period" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamSchedule" Role="ExamSchedule" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Period">
         <PropertyRef Name="Id" />
@@ -1504,8 +1968,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ExamSchedule_User">
-    <End Role="User" Type="Self.User" Multiplicity="1" />
-    <End Role="ExamSchedule" Type="Self.ExamSchedule" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.User" Role="User" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamSchedule" Role="ExamSchedule" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="User">
         <PropertyRef Name="Id" />
@@ -1516,8 +1980,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ExamScheduleLocation_ExamSchedule">
-    <End Role="ExamSchedule" Type="Self.ExamSchedule" Multiplicity="1" />
-    <End Role="ExamScheduleLocation" Type="Self.ExamScheduleLocation" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.ExamSchedule" Role="ExamSchedule" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamScheduleLocation" Role="ExamScheduleLocation" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="ExamSchedule">
         <PropertyRef Name="Id" />
@@ -1528,8 +1992,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ExamScheduleLocation_Location">
-    <End Role="Location" Type="Self.Location" Multiplicity="1" />
-    <End Role="ExamScheduleLocation" Type="Self.ExamScheduleLocation" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Location" Role="Location" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamScheduleLocation" Role="ExamScheduleLocation" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Location">
         <PropertyRef Name="Id" />
@@ -1540,8 +2004,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ExamScheduleLocationInvigilator_ExamScheduleLocationId">
-    <End Role="ExamScheduleLocation" Type="Self.ExamScheduleLocation" Multiplicity="1" />
-    <End Role="ExamScheduleLocationInvigilator" Type="Self.ExamScheduleLocationInvigilator" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.ExamScheduleLocation" Role="ExamScheduleLocation" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamScheduleLocationInvigilator" Role="ExamScheduleLocationInvigilator" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="ExamScheduleLocation">
         <PropertyRef Name="Id" />
@@ -1552,8 +2016,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ExamScheduleRegistrationDetail_ExamScheduleLocation">
-    <End Role="ExamScheduleLocation" Type="Self.ExamScheduleLocation" Multiplicity="1" />
-    <End Role="ExamScheduleRegistrationDetail" Type="Self.ExamScheduleRegistrationDetail" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.ExamScheduleLocation" Role="ExamScheduleLocation" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamScheduleRegistrationDetail" Role="ExamScheduleRegistrationDetail" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="ExamScheduleLocation">
         <PropertyRef Name="Id" />
@@ -1564,8 +2028,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ExamScheduleLocationInvigilator_UserId">
-    <End Role="User" Type="Self.User" Multiplicity="1" />
-    <End Role="ExamScheduleLocationInvigilator" Type="Self.ExamScheduleLocationInvigilator" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.User" Role="User" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamScheduleLocationInvigilator" Role="ExamScheduleLocationInvigilator" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="User">
         <PropertyRef Name="Id" />
@@ -1576,8 +2040,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ExamScheduleRegistration_MembershipType">
-    <End Role="MembershipType" Type="Self.MembershipType" Multiplicity="1" />
-    <End Role="ExamScheduleRegistration" Type="Self.ExamScheduleRegistration" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.MembershipType" Role="MembershipType" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamScheduleRegistration" Role="ExamScheduleRegistration" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="MembershipType">
         <PropertyRef Name="Id" />
@@ -1588,8 +2052,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ExamScheduleRegistrationDetail_ExamScheduleRegistration">
-    <End Role="ExamScheduleRegistration" Type="Self.ExamScheduleRegistration" Multiplicity="1" />
-    <End Role="ExamScheduleRegistrationDetail" Type="Self.ExamScheduleRegistrationDetail" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.ExamScheduleRegistration" Role="ExamScheduleRegistration" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamScheduleRegistrationDetail" Role="ExamScheduleRegistrationDetail" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="ExamScheduleRegistration">
         <PropertyRef Name="Id" />
@@ -1600,8 +2064,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_TimeExtension_ExamScheduleRegistrationDetail">
-    <End Role="ExamScheduleRegistrationDetail" Type="Self.ExamScheduleRegistrationDetail" Multiplicity="1" />
-    <End Role="TimeExtension" Type="Self.TimeExtension" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.ExamScheduleRegistrationDetail" Role="ExamScheduleRegistrationDetail" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.TimeExtension" Role="TimeExtension" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="ExamScheduleRegistrationDetail">
         <PropertyRef Name="Id" />
@@ -1612,8 +2076,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_ExamScore_User">
-    <End Role="User" Type="Self.User" Multiplicity="1" />
-    <End Role="ExamScore" Type="Self.ExamScore" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.User" Role="User" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.ExamScore" Role="ExamScore" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="User">
         <PropertyRef Name="Id" />
@@ -1624,8 +2088,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_Location_Region">
-    <End Role="Region" Type="Self.Region" Multiplicity="1" />
-    <End Role="Location" Type="Self.Location" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Region" Role="Region" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.Location" Role="Location" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Region">
         <PropertyRef Name="Id" />
@@ -1636,8 +2100,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_MembershipType_MembershipType">
-    <End Role="MembershipType" Type="Self.MembershipType" Multiplicity="0..1" />
-    <End Role="MembershipType1" Type="Self.MembershipType" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.MembershipType" Role="MembershipType" Multiplicity="0..1" />
+    <End Type="IAISertifikasiModel.MembershipType" Role="MembershipType1" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="MembershipType">
         <PropertyRef Name="Id" />
@@ -1648,8 +2112,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_PacketCostDetail_MembershipType">
-    <End Role="MembershipType" Type="Self.MembershipType" Multiplicity="1" />
-    <End Role="PacketCostDetail" Type="Self.PacketCostDetail" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.MembershipType" Role="MembershipType" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.PacketCostDetail" Role="PacketCostDetail" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="MembershipType">
         <PropertyRef Name="Id" />
@@ -1660,8 +2124,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_Menu_Menu">
-    <End Role="Menu" Type="Self.Menu" Multiplicity="0..1" />
-    <End Role="Menu1" Type="Self.Menu" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Menu" Role="Menu" Multiplicity="0..1" />
+    <End Type="IAISertifikasiModel.Menu" Role="Menu1" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Menu">
         <PropertyRef Name="Id" />
@@ -1672,8 +2136,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_UserMenuAccess_Menu">
-    <End Role="Menu" Type="Self.Menu" Multiplicity="1" />
-    <End Role="UserMenuAccess" Type="Self.UserMenuAccess" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Menu" Role="Menu" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.UserMenuAccess" Role="UserMenuAccess" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="Menu">
         <PropertyRef Name="Id" />
@@ -1684,8 +2148,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_PacketCostDetail_PacketCost">
-    <End Role="PacketCost" Type="Self.PacketCost" Multiplicity="1" />
-    <End Role="PacketCostDetail" Type="Self.PacketCostDetail" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.PacketCost" Role="PacketCost" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.PacketCostDetail" Role="PacketCostDetail" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="PacketCost">
         <PropertyRef Name="Id" />
@@ -1696,22 +2160,22 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_Syllabus_UnderstandingLevel">
-    <End Role="UnderstandingLevel" Type="Self.UnderstandingLevel" Multiplicity="1" />
-    <End Role="Syllabus" Type="Self.Syllabu" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.UnderstandingLevel" Role="UnderstandingLevel" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.Syllabu" Role="Syllabu" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="UnderstandingLevel">
         <PropertyRef Name="Id" />
       </Principal>
-      <Dependent Role="Syllabus">
+      <Dependent Role="Syllabu">
         <PropertyRef Name="UnderstandingLevelId" />
       </Dependent>
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_SyllabusSubMaterial_Syllabus">
-    <End Role="Syllabus" Type="Self.Syllabu" Multiplicity="1" />
-    <End Role="SyllabusSubMaterial" Type="Self.SyllabusSubMaterial" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Syllabu" Role="Syllabu" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.SyllabusSubMaterial" Role="SyllabusSubMaterial" Multiplicity="*" />
     <ReferentialConstraint>
-      <Principal Role="Syllabus">
+      <Principal Role="Syllabu">
         <PropertyRef Name="Id" />
       </Principal>
       <Dependent Role="SyllabusSubMaterial">
@@ -1720,8 +2184,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK__UserTypeD__UserI__5CA1C101">
-    <End Role="User" Type="Self.User" Multiplicity="1" />
-    <End Role="UserTypeDetail" Type="Self.UserTypeDetail" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.User" Role="User" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.UserTypeDetail" Role="UserTypeDetail" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="User">
         <PropertyRef Name="Id" />
@@ -1732,8 +2196,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_User_UserRole">
-    <End Role="UserRole" Type="Self.UserRole" Multiplicity="1" />
-    <End Role="User" Type="Self.User" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.UserRole" Role="UserRole" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.User" Role="User" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="UserRole">
         <PropertyRef Name="Id" />
@@ -1744,8 +2208,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_UserCertification_User">
-    <End Role="User" Type="Self.User" Multiplicity="1" />
-    <End Role="UserCertification" Type="Self.UserCertification" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.User" Role="User" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.UserCertification" Role="UserCertification" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="User">
         <PropertyRef Name="Id" />
@@ -1756,8 +2220,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_UserEducation_User">
-    <End Role="User" Type="Self.User" Multiplicity="1" />
-    <End Role="UserEducation" Type="Self.UserEducation" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.User" Role="User" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.UserEducation" Role="UserEducation" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="User">
         <PropertyRef Name="Id" />
@@ -1768,8 +2232,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_UserJobHistory_User">
-    <End Role="User" Type="Self.User" Multiplicity="1" />
-    <End Role="UserJobHistory" Type="Self.UserJobHistory" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.User" Role="User" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.UserJobHistory" Role="UserJobHistory" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="User">
         <PropertyRef Name="Id" />
@@ -1780,8 +2244,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_UserMenuAccess_User">
-    <End Role="User" Type="Self.User" Multiplicity="1" />
-    <End Role="UserMenuAccess" Type="Self.UserMenuAccess" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.User" Role="User" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.UserMenuAccess" Role="UserMenuAccess" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="User">
         <PropertyRef Name="Id" />
@@ -1792,8 +2256,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK_Yudisium_User">
-    <End Role="User" Type="Self.User" Multiplicity="1" />
-    <End Role="Yudisium" Type="Self.Yudisium" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.User" Role="User" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.Yudisium" Role="Yudisium" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="User">
         <PropertyRef Name="Id" />
@@ -1804,8 +2268,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK__UserType__UserRo__5BAD9CC8">
-    <End Role="UserRole" Type="Self.UserRole" Multiplicity="1" />
-    <End Role="UserType" Type="Self.UserType" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.UserRole" Role="UserRole" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.UserType" Role="UserType" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="UserRole">
         <PropertyRef Name="Id" />
@@ -1816,8 +2280,8 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="FK__UserTypeD__UserT__5D95E53A">
-    <End Role="UserType" Type="Self.UserType" Multiplicity="1" />
-    <End Role="UserTypeDetail" Type="Self.UserTypeDetail" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.UserType" Role="UserType" Multiplicity="1" />
+    <End Type="IAISertifikasiModel.UserTypeDetail" Role="UserTypeDetail" Multiplicity="*" />
     <ReferentialConstraint>
       <Principal Role="UserType">
         <PropertyRef Name="Id" />
@@ -1828,473 +2292,39 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="CertificationDocumentType">
-    <End Role="Certification" Type="Self.Certification" Multiplicity="*" />
-    <End Role="DocumentType" Type="Self.DocumentType" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Certification" Role="Certification" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.DocumentType" Role="DocumentType" Multiplicity="*" />
   </Association>
   <Association Name="DocumentVerificationDetail">
-    <End Role="Document" Type="Self.Document" Multiplicity="*" />
-    <End Role="DocumentVerification" Type="Self.DocumentVerification" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Document" Role="Document" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.DocumentVerification" Role="DocumentVerification" Multiplicity="*" />
   </Association>
   <Association Name="ExamScheduleCorrector">
-    <End Role="ExamSchedule" Type="Self.ExamSchedule" Multiplicity="*" />
-    <End Role="User" Type="Self.User" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.ExamSchedule" Role="ExamSchedule" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.User" Role="User" Multiplicity="*" />
   </Association>
   <Association Name="ExamScheduleVerificationDetail">
-    <End Role="ExamScheduleRegistrationDetail" Type="Self.ExamScheduleRegistrationDetail" Multiplicity="*" />
-    <End Role="ExamScheduleVerification" Type="Self.ExamScheduleVerification" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.ExamScheduleRegistrationDetail" Role="ExamScheduleRegistrationDetail" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.ExamScheduleVerification" Role="ExamScheduleVerification" Multiplicity="*" />
   </Association>
   <Association Name="ReviewerCertification">
-    <End Role="Certification" Type="Self.Certification" Multiplicity="*" />
-    <End Role="User" Type="Self.User" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Certification" Role="Certification" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.User" Role="User" Multiplicity="*" />
   </Association>
   <Association Name="UserCaseRole">
-    <End Role="User" Type="Self.User" Multiplicity="*" />
-    <End Role="CaseRole" Type="Self.CaseRole" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.User" Role="User" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.CaseRole" Role="CaseRole" Multiplicity="*" />
   </Association>
   <Association Name="UserCaseType">
-    <End Role="CaseType" Type="Self.CaseType" Multiplicity="*" />
-    <End Role="User" Type="Self.User" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.CaseType" Role="CaseType" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.User" Role="User" Multiplicity="*" />
   </Association>
   <Association Name="UserTypeMenu">
-    <End Role="Menu" Type="Self.Menu" Multiplicity="*" />
-    <End Role="UserType" Type="Self.UserType" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Menu" Role="Menu" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.UserType" Role="UserType" Multiplicity="*" />
   </Association>
   <Association Name="YudisiumDetail">
-    <End Role="ExamScheduleRegistrationDetail" Type="Self.ExamScheduleRegistrationDetail" Multiplicity="*" />
-    <End Role="Yudisium" Type="Self.Yudisium" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.ExamScheduleRegistrationDetail" Role="ExamScheduleRegistrationDetail" Multiplicity="*" />
+    <End Type="IAISertifikasiModel.Yudisium" Role="Yudisium" Multiplicity="*" />
   </Association>
-  <EntityContainer Name="IAISertifikasiEntities" annotation:LazyLoadingEnabled="true">
-    <EntitySet Name="Accesses" EntityType="Self.Access" />
-    <EntitySet Name="ActivityLogs" EntityType="Self.ActivityLog" />
-    <EntitySet Name="Applications" EntityType="Self.Application" />
-    <EntitySet Name="BackUpDatas" EntityType="Self.BackUpData" />
-    <EntitySet Name="Cases" EntityType="Self.Case" />
-    <EntitySet Name="CaseChoices" EntityType="Self.CaseChoice" />
-    <EntitySet Name="CaseDifficulties" EntityType="Self.CaseDifficulty" />
-    <EntitySet Name="CaseHistories" EntityType="Self.CaseHistory" />
-    <EntitySet Name="CaseMakerDetails" EntityType="Self.CaseMakerDetail" />
-    <EntitySet Name="CaseMakings" EntityType="Self.CaseMaking" />
-    <EntitySet Name="CaseReviews" EntityType="Self.CaseReview" />
-    <EntitySet Name="CaseReviewerDetails" EntityType="Self.CaseReviewerDetail" />
-    <EntitySet Name="CaseRoles" EntityType="Self.CaseRole" />
-    <EntitySet Name="CaseSettings" EntityType="Self.CaseSetting" />
-    <EntitySet Name="CaseSettingDetails" EntityType="Self.CaseSettingDetail" />
-    <EntitySet Name="CaseSettingDetailDifficulties" EntityType="Self.CaseSettingDetailDifficulty" />
-    <EntitySet Name="CaseTypes" EntityType="Self.CaseType" />
-    <EntitySet Name="Certifications" EntityType="Self.Certification" />
-    <EntitySet Name="CertificationMembers" EntityType="Self.CertificationMember" />
-    <EntitySet Name="CertificationMembershipTypes" EntityType="Self.CertificationMembershipType" />
-    <EntitySet Name="Costs" EntityType="Self.Cost" />
-    <EntitySet Name="Courses" EntityType="Self.Course" />
-    <EntitySet Name="CourseHistories" EntityType="Self.CourseHistory" />
-    <EntitySet Name="Documents" EntityType="Self.Document" />
-    <EntitySet Name="DocumentTypes" EntityType="Self.DocumentType" />
-    <EntitySet Name="DocumentVerifications" EntityType="Self.DocumentVerification" />
-    <EntitySet Name="Emails" EntityType="Self.Email" />
-    <EntitySet Name="ExamAnswers" EntityType="Self.ExamAnswer" />
-    <EntitySet Name="ExamCases" EntityType="Self.ExamCase" />
-    <EntitySet Name="ExamCorrectors" EntityType="Self.ExamCorrector" />
-    <EntitySet Name="ExamLogs" EntityType="Self.ExamLog" />
-    <EntitySet Name="ExamReports" EntityType="Self.ExamReport" />
-    <EntitySet Name="ExamResultVerifications" EntityType="Self.ExamResultVerification" />
-    <EntitySet Name="ExamResultVerificationDetails" EntityType="Self.ExamResultVerificationDetail" />
-    <EntitySet Name="ExamSchedules" EntityType="Self.ExamSchedule" />
-    <EntitySet Name="ExamScheduleLocations" EntityType="Self.ExamScheduleLocation" />
-    <EntitySet Name="ExamScheduleLocationInvigilators" EntityType="Self.ExamScheduleLocationInvigilator" />
-    <EntitySet Name="ExamScheduleRegistrations" EntityType="Self.ExamScheduleRegistration" />
-    <EntitySet Name="ExamScheduleRegistrationDetails" EntityType="Self.ExamScheduleRegistrationDetail" />
-    <EntitySet Name="ExamScheduleVerifications" EntityType="Self.ExamScheduleVerification" />
-    <EntitySet Name="ExamScores" EntityType="Self.ExamScore" />
-    <EntitySet Name="Locations" EntityType="Self.Location" />
-    <EntitySet Name="LoginExams" EntityType="Self.LoginExam" />
-    <EntitySet Name="MembershipStatus" EntityType="Self.MembershipStatu" />
-    <EntitySet Name="MembershipTypes" EntityType="Self.MembershipType" />
-    <EntitySet Name="Menus" EntityType="Self.Menu" />
-    <EntitySet Name="Notifications" EntityType="Self.Notification" />
-    <EntitySet Name="PacketCosts" EntityType="Self.PacketCost" />
-    <EntitySet Name="PacketCostDetails" EntityType="Self.PacketCostDetail" />
-    <EntitySet Name="Periods" EntityType="Self.Period" />
-    <EntitySet Name="Regions" EntityType="Self.Region" />
-    <EntitySet Name="Syllabus" EntityType="Self.Syllabu" />
-    <EntitySet Name="SyllabusSubMaterials" EntityType="Self.SyllabusSubMaterial" />
-    <EntitySet Name="TimeExtensions" EntityType="Self.TimeExtension" />
-    <EntitySet Name="UnderstandingLevels" EntityType="Self.UnderstandingLevel" />
-    <EntitySet Name="Users" EntityType="Self.User" />
-    <EntitySet Name="UserCertifications" EntityType="Self.UserCertification" />
-    <EntitySet Name="UserEducations" EntityType="Self.UserEducation" />
-    <EntitySet Name="UserJobHistories" EntityType="Self.UserJobHistory" />
-    <EntitySet Name="UserMenuAccesses" EntityType="Self.UserMenuAccess" />
-    <EntitySet Name="UserRoles" EntityType="Self.UserRole" />
-    <EntitySet Name="UserTypes" EntityType="Self.UserType" />
-    <EntitySet Name="UserTypeDetails" EntityType="Self.UserTypeDetail" />
-    <EntitySet Name="Yudisiums" EntityType="Self.Yudisium" />
-    <AssociationSet Name="FK_UserMenuAccess_Access" Association="Self.FK_UserMenuAccess_Access">
-      <End Role="Access" EntitySet="Accesses" />
-      <End Role="UserMenuAccess" EntitySet="UserMenuAccesses" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ActivityLog_Application" Association="Self.FK_ActivityLog_Application">
-      <End Role="Application" EntitySet="Applications" />
-      <End Role="ActivityLog" EntitySet="ActivityLogs" />
-    </AssociationSet>
-    <AssociationSet Name="FK__Case__CaseChoice__2057CCD0" Association="Self.FK__Case__CaseChoice__2057CCD0">
-      <End Role="CaseChoice" EntitySet="CaseChoices" />
-      <End Role="Case" EntitySet="Cases" />
-    </AssociationSet>
-    <AssociationSet Name="FK__Case__CaseMakerD__1E6F845E" Association="Self.FK__Case__CaseMakerD__1E6F845E">
-      <End Role="CaseMakerDetail" EntitySet="CaseMakerDetails" />
-      <End Role="Case" EntitySet="Cases" />
-    </AssociationSet>
-    <AssociationSet Name="FK__Case__GroupId__0F624AF8" Association="Self.FK__Case__GroupId__0F624AF8">
-      <End Role="Case" EntitySet="Cases" />
-      <End Role="Case1" EntitySet="Cases" />
-    </AssociationSet>
-    <AssociationSet Name="FK__Case__SyllabusSu__1F63A897" Association="Self.FK__Case__SyllabusSu__1F63A897">
-      <End Role="SyllabusSubMaterial" EntitySet="SyllabusSubMaterials" />
-      <End Role="Case" EntitySet="Cases" />
-    </AssociationSet>
-    <AssociationSet Name="FK__CaseChoic__CaseI__2334397B" Association="Self.FK__CaseChoic__CaseI__2334397B">
-      <End Role="Case" EntitySet="Cases" />
-      <End Role="CaseChoice" EntitySet="CaseChoices" />
-    </AssociationSet>
-    <AssociationSet Name="FK__ExamCase__CaseId__24285DB4" Association="Self.FK__ExamCase__CaseId__24285DB4">
-      <End Role="Case" EntitySet="Cases" />
-      <End Role="ExamCase" EntitySet="ExamCases" />
-    </AssociationSet>
-    <AssociationSet Name="FK_Case_CaseDifficulty" Association="Self.FK_Case_CaseDifficulty">
-      <End Role="CaseDifficulty" EntitySet="CaseDifficulties" />
-      <End Role="Case" EntitySet="Cases" />
-    </AssociationSet>
-    <AssociationSet Name="FK_CaseHistory_Case" Association="Self.FK_CaseHistory_Case">
-      <End Role="Case" EntitySet="Cases" />
-      <End Role="CaseHistory" EntitySet="CaseHistories" />
-    </AssociationSet>
-    <AssociationSet Name="FK_CaseReview_Case" Association="Self.FK_CaseReview_Case">
-      <End Role="Case" EntitySet="Cases" />
-      <End Role="CaseReview" EntitySet="CaseReviews" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamAnswer_CaseChoice" Association="Self.FK_ExamAnswer_CaseChoice">
-      <End Role="CaseChoice" EntitySet="CaseChoices" />
-      <End Role="ExamAnswer" EntitySet="ExamAnswers" />
-    </AssociationSet>
-    <AssociationSet Name="FK_CaseSettingDetailDifficulty_CaseDifficulty" Association="Self.FK_CaseSettingDetailDifficulty_CaseDifficulty">
-      <End Role="CaseDifficulty" EntitySet="CaseDifficulties" />
-      <End Role="CaseSettingDetailDifficulty" EntitySet="CaseSettingDetailDifficulties" />
-    </AssociationSet>
-    <AssociationSet Name="FK_CaseMakerDetail_CaseMakingId" Association="Self.FK_CaseMakerDetail_CaseMakingId">
-      <End Role="CaseMaking" EntitySet="CaseMakings" />
-      <End Role="CaseMakerDetail" EntitySet="CaseMakerDetails" />
-    </AssociationSet>
-    <AssociationSet Name="FK_CaseMakerDetail_UserId" Association="Self.FK_CaseMakerDetail_UserId">
-      <End Role="User" EntitySet="Users" />
-      <End Role="CaseMakerDetail" EntitySet="CaseMakerDetails" />
-    </AssociationSet>
-    <AssociationSet Name="FK_CaseMaking_CaseRole" Association="Self.FK_CaseMaking_CaseRole">
-      <End Role="CaseRole" EntitySet="CaseRoles" />
-      <End Role="CaseMaking" EntitySet="CaseMakings" />
-    </AssociationSet>
-    <AssociationSet Name="FK_CaseMaking_CaseType" Association="Self.FK_CaseMaking_CaseType">
-      <End Role="CaseType" EntitySet="CaseTypes" />
-      <End Role="CaseMaking" EntitySet="CaseMakings" />
-    </AssociationSet>
-    <AssociationSet Name="FK_CaseMaking_Course" Association="Self.FK_CaseMaking_Course">
-      <End Role="Course" EntitySet="Courses" />
-      <End Role="CaseMaking" EntitySet="CaseMakings" />
-    </AssociationSet>
-    <AssociationSet Name="FK_CaseReviewerDetail_CaseMaking" Association="Self.FK_CaseReviewerDetail_CaseMaking">
-      <End Role="CaseMaking" EntitySet="CaseMakings" />
-      <End Role="CaseReviewerDetail" EntitySet="CaseReviewerDetails" />
-    </AssociationSet>
-    <AssociationSet Name="FK_CaseReview_CaseReviewerDetail" Association="Self.FK_CaseReview_CaseReviewerDetail">
-      <End Role="CaseReviewerDetail" EntitySet="CaseReviewerDetails" />
-      <End Role="CaseReview" EntitySet="CaseReviews" />
-    </AssociationSet>
-    <AssociationSet Name="FK_CaseReviewerDetail_User" Association="Self.FK_CaseReviewerDetail_User">
-      <End Role="User" EntitySet="Users" />
-      <End Role="CaseReviewerDetail" EntitySet="CaseReviewerDetails" />
-    </AssociationSet>
-    <AssociationSet Name="FK_UserTypeDetail_CaseRole" Association="Self.FK_UserTypeDetail_CaseRole">
-      <End Role="CaseRole" EntitySet="CaseRoles" />
-      <End Role="UserTypeDetail" EntitySet="UserTypeDetails" />
-    </AssociationSet>
-    <AssociationSet Name="FK_CaseSetting_Course" Association="Self.FK_CaseSetting_Course">
-      <End Role="Course" EntitySet="Courses" />
-      <End Role="CaseSetting" EntitySet="CaseSettings" />
-    </AssociationSet>
-    <AssociationSet Name="FK_CaseSettingDetail_CaseSetting" Association="Self.FK_CaseSettingDetail_CaseSetting">
-      <End Role="CaseSetting" EntitySet="CaseSettings" />
-      <End Role="CaseSettingDetail" EntitySet="CaseSettingDetails" />
-    </AssociationSet>
-    <AssociationSet Name="FK_CaseSettingDetail_CaseType" Association="Self.FK_CaseSettingDetail_CaseType">
-      <End Role="CaseType" EntitySet="CaseTypes" />
-      <End Role="CaseSettingDetail" EntitySet="CaseSettingDetails" />
-    </AssociationSet>
-    <AssociationSet Name="FK_CaseSettingDetailDifficulty_CaseSettingDetail" Association="Self.FK_CaseSettingDetailDifficulty_CaseSettingDetail">
-      <End Role="CaseSettingDetail" EntitySet="CaseSettingDetails" />
-      <End Role="CaseSettingDetailDifficulty" EntitySet="CaseSettingDetailDifficulties" />
-    </AssociationSet>
-    <AssociationSet Name="FK_UserTypeDetail_CaseType" Association="Self.FK_UserTypeDetail_CaseType">
-      <End Role="CaseType" EntitySet="CaseTypes" />
-      <End Role="UserTypeDetail" EntitySet="UserTypeDetails" />
-    </AssociationSet>
-    <AssociationSet Name="FK_CertificationMember_Certification" Association="Self.FK_CertificationMember_Certification">
-      <End Role="Certification" EntitySet="Certifications" />
-      <End Role="CertificationMember" EntitySet="CertificationMembers" />
-    </AssociationSet>
-    <AssociationSet Name="FK_CertificationMembershipType_Certification" Association="Self.FK_CertificationMembershipType_Certification">
-      <End Role="Certification" EntitySet="Certifications" />
-      <End Role="CertificationMembershipType" EntitySet="CertificationMembershipTypes" />
-    </AssociationSet>
-    <AssociationSet Name="FK_Course_Certification" Association="Self.FK_Course_Certification">
-      <End Role="Certification" EntitySet="Certifications" />
-      <End Role="Course" EntitySet="Courses" />
-    </AssociationSet>
-    <AssociationSet Name="FK_Document_Certification" Association="Self.FK_Document_Certification">
-      <End Role="Certification" EntitySet="Certifications" />
-      <End Role="Document" EntitySet="Documents" />
-    </AssociationSet>
-    <AssociationSet Name="FK_PacketCost_Certification" Association="Self.FK_PacketCost_Certification">
-      <End Role="Certification" EntitySet="Certifications" />
-      <End Role="PacketCost" EntitySet="PacketCosts" />
-    </AssociationSet>
-    <AssociationSet Name="FK_Period_Certification" Association="Self.FK_Period_Certification">
-      <End Role="Certification" EntitySet="Certifications" />
-      <End Role="Period" EntitySet="Periods" />
-    </AssociationSet>
-    <AssociationSet Name="FK_UserTypeDetail_Certification" Association="Self.FK_UserTypeDetail_Certification">
-      <End Role="Certification" EntitySet="Certifications" />
-      <End Role="UserTypeDetail" EntitySet="UserTypeDetails" />
-    </AssociationSet>
-    <AssociationSet Name="FK_CertificationMembershipType_MembershipType" Association="Self.FK_CertificationMembershipType_MembershipType">
-      <End Role="MembershipType" EntitySet="MembershipTypes" />
-      <End Role="CertificationMembershipType" EntitySet="CertificationMembershipTypes" />
-    </AssociationSet>
-    <AssociationSet Name="FK_Cost_Course" Association="Self.FK_Cost_Course">
-      <End Role="Course" EntitySet="Courses" />
-      <End Role="Cost" EntitySet="Costs" />
-    </AssociationSet>
-    <AssociationSet Name="FK_Cost_MembershipStatus" Association="Self.FK_Cost_MembershipStatus">
-      <End Role="MembershipStatus" EntitySet="MembershipStatus" />
-      <End Role="Cost" EntitySet="Costs" />
-    </AssociationSet>
-    <AssociationSet Name="FK_Cost_MembershipType" Association="Self.FK_Cost_MembershipType">
-      <End Role="MembershipType" EntitySet="MembershipTypes" />
-      <End Role="Cost" EntitySet="Costs" />
-    </AssociationSet>
-    <AssociationSet Name="FK_Cost_PacketCost" Association="Self.FK_Cost_PacketCost">
-      <End Role="PacketCost" EntitySet="PacketCosts" />
-      <End Role="Cost" EntitySet="Costs" />
-    </AssociationSet>
-    <AssociationSet Name="FK__CourseHis__Cours__4B7734FF" Association="Self.FK__CourseHis__Cours__4B7734FF">
-      <End Role="Course" EntitySet="Courses" />
-      <End Role="CourseHistory" EntitySet="CourseHistories" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamSchedule_Course" Association="Self.FK_ExamSchedule_Course">
-      <End Role="Course" EntitySet="Courses" />
-      <End Role="ExamSchedule" EntitySet="ExamSchedules" />
-    </AssociationSet>
-    <AssociationSet Name="FK_Syllabus_Course" Association="Self.FK_Syllabus_Course">
-      <End Role="Course" EntitySet="Courses" />
-      <End Role="Syllabus" EntitySet="Syllabus" />
-    </AssociationSet>
-    <AssociationSet Name="FK_Document_DocumentType" Association="Self.FK_Document_DocumentType">
-      <End Role="DocumentType" EntitySet="DocumentTypes" />
-      <End Role="Document" EntitySet="Documents" />
-    </AssociationSet>
-    <AssociationSet Name="FK_DocumentVerification_User" Association="Self.FK_DocumentVerification_User">
-      <End Role="User" EntitySet="Users" />
-      <End Role="DocumentVerification" EntitySet="DocumentVerifications" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamAnswer_ExamCase" Association="Self.FK_ExamAnswer_ExamCase">
-      <End Role="ExamCase" EntitySet="ExamCases" />
-      <End Role="ExamAnswer" EntitySet="ExamAnswers" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamCase_ExamScheduleRegistrationDetail" Association="Self.FK_ExamCase_ExamScheduleRegistrationDetail">
-      <End Role="ExamScheduleRegistrationDetail" EntitySet="ExamScheduleRegistrationDetails" />
-      <End Role="ExamCase" EntitySet="ExamCases" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamScore_ExamAnswer" Association="Self.FK_ExamScore_ExamAnswer">
-      <End Role="ExamCase" EntitySet="ExamCases" />
-      <End Role="ExamScore" EntitySet="ExamScores" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamCorrector_ExamScheduleRegistrationDetail" Association="Self.FK_ExamCorrector_ExamScheduleRegistrationDetail">
-      <End Role="ExamScheduleRegistrationDetail" EntitySet="ExamScheduleRegistrationDetails" />
-      <End Role="ExamCorrector" EntitySet="ExamCorrectors" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamCorrector_User" Association="Self.FK_ExamCorrector_User">
-      <End Role="User" EntitySet="Users" />
-      <End Role="ExamCorrector" EntitySet="ExamCorrectors" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamLog_ExamScheduleRegistrationDetail" Association="Self.FK_ExamLog_ExamScheduleRegistrationDetail">
-      <End Role="ExamScheduleRegistrationDetail" EntitySet="ExamScheduleRegistrationDetails" />
-      <End Role="ExamLog" EntitySet="ExamLogs" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamReport_ExamScheduleLocation" Association="Self.FK_ExamReport_ExamScheduleLocation">
-      <End Role="ExamScheduleLocationInvigilator" EntitySet="ExamScheduleLocationInvigilators" />
-      <End Role="ExamReport" EntitySet="ExamReports" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamReport_User" Association="Self.FK_ExamReport_User">
-      <End Role="User" EntitySet="Users" />
-      <End Role="ExamReport" EntitySet="ExamReports" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamResultVerification_User" Association="Self.FK_ExamResultVerification_User">
-      <End Role="User" EntitySet="Users" />
-      <End Role="ExamResultVerification" EntitySet="ExamResultVerifications" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamResultVerificationDetail_ExamResultVerification" Association="Self.FK_ExamResultVerificationDetail_ExamResultVerification">
-      <End Role="ExamResultVerification" EntitySet="ExamResultVerifications" />
-      <End Role="ExamResultVerificationDetail" EntitySet="ExamResultVerificationDetails" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamResultVerificationDetail_ExamScheduleRegistrationDetail" Association="Self.FK_ExamResultVerificationDetail_ExamScheduleRegistrationDetail">
-      <End Role="ExamScheduleRegistrationDetail" EntitySet="ExamScheduleRegistrationDetails" />
-      <End Role="ExamResultVerificationDetail" EntitySet="ExamResultVerificationDetails" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamSchedule_Period" Association="Self.FK_ExamSchedule_Period">
-      <End Role="Period" EntitySet="Periods" />
-      <End Role="ExamSchedule" EntitySet="ExamSchedules" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamSchedule_User" Association="Self.FK_ExamSchedule_User">
-      <End Role="User" EntitySet="Users" />
-      <End Role="ExamSchedule" EntitySet="ExamSchedules" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamScheduleLocation_ExamSchedule" Association="Self.FK_ExamScheduleLocation_ExamSchedule">
-      <End Role="ExamSchedule" EntitySet="ExamSchedules" />
-      <End Role="ExamScheduleLocation" EntitySet="ExamScheduleLocations" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamScheduleLocation_Location" Association="Self.FK_ExamScheduleLocation_Location">
-      <End Role="Location" EntitySet="Locations" />
-      <End Role="ExamScheduleLocation" EntitySet="ExamScheduleLocations" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamScheduleLocationInvigilator_ExamScheduleLocationId" Association="Self.FK_ExamScheduleLocationInvigilator_ExamScheduleLocationId">
-      <End Role="ExamScheduleLocation" EntitySet="ExamScheduleLocations" />
-      <End Role="ExamScheduleLocationInvigilator" EntitySet="ExamScheduleLocationInvigilators" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamScheduleRegistrationDetail_ExamScheduleLocation" Association="Self.FK_ExamScheduleRegistrationDetail_ExamScheduleLocation">
-      <End Role="ExamScheduleLocation" EntitySet="ExamScheduleLocations" />
-      <End Role="ExamScheduleRegistrationDetail" EntitySet="ExamScheduleRegistrationDetails" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamScheduleLocationInvigilator_UserId" Association="Self.FK_ExamScheduleLocationInvigilator_UserId">
-      <End Role="User" EntitySet="Users" />
-      <End Role="ExamScheduleLocationInvigilator" EntitySet="ExamScheduleLocationInvigilators" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamScheduleRegistration_MembershipType" Association="Self.FK_ExamScheduleRegistration_MembershipType">
-      <End Role="MembershipType" EntitySet="MembershipTypes" />
-      <End Role="ExamScheduleRegistration" EntitySet="ExamScheduleRegistrations" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamScheduleRegistrationDetail_ExamScheduleRegistration" Association="Self.FK_ExamScheduleRegistrationDetail_ExamScheduleRegistration">
-      <End Role="ExamScheduleRegistration" EntitySet="ExamScheduleRegistrations" />
-      <End Role="ExamScheduleRegistrationDetail" EntitySet="ExamScheduleRegistrationDetails" />
-    </AssociationSet>
-    <AssociationSet Name="FK_TimeExtension_ExamScheduleRegistrationDetail" Association="Self.FK_TimeExtension_ExamScheduleRegistrationDetail">
-      <End Role="ExamScheduleRegistrationDetail" EntitySet="ExamScheduleRegistrationDetails" />
-      <End Role="TimeExtension" EntitySet="TimeExtensions" />
-    </AssociationSet>
-    <AssociationSet Name="FK_ExamScore_User" Association="Self.FK_ExamScore_User">
-      <End Role="User" EntitySet="Users" />
-      <End Role="ExamScore" EntitySet="ExamScores" />
-    </AssociationSet>
-    <AssociationSet Name="FK_Location_Region" Association="Self.FK_Location_Region">
-      <End Role="Region" EntitySet="Regions" />
-      <End Role="Location" EntitySet="Locations" />
-    </AssociationSet>
-    <AssociationSet Name="FK_MembershipType_MembershipType" Association="Self.FK_MembershipType_MembershipType">
-      <End Role="MembershipType" EntitySet="MembershipTypes" />
-      <End Role="MembershipType1" EntitySet="MembershipTypes" />
-    </AssociationSet>
-    <AssociationSet Name="FK_PacketCostDetail_MembershipType" Association="Self.FK_PacketCostDetail_MembershipType">
-      <End Role="MembershipType" EntitySet="MembershipTypes" />
-      <End Role="PacketCostDetail" EntitySet="PacketCostDetails" />
-    </AssociationSet>
-    <AssociationSet Name="FK_Menu_Menu" Association="Self.FK_Menu_Menu">
-      <End Role="Menu" EntitySet="Menus" />
-      <End Role="Menu1" EntitySet="Menus" />
-    </AssociationSet>
-    <AssociationSet Name="FK_UserMenuAccess_Menu" Association="Self.FK_UserMenuAccess_Menu">
-      <End Role="Menu" EntitySet="Menus" />
-      <End Role="UserMenuAccess" EntitySet="UserMenuAccesses" />
-    </AssociationSet>
-    <AssociationSet Name="FK_PacketCostDetail_PacketCost" Association="Self.FK_PacketCostDetail_PacketCost">
-      <End Role="PacketCost" EntitySet="PacketCosts" />
-      <End Role="PacketCostDetail" EntitySet="PacketCostDetails" />
-    </AssociationSet>
-    <AssociationSet Name="FK_Syllabus_UnderstandingLevel" Association="Self.FK_Syllabus_UnderstandingLevel">
-      <End Role="UnderstandingLevel" EntitySet="UnderstandingLevels" />
-      <End Role="Syllabus" EntitySet="Syllabus" />
-    </AssociationSet>
-    <AssociationSet Name="FK_SyllabusSubMaterial_Syllabus" Association="Self.FK_SyllabusSubMaterial_Syllabus">
-      <End Role="Syllabus" EntitySet="Syllabus" />
-      <End Role="SyllabusSubMaterial" EntitySet="SyllabusSubMaterials" />
-    </AssociationSet>
-    <AssociationSet Name="FK__UserTypeD__UserI__5CA1C101" Association="Self.FK__UserTypeD__UserI__5CA1C101">
-      <End Role="User" EntitySet="Users" />
-      <End Role="UserTypeDetail" EntitySet="UserTypeDetails" />
-    </AssociationSet>
-    <AssociationSet Name="FK_User_UserRole" Association="Self.FK_User_UserRole">
-      <End Role="UserRole" EntitySet="UserRoles" />
-      <End Role="User" EntitySet="Users" />
-    </AssociationSet>
-    <AssociationSet Name="FK_UserCertification_User" Association="Self.FK_UserCertification_User">
-      <End Role="User" EntitySet="Users" />
-      <End Role="UserCertification" EntitySet="UserCertifications" />
-    </AssociationSet>
-    <AssociationSet Name="FK_UserEducation_User" Association="Self.FK_UserEducation_User">
-      <End Role="User" EntitySet="Users" />
-      <End Role="UserEducation" EntitySet="UserEducations" />
-    </AssociationSet>
-    <AssociationSet Name="FK_UserJobHistory_User" Association="Self.FK_UserJobHistory_User">
-      <End Role="User" EntitySet="Users" />
-      <End Role="UserJobHistory" EntitySet="UserJobHistories" />
-    </AssociationSet>
-    <AssociationSet Name="FK_UserMenuAccess_User" Association="Self.FK_UserMenuAccess_User">
-      <End Role="User" EntitySet="Users" />
-      <End Role="UserMenuAccess" EntitySet="UserMenuAccesses" />
-    </AssociationSet>
-    <AssociationSet Name="FK_Yudisium_User" Association="Self.FK_Yudisium_User">
-      <End Role="User" EntitySet="Users" />
-      <End Role="Yudisium" EntitySet="Yudisiums" />
-    </AssociationSet>
-    <AssociationSet Name="FK__UserType__UserRo__5BAD9CC8" Association="Self.FK__UserType__UserRo__5BAD9CC8">
-      <End Role="UserRole" EntitySet="UserRoles" />
-      <End Role="UserType" EntitySet="UserTypes" />
-    </AssociationSet>
-    <AssociationSet Name="FK__UserTypeD__UserT__5D95E53A" Association="Self.FK__UserTypeD__UserT__5D95E53A">
-      <End Role="UserType" EntitySet="UserTypes" />
-      <End Role="UserTypeDetail" EntitySet="UserTypeDetails" />
-    </AssociationSet>
-    <AssociationSet Name="CertificationDocumentType" Association="Self.CertificationDocumentType">
-      <End Role="Certification" EntitySet="Certifications" />
-      <End Role="DocumentType" EntitySet="DocumentTypes" />
-    </AssociationSet>
-    <AssociationSet Name="DocumentVerificationDetail" Association="Self.DocumentVerificationDetail">
-      <End Role="Document" EntitySet="Documents" />
-      <End Role="DocumentVerification" EntitySet="DocumentVerifications" />
-    </AssociationSet>
-    <AssociationSet Name="ExamScheduleCorrector" Association="Self.ExamScheduleCorrector">
-      <End Role="ExamSchedule" EntitySet="ExamSchedules" />
-      <End Role="User" EntitySet="Users" />
-    </AssociationSet>
-    <AssociationSet Name="ExamScheduleVerificationDetail" Association="Self.ExamScheduleVerificationDetail">
-      <End Role="ExamScheduleRegistrationDetail" EntitySet="ExamScheduleRegistrationDetails" />
-      <End Role="ExamScheduleVerification" EntitySet="ExamScheduleVerifications" />
-    </AssociationSet>
-    <AssociationSet Name="ReviewerCertification" Association="Self.ReviewerCertification">
-      <End Role="Certification" EntitySet="Certifications" />
-      <End Role="User" EntitySet="Users" />
-    </AssociationSet>
-    <AssociationSet Name="UserCaseRole" Association="Self.UserCaseRole">
-      <End Role="User" EntitySet="Users" />
-      <End Role="CaseRole" EntitySet="CaseRoles" />
-    </AssociationSet>
-    <AssociationSet Name="UserCaseType" Association="Self.UserCaseType">
-      <End Role="CaseType" EntitySet="CaseTypes" />
-      <End Role="User" EntitySet="Users" />
-    </AssociationSet>
-    <AssociationSet Name="UserTypeMenu" Association="Self.UserTypeMenu">
-      <End Role="Menu" EntitySet="Menus" />
-      <End Role="UserType" EntitySet="UserTypes" />
-    </AssociationSet>
-    <AssociationSet Name="YudisiumDetail" Association="Self.YudisiumDetail">
-      <End Role="ExamScheduleRegistrationDetail" EntitySet="ExamScheduleRegistrationDetails" />
-      <End Role="Yudisium" EntitySet="Yudisiums" />
-    </AssociationSet>
-  </EntityContainer>
 </Schema>

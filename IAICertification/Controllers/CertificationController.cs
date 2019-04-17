@@ -23,6 +23,7 @@ namespace IAICertification.Controllers
         private CaseSettingRepository caseSettingRepository;
         private ExamScheduleRepository examScheduleRepository;
         private ExamCorrectorRepository examCorrectorRepository;
+        private ExamResultRepository examResultRepository;
 
         public CertificationController()
         {
@@ -36,6 +37,7 @@ namespace IAICertification.Controllers
             caseSettingRepository = CaseSettingRepository.GetInstance();
             examScheduleRepository = ExamScheduleRepository.GetInstance();
             examCorrectorRepository = ExamCorrectorRepository.GetInstance();
+            examResultRepository = ExamResultRepository.GetInstance();
         }
 
         [AuthorizeUser(Type = "Admin")]
@@ -264,102 +266,112 @@ namespace IAICertification.Controllers
         }
         public int GetScore(int scheduleId, string memberId)
         {
-            Models.ExamSchedule examSchedule = examScheduleRepository.Find(scheduleId);
-            int maxScore = 0;
-
-            List<User> users = new List<User>();
-            users.Add(new User { Id = -1 });
-
-            //foreach (var i in (examSchedule.Users.ToList().Count() > 0 ? examSchedule.Users.ToList() : users.ToList()))
-            List<ExamCorrector> examCorrectors = examCorrectorRepository.Get(x => x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamScheduleId == scheduleId
+            ExamResult examResult = examResultRepository.Get(x => x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamScheduleId == scheduleId
                 && x.ExamScheduleRegistrationDetail.ExamScheduleRegistration.MemberId == memberId
-            ).ToList();
+            ).OrderBy(x => x.Id).LastOrDefault() ?? new ExamResult { TotalScore = 0 };
 
-            ExamCorrector temp = examCorrectors.LastOrDefault();
+            return examResult.TotalScore;
+            //Models.ExamSchedule examSchedule = examScheduleRepository.Find(scheduleId);
+            //int maxScore = 0;
 
-            List<User> correctors = examCorrectors.Count() == examSchedule.Course
-                .CourseHistories.Where(x => (x.ValidTo != null && temp != null && x.ValidTo > temp.GeneratedAt)
-                    || x.ValidTo == null).OrderBy(x => x.Id).FirstOrDefault().CorrectorCount ? examCorrectors.Select(x => x.User).Distinct().ToList() : new List<Models.User>();
+            //List<User> users = new List<User>();
+            //users.Add(new User { Id = -1 });
 
-            foreach (var i in (correctors.Count() > 0 ? correctors : users.ToList()))
-            {
-                int courseId = examScheduleRegistrationRepository.GetRegistrationDetails(x =>
-                    x.ExamScheduleLocation.ExamScheduleId == scheduleId).FirstOrDefault().ExamScheduleLocation.ExamSchedule.CourseId;
+            ////foreach (var i in (examSchedule.Users.ToList().Count() > 0 ? examSchedule.Users.ToList() : users.ToList()))
+            //List<ExamCorrector> examCorrectors = examCorrectorRepository.Get(x => x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamScheduleId == scheduleId
+            //    && x.ExamScheduleRegistrationDetail.ExamScheduleRegistration.MemberId == memberId
+            //).ToList();
 
-                ExamCase tempExamCase = examCaseRepository.Get(x => x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamScheduleId == scheduleId
-                    && x.ExamScheduleRegistrationDetail.ExamScheduleRegistration.MemberId == memberId
-                ).FirstOrDefault();
+            //ExamCorrector temp = examCorrectors.LastOrDefault();
 
-                List<CaseSettingDetail> caseSettings = caseSettingRepository.Get(x => x.CourseId == courseId).Where(x =>
-                    (x.ValidTo != null && tempExamCase != null && x.ValidTo > tempExamCase.GeneratedAt) || x.ValidTo == null)
-                    .OrderBy(x => x.Id)
-                    .FirstOrDefault().CaseSettingDetails
-                    .ToList();
+            //List<User> correctors = examCorrectors.Count() == examSchedule.Course
+            //    .CourseHistories.Where(x => (x.ValidTo != null && temp != null && x.ValidTo > temp.GeneratedAt)
+            //        || x.ValidTo == null).OrderBy(x => x.Id).FirstOrDefault().CorrectorCount ? examCorrectors.Select(x => x.User).Distinct().ToList() : new List<Models.User>();
 
-                float totalDuration = caseSettings.Sum(x => x.Duration);
+            //foreach (var i in (correctors.Count() > 0 ? correctors : users.ToList()))
+            //{
+            //    int courseId = examScheduleRegistrationRepository.GetRegistrationDetails(x =>
+            //        x.ExamScheduleLocation.ExamScheduleId == scheduleId).FirstOrDefault().ExamScheduleLocation.ExamSchedule.CourseId;
 
-                float score = 0;
-                foreach (var it in caseSettings.Select(x => x.CaseType).Distinct().ToList())
-                {
-                    float total = 0;
+            //    ExamCase tempExamCase = examCaseRepository.Get(x => x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamScheduleId == scheduleId
+            //        && x.ExamScheduleRegistrationDetail.ExamScheduleRegistration.MemberId == memberId
+            //    ).FirstOrDefault();
 
-                    List<ExamCase> examCases = examCaseRepository.Get(x =>
-                        x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamScheduleId == scheduleId
-                        && x.ExamScheduleRegistrationDetail.ExamScheduleRegistration.MemberId == memberId
-                        && x.Case.CaseMakerDetail.CaseMaking.CaseTypeId == it.Id
-                    ).ToList();
+            //    List<CaseSettingDetail> caseSettings = caseSettingRepository.Get(x => x.CourseId == courseId).Where(x =>
+            //        (x.ValidTo != null && tempExamCase != null && x.ValidTo > tempExamCase.GeneratedAt) || x.ValidTo == null)
+            //        .OrderBy(x => x.Id)
+            //        .FirstOrDefault().CaseSettingDetails
+            //        .ToList();
 
-                    float duration = caseSettings.Where(x => x.CaseTypeId == it.Id)
-                        .FirstOrDefault().Duration;
+            //    float totalDuration = caseSettings.Sum(x => x.Duration);
 
-                    foreach (var item in examCases)
-                    {
-                        if (item.Case.CaseMakerDetail.CaseMaking.CaseType.Name.ToLower() == "pilihan ganda")
-                        {
-                            total += item.ExamAnswers.Where(x => x.MemberId == memberId).Count() <= 0 ? 0 : (item.Case.CaseChoiceId == item.ExamAnswers.Where(x => x.MemberId == memberId).LastOrDefault().AnswerChoiceId ? 100 : 0);
-                        }
-                        else if (i.Id > -1)
-                        {
-                            int id = item.Id;
-                            int userid = i.Id;
-                            if (examScoreRepository.Get(x => x.ExamCaseId == id && x.MemberId == memberId && x.CorrectorId == userid).Count() <= 0)
-                            {
-                                return -1;
-                            }
-                            total += examScoreRepository.Get(x => x.MemberId == memberId && x.ExamCaseId == id && x.CorrectorId == userid).Count() <= 0 ? 0 :
-                                examScoreRepository.Get(x => x.MemberId == memberId && x.ExamCaseId == id && x.CorrectorId == userid).OrderBy(x => x.Date).LastOrDefault().Score;
-                        }
-                    }
-                    score += ((total / (float)examCases.Count()) * (duration / totalDuration));
-                }
+            //    float score = 0;
+            //    foreach (var it in caseSettings.Select(x => x.CaseType).Distinct().ToList())
+            //    {
+            //        float total = 0;
 
-                maxScore = maxScore < (int)Math.Ceiling(score) ? (int)Math.Ceiling(score) : maxScore;
-            }
+            //        List<ExamCase> examCases = examCaseRepository.Get(x =>
+            //            x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamScheduleId == scheduleId
+            //            && x.ExamScheduleRegistrationDetail.ExamScheduleRegistration.MemberId == memberId
+            //            && x.Case.CaseMakerDetail.CaseMaking.CaseTypeId == it.Id
+            //        ).ToList();
 
-            return maxScore;
+            //        float duration = caseSettings.Where(x => x.CaseTypeId == it.Id)
+            //            .FirstOrDefault().Duration;
+
+            //        foreach (var item in examCases)
+            //        {
+            //            if (item.Case.CaseMakerDetail.CaseMaking.CaseType.Name.ToLower() == "pilihan ganda")
+            //            {
+            //                total += item.ExamAnswers.Where(x => x.MemberId == memberId).Count() <= 0 ? 0 : (item.Case.CaseChoiceId == item.ExamAnswers.Where(x => x.MemberId == memberId).LastOrDefault().AnswerChoiceId ? 100 : 0);
+            //            }
+            //            else if (i.Id > -1)
+            //            {
+            //                int id = item.Id;
+            //                int userid = i.Id;
+            //                if (examScoreRepository.Get(x => x.ExamCaseId == id && x.MemberId == memberId && x.CorrectorId == userid).Count() <= 0)
+            //                {
+            //                    return -1;
+            //                }
+            //                total += examScoreRepository.Get(x => x.MemberId == memberId && x.ExamCaseId == id && x.CorrectorId == userid).Count() <= 0 ? 0 :
+            //                    examScoreRepository.Get(x => x.MemberId == memberId && x.ExamCaseId == id && x.CorrectorId == userid).OrderBy(x => x.Date).LastOrDefault().Score;
+            //            }
+            //        }
+            //        score += ((total / (float)examCases.Count()) * (duration / totalDuration));
+            //    }
+
+            //    maxScore = maxScore < (int)Math.Ceiling(score) ? (int)Math.Ceiling(score) : maxScore;
+            //}
+
+            //return maxScore;
         }
 
         public bool IsPass(int scheduleId, string memberId)
         {
-            int courseId = examScheduleRegistrationRepository.GetRegistrationDetails(x =>
-                x.ExamScheduleLocation.ExamScheduleId == scheduleId).FirstOrDefault().ExamScheduleLocation.ExamSchedule.CourseId;
-
-            ExamCase tempExamCase = examCaseRepository.Get(x => x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamScheduleId == scheduleId
+            Models.ExamResult examResult = examResultRepository.Get(x => x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamScheduleId == scheduleId
                 && x.ExamScheduleRegistrationDetail.ExamScheduleRegistration.MemberId == memberId
-            ).FirstOrDefault();
+            ).OrderBy(x => x.Id).LastOrDefault() ?? new Models.ExamResult { IsPass = 0 };
 
-            CaseSetting caseSetting = caseSettingRepository.Get(x => x.CourseId == courseId).Where(x =>
-                (x.UsedUntil != null && tempExamCase != null && x.UsedUntil > tempExamCase.GeneratedAt) || x.ValidTo == null)
-                .OrderBy(x => x.UsedUntil).ThenBy(x => x.Id)
-                .LastOrDefault();
+            return examResult.IsPass == 1 ? true : false;
+            //int courseId = examScheduleRegistrationRepository.GetRegistrationDetails(x =>
+            //    x.ExamScheduleLocation.ExamScheduleId == scheduleId).FirstOrDefault().ExamScheduleLocation.ExamSchedule.CourseId;
 
-            //CaseSetting caseSetting = caseSettingRepository.Get(x => x.CourseId == courseId)
-            //        .FirstOrDefault();
+            //ExamCase tempExamCase = examCaseRepository.Get(x => x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamScheduleId == scheduleId
+            //    && x.ExamScheduleRegistrationDetail.ExamScheduleRegistration.MemberId == memberId
+            //).FirstOrDefault();
 
-            int score = GetScore(scheduleId, memberId);
-            int pass = caseSetting.PassingGrade;
+            //CaseSetting caseSetting = caseSettingRepository.Get(x => x.CourseId == courseId).Where(x =>
+            //    (x.UsedUntil != null && tempExamCase != null && x.UsedUntil > tempExamCase.GeneratedAt) || x.ValidTo == null)
+            //    .OrderBy(x => x.UsedUntil).ThenBy(x => x.Id)
+            //    .LastOrDefault();
 
-            return pass <= score;
+            ////CaseSetting caseSetting = caseSettingRepository.Get(x => x.CourseId == courseId)
+            ////        .FirstOrDefault();
+
+            //int score = GetScore(scheduleId, memberId);
+            //int pass = caseSetting.PassingGrade;
+
+            //return pass <= score;
         }
 
         [HttpPost]

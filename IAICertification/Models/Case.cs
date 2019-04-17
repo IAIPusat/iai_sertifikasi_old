@@ -40,6 +40,7 @@ namespace IAICertification.Models
         public string Image { get; set; }
         public Nullable<int> GroupId { get; set; }
         public string AnswerImage { get; set; }
+        public Nullable<System.DateTime> UpdatedDate { get; set; }
     
         public virtual CaseChoice CaseChoice { get; set; }
         public virtual CaseMakerDetail CaseMakerDetail { get; set; }

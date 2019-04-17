@@ -57,6 +57,7 @@ namespace IAICertification.Models
         public virtual DbSet<ExamCorrector> ExamCorrectors { get; set; }
         public virtual DbSet<ExamLog> ExamLogs { get; set; }
         public virtual DbSet<ExamReport> ExamReports { get; set; }
+        public virtual DbSet<ExamResult> ExamResults { get; set; }
         public virtual DbSet<ExamResultVerification> ExamResultVerifications { get; set; }
         public virtual DbSet<ExamResultVerificationDetail> ExamResultVerificationDetails { get; set; }
         public virtual DbSet<ExamSchedule> ExamSchedules { get; set; }

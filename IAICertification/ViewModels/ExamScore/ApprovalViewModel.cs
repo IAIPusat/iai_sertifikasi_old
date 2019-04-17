@@ -21,6 +21,7 @@ namespace IAICertification.ViewModels.ExamScore
         private ExamScoreRepository examScoreRepository;
         private ExamScheduleRepository examScheduleRepository;
         private ExamCorrectorRepository examCorrectorRepository;
+        private ExamResultRepository examResultRepository;
 
         public ApprovalViewModel()
         {
@@ -33,6 +34,7 @@ namespace IAICertification.ViewModels.ExamScore
             examScoreRepository = ExamScoreRepository.GetInstance();
             examScheduleRepository = ExamScheduleRepository.GetInstance();
             examCorrectorRepository = ExamCorrectorRepository.GetInstance();
+            examResultRepository = ExamResultRepository.GetInstance();
         }
 
         public List<Models.Certification> Certifications { get; set; }
@@ -91,6 +93,15 @@ namespace IAICertification.ViewModels.ExamScore
 
         public int GetScore(int scheduleId, string memberId, int caseTypeId)
         {
+            if (caseTypeId < 0)
+            {
+                Models.ExamResult examResult = examResultRepository.Get(x => x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamScheduleId == scheduleId
+                    && x.ExamScheduleRegistrationDetail.ExamScheduleRegistration.MemberId == memberId
+                ).OrderBy(x => x.Id).LastOrDefault() ?? new Models.ExamResult { TotalScore = 0 };
+
+                return examResult.TotalScore;
+            }
+
             Models.ExamSchedule examSchedule = examScheduleRepository.Find(scheduleId);
             int maxScore = 0;
 
@@ -176,25 +187,30 @@ namespace IAICertification.ViewModels.ExamScore
 
         public bool IsPass(int scheduleId, string memberId)
         {
-            int courseId = examScheduleRegistrationRepository.GetRegistrationDetails(x =>
-                x.ExamScheduleLocation.ExamScheduleId == scheduleId).FirstOrDefault().ExamScheduleLocation.ExamSchedule.CourseId;
-
-            ExamCase tempExamCase = examCaseRepository.Get(x => x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamScheduleId == scheduleId
+            Models.ExamResult examResult = examResultRepository.Get(x => x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamScheduleId == scheduleId
                 && x.ExamScheduleRegistrationDetail.ExamScheduleRegistration.MemberId == memberId
-            ).FirstOrDefault();
+            ).OrderBy(x => x.Id).LastOrDefault() ?? new Models.ExamResult { IsPass = 0 };
 
-            Models.CaseSetting caseSetting = caseSettingRepository.Get(x => x.CourseId == courseId).Where(x =>
-                (x.UsedUntil != null && tempExamCase != null && x.UsedUntil > tempExamCase.GeneratedAt) || x.ValidTo == null)
-                .OrderBy(x => x.UsedUntil).ThenBy(x => x.Id)
-                .LastOrDefault();
+            return examResult.IsPass == 1 ? true : false;
+            //int courseId = examScheduleRegistrationRepository.GetRegistrationDetails(x =>
+            //    x.ExamScheduleLocation.ExamScheduleId == scheduleId).FirstOrDefault().ExamScheduleLocation.ExamSchedule.CourseId;
 
-            //Models.CaseSetting caseSetting = caseSettingRepository.Get(x => x.CourseId == courseId)
-            //        .FirstOrDefault();
+            //ExamCase tempExamCase = examCaseRepository.Get(x => x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamScheduleId == scheduleId
+            //    && x.ExamScheduleRegistrationDetail.ExamScheduleRegistration.MemberId == memberId
+            //).FirstOrDefault();
 
-            int score = GetScore(scheduleId, memberId, -1);
-            int pass = caseSetting.PassingGrade;
+            //Models.CaseSetting caseSetting = caseSettingRepository.Get(x => x.CourseId == courseId).Where(x =>
+            //    (x.UsedUntil != null && tempExamCase != null && x.UsedUntil > tempExamCase.GeneratedAt) || x.ValidTo == null)
+            //    .OrderBy(x => x.UsedUntil).ThenBy(x => x.Id)
+            //    .LastOrDefault();
 
-            return pass <= score;
+            ////Models.CaseSetting caseSetting = caseSettingRepository.Get(x => x.CourseId == courseId)
+            ////        .FirstOrDefault();
+
+            //int score = GetScore(scheduleId, memberId, -1);
+            //int pass = caseSetting.PassingGrade;
+
+            //return pass <= score;
         }
 
         public string GetGraduationStatus(int scheduleId, string memberId)

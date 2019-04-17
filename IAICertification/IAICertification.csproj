@@ -206,6 +206,7 @@
     <Compile Include="Controllers\EmailController.cs" />
     <Compile Include="Controllers\ExamController.cs" />
     <Compile Include="Controllers\ExamReportController.cs" />
+    <Compile Include="Controllers\ExamResultController.cs" />
     <Compile Include="Controllers\ExamScheduleController.cs" />
     <Compile Include="Controllers\ExamScheduleRegistrationController.cs" />
     <Compile Include="Controllers\ExamScoreController.cs" />
@@ -339,6 +340,9 @@
       <DependentUpon>IAISertifikasiModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\ExamReport.cs">
+      <DependentUpon>IAISertifikasiModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ExamResult.cs">
       <DependentUpon>IAISertifikasiModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\ExamResultVerification.cs">
@@ -478,6 +482,7 @@
     <Compile Include="Repositories\ExamCorrectorRepository.cs" />
     <Compile Include="Repositories\ExamLogRepository.cs" />
     <Compile Include="Repositories\ExamReportRepository.cs" />
+    <Compile Include="Repositories\ExamResultRepository.cs" />
     <Compile Include="Repositories\ExamScheduleRegistrationRepository.cs" />
     <Compile Include="Repositories\ExamScheduleRepository.cs" />
     <Compile Include="Repositories\ExamScoreRepository.cs" />
@@ -532,6 +537,8 @@
     <Compile Include="ViewModels\ExamReport\IndexViewModel.cs" />
     <Compile Include="ViewModels\ExamReport\TrackingPostViewModel.cs" />
     <Compile Include="ViewModels\ExamReport\TrackingViewModel.cs" />
+    <Compile Include="ViewModels\ExamResult\IndexPostViewModel.cs" />
+    <Compile Include="ViewModels\ExamResult\IndexViewModel.cs" />
     <Compile Include="ViewModels\ExamScheduleRegistration\CreatePostViewModel.cs" />
     <Compile Include="ViewModels\ExamScheduleRegistration\CreateViewModel.cs" />
     <Compile Include="ViewModels\ExamScheduleRegistration\DetailViewModel.cs" />
@@ -1388,6 +1395,7 @@
     <Content Include="Scripts\ckeditor\skins\moono-lisa\images\spinner.gif" />
     <Content Include="Scripts\ckeditor\styles.js" />
     <Content Include="Scripts\ExamReport\tracking-script.js" />
+    <Content Include="Scripts\ExamResult\index-script.js" />
     <Content Include="Scripts\ExamSchedule\detail-location-script.js" />
     <Content Include="Scripts\ExamSchedule\detail-script.js" />
     <Content Include="Scripts\ExamScore\detail-script.js" />
@@ -1597,6 +1605,7 @@
     <Content Include="Views\ExamSchedule\DetailLocation.cshtml" />
     <Content Include="Views\Home\Reviewer.cshtml" />
     <Content Include="Views\Certification\Registered.cshtml" />
+    <Content Include="Views\ExamResult\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

@@ -20,6 +20,7 @@ namespace IAICertification.Models
             this.ExamCases = new HashSet<ExamCase>();
             this.ExamCorrectors = new HashSet<ExamCorrector>();
             this.ExamLogs = new HashSet<ExamLog>();
+            this.ExamResults = new HashSet<ExamResult>();
             this.ExamResultVerificationDetails = new HashSet<ExamResultVerificationDetail>();
             this.TimeExtensions = new HashSet<TimeExtension>();
             this.ExamScheduleVerifications = new HashSet<ExamScheduleVerification>();
@@ -36,6 +37,8 @@ namespace IAICertification.Models
         public virtual ICollection<ExamCorrector> ExamCorrectors { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ExamLog> ExamLogs { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<ExamResult> ExamResults { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ExamResultVerificationDetail> ExamResultVerificationDetails { get; set; }
         public virtual ExamScheduleLocation ExamScheduleLocation { get; set; }
