@@ -2,6 +2,7 @@
 using IAICertification.ActionFilters;
 using IAICertification.Constants;
 using IAICertification.Extensions;
+using IAICertification.Helpers;
 using IAICertification.Models;
 using IAICertification.Repositories;
 using IAICertification.ViewModels.ExamScore;
@@ -80,7 +81,7 @@ namespace IAICertification.Controllers
             List<Certification> certifications = examScheduleRegistrationRepository.GetRegistrationDetails(x => x.ExamScheduleRegistration.MemberId == memberId)
                 .Select(x => x.ExamScheduleLocation.ExamSchedule.Course.Certification).ToList();
 
-            Dictionary<Certification, string> result = new Dictionary<Certification, string>();
+            Dictionary<Certification, DateTime> result = new Dictionary<Certification, DateTime>();
 
             foreach (var item in certifications)
             {
@@ -106,7 +107,7 @@ namespace IAICertification.Controllers
                     Yudisium yudisium = examScheduleRegistrationRepository.GetRegistrationDetails(x => x.ExamScheduleRegistration.MemberId == memberId &&
                                x.ExamScheduleLocation.ExamSchedule.Course.CertificationId == item.Id).SelectMany(x => x.Yudisiums)
                                .OrderByDescending(x => x.Date).FirstOrDefault();
-                    result.Add(item, yudisium.Date.ToShortDateString());
+                    result.Add(item, yudisium.Date);
                 }
             }
 
@@ -114,9 +115,12 @@ namespace IAICertification.Controllers
             {
                 IdSertifikasi = x.Key.Id,
                 NamaSertifikasi = x.Key.Name,
-                TanggalLulus = x.Value,
+                TanggalLulus = x.Value.ToShortDateString(),
                 NamaPeserta = member.Name,
-                FotoPeserta = member.Photo
+                FotoPeserta = member.Photo,
+                TanggalLulusText = "Tanggal " + NumberHelper.ToText(x.Value.Day) + 
+                                    " Bulan " + NumberHelper.ToMonth(x.Value.Month) + 
+                                    " Tahun " + NumberHelper.ToText(x.Value.Year)
             }).ToList();
 
             // UPDATE DULU

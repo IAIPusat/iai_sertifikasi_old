@@ -289,6 +289,8 @@ namespace IAICertification.Certificates {
             
             private global::System.Data.DataColumn columnFotoPeserta;
             
+            private global::System.Data.DataColumn columnTanggalLulusText;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public CertificateDataTable() {
@@ -364,6 +366,14 @@ namespace IAICertification.Certificates {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn TanggalLulusTextColumn {
+                get {
+                    return this.columnTanggalLulusText;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -399,14 +409,15 @@ namespace IAICertification.Certificates {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public CertificateRow AddCertificateRow(string IdSertifikasi, string NamaSertifikasi, string TanggalLulus, string NamaPeserta, string FotoPeserta) {
+            public CertificateRow AddCertificateRow(string IdSertifikasi, string NamaSertifikasi, string TanggalLulus, string NamaPeserta, string FotoPeserta, string TanggalLulusText) {
                 CertificateRow rowCertificateRow = ((CertificateRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         IdSertifikasi,
                         NamaSertifikasi,
                         TanggalLulus,
                         NamaPeserta,
-                        FotoPeserta};
+                        FotoPeserta,
+                        TanggalLulusText};
                 rowCertificateRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowCertificateRow);
                 return rowCertificateRow;
@@ -434,6 +445,7 @@ namespace IAICertification.Certificates {
                 this.columnTanggalLulus = base.Columns["TanggalLulus"];
                 this.columnNamaPeserta = base.Columns["NamaPeserta"];
                 this.columnFotoPeserta = base.Columns["FotoPeserta"];
+                this.columnTanggalLulusText = base.Columns["TanggalLulusText"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -449,6 +461,8 @@ namespace IAICertification.Certificates {
                 base.Columns.Add(this.columnNamaPeserta);
                 this.columnFotoPeserta = new global::System.Data.DataColumn("FotoPeserta", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnFotoPeserta);
+                this.columnTanggalLulusText = new global::System.Data.DataColumn("TanggalLulusText", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTanggalLulusText);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -671,6 +685,22 @@ namespace IAICertification.Certificates {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string TanggalLulusText {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.TanggalLulusTextColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TanggalLulusText\' in table \'Certificate\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.TanggalLulusTextColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsIdSertifikasiNull() {
                 return this.IsNull(this.tableCertificate.IdSertifikasiColumn);
             }
@@ -727,6 +757,18 @@ namespace IAICertification.Certificates {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetFotoPesertaNull() {
                 this[this.tableCertificate.FotoPesertaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsTanggalLulusTextNull() {
+                return this.IsNull(this.tableCertificate.TanggalLulusTextColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetTanggalLulusTextNull() {
+                this[this.tableCertificate.TanggalLulusTextColumn] = global::System.Convert.DBNull;
             }
         }
         

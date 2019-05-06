@@ -34,6 +34,10 @@ namespace IAICertification.Controllers
         private EmailRepository emailRepository;
         private MemberWebService memberWebService;
         private PaymentWebService paymentWebService;
+        private CaseDifficultyRepository caseDifficultyRepository;
+        private ExamResultRepository examResultRepository;
+        private ExamScoreRepository examScoreRepository;
+        private YudisiumRepository yudisiumRepository;
 
         public ExamScheduleRegistrationController()
         {
@@ -53,6 +57,10 @@ namespace IAICertification.Controllers
             emailRepository = EmailRepository.GetInstance();
             memberWebService = MemberWebService.GetInstance();
             paymentWebService = PaymentWebService.GetInstance();
+            caseDifficultyRepository = CaseDifficultyRepository.GetInstance();
+            examResultRepository = ExamResultRepository.GetInstance();
+            examScoreRepository = ExamScoreRepository.GetInstance();
+            yudisiumRepository = YudisiumRepository.GetInstance();
         }
 
         [AuthorizeUser(Type = "Member")]
@@ -1102,6 +1110,273 @@ namespace IAICertification.Controllers
             return 0;
         }
 
+        [AuthorizeUser(Type = "Admin")]
+        public int GenerateExamCaseNew(CaseSetting data, List<ExamSchedule> examschedules, int detailId)
+        {
+            List<ExamCase> caseAll = new List<ExamCase>();
+
+            DateTime today = DateTime.Now.Date;
+            DateTime todayTime = DateTime.Now;
+
+            foreach (var item in examschedules)
+            {
+                List<ExamCase> removed = examCaseRepository.Get(x => x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamSchedule.Id == item.Id
+                    && x.ExamScheduleRegistrationDetailId == detailId
+                ).ToList();
+                examCaseRepository.Delete(removed);
+            }
+
+            Random rand = new Random();
+
+            int approve = (int)CaseStatusDesc.Diterima;
+            List<Case> cases = caseRepository.Get(x => x.CaseMakerDetail.CaseMaking.CourseId == data.CourseId
+                                                && x.CaseReviews.Count() > 0
+                                                && x.CaseMakerDetail.CaseMaking.CaseRole.Name.ToLower() == "soal ujian")
+                                            .Where(x => x.CaseReviews.OrderBy(y => y.ReviewDate).LastOrDefault().Status == approve)
+                                            .Where(x => x.EfectiveStartDate.HasValue && x.EfectiveStartDate.Value <= DateTime.Now.Date)
+                                            .Where(x => !x.EfectiveEndDate.HasValue || (x.EfectiveEndDate.HasValue && x.EfectiveEndDate >= DateTime.Now.Date))
+                                            .Where(x => !x.ExpiredDate.HasValue || (x.ExpiredDate.HasValue && x.ExpiredDate >= DateTime.Now.Date))
+                                            .Where(x => x.ExamCases.Select(y => y.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamSchedule).Distinct().Count() < (x.Duration ?? 0))
+                                            .ToList();
+
+            foreach (var i in examschedules.ToList())
+            {
+                foreach (var j in i.ExamScheduleLocations.SelectMany(x => x.ExamScheduleRegistrationDetails).Where(x => x.Id == detailId).ToList())
+                {
+                    List<ExamCase> caseToAdd = new List<ExamCase>();
+                    List<Case> tempCases = new List<Case>(cases);
+
+                    int length = data.CaseSettingDetails.Count();
+                    for(int ki = 0; ki < length; ki++)
+                    {
+                        CaseSettingDetail k = data.CaseSettingDetails.ElementAt(ki);
+                        int caseNeedCount = k.CaseSettingDetailDifficulties.Sum(x => x.CaseCount);
+
+                        for (int m = 0; m < caseNeedCount; m++)
+                        {
+                            List<Case> temp = tempCases
+                                .Where(x => x.CaseMakerDetail.CaseMaking.CaseTypeId == k.CaseTypeId).ToList();
+
+                            int count = temp.Select(x => x.SyllabusSubMaterial.Syllabu).Distinct().Count();
+                            if (count <= 0) return -1;
+
+                            Syllabu syllabus = temp.Select(x => x.SyllabusSubMaterial.Syllabu).Distinct().OrderBy(x => x.Id).ElementAt(m % count);
+
+                            count = temp.Select(x => x.SyllabusSubMaterial).Where(x => x.SyllabusId == syllabus.Id).Distinct().Count();
+                            if (count <= 0) return -1;
+
+                            int syllabus_idx = rand.Next(count);
+                            int subMaterialId = temp.Select(x => x.SyllabusSubMaterial).Where(x => x.SyllabusId == syllabus.Id).Distinct().ElementAt(syllabus_idx).Id;
+
+                            List<Case> specCase = temp.Where(x => x.SyllabusSubMaterialId == subMaterialId).ToList();
+                            if (specCase.Count <= 0) return -1;
+
+                            specCase = specCase
+                                    .Select(x => GetParent(x))
+                                    .Distinct().ToList();
+
+                            List<Case> tempSpecCase = specCase
+                                    .Select(x => new
+                                    {
+                                        Case = x,
+                                        Counts = BundleCount(x),
+                                    })
+                                    .Where(x =>
+                                        x.Counts[0] <= Needs(k, 108, caseToAdd)
+                                        && x.Counts[1] <= Needs(k, 109, caseToAdd)
+                                        && x.Counts[2] <= Needs(k, 110, caseToAdd)
+                                    )
+                                    .Select(x => x.Case).ToList();
+
+                            bool suitable = false;
+                            if (tempSpecCase.Count() > 0) {
+                                specCase = tempSpecCase;
+                                suitable = true;
+                            }
+
+                            int idx = rand.Next(specCase.Count);
+                            Case c = specCase.ElementAt(idx);
+
+                            if (suitable)
+                            {
+                                caseToAdd.AddRange(GetBundle(c, j.Id, todayTime));
+                            }
+                            else
+                            {
+                                List<ExamCase> tempCaseToAdd = caseToAdd
+                                    .Where(x => GetParent(x.Case).Case1 != null && GetParent(x.Case).Case1.Count() > 0)
+                                    .ToList();
+
+                                tempSpecCase = specCase
+                                        .Select(x => new
+                                        {
+                                            Case = x,
+                                            Counts = BundleCount(x),
+                                        })
+                                        .Where(x =>
+                                            x.Counts[0] <= Needs(k, 108, tempCaseToAdd)
+                                            && x.Counts[1] <= Needs(k, 109, tempCaseToAdd)
+                                            && x.Counts[2] <= Needs(k, 110, tempCaseToAdd)
+                                        )
+                                        .Select(x => x.Case).ToList();
+
+                                suitable = false;
+                                if (tempSpecCase.Count() > 0)
+                                {
+                                    specCase = tempSpecCase;
+                                    suitable = true;
+                                }
+
+                                idx = rand.Next(specCase.Count);
+                                c = specCase.ElementAt(idx);
+
+                                if (suitable)
+                                {
+                                    caseToAdd.AddRange(GetBundle(c, j.Id, todayTime));
+
+                                    int easy = Over(k, 108, caseToAdd);
+                                    List<ExamCase> removeCase = caseToAdd
+                                        .Where(x => GetParent(x.Case).Case1 == null || GetParent(x.Case).Case1.Count() <= 0)
+                                        .Where(x => x.Case.CaseDifficultyId == 108)
+                                        .Take(easy)
+                                        .ToList();
+
+                                    foreach (var item in removeCase)
+                                    {
+                                        caseToAdd.Remove(item);
+                                        tempCases.Add(item.Case);
+                                    }
+
+                                    int medium = Over(k, 109, caseToAdd);
+                                    removeCase = caseToAdd
+                                        .Where(x => GetParent(x.Case).Case1 == null || GetParent(x.Case).Case1.Count() <= 0)
+                                        .Where(x => x.Case.CaseDifficultyId == 109)
+                                        .Take(medium)
+                                        .ToList();
+
+                                    foreach (var item in removeCase)
+                                    {
+                                        caseToAdd.Remove(item);
+                                        tempCases.Add(item.Case);
+                                    }
+
+                                    int hard = Over(k, 110, caseToAdd);
+                                    removeCase = caseToAdd
+                                        .Where(x => GetParent(x.Case).Case1 == null || GetParent(x.Case).Case1.Count() <= 0)
+                                        .Where(x => x.Case.CaseDifficultyId == 110)
+                                        .Take(hard)
+                                        .ToList();
+
+                                    foreach (var item in removeCase)
+                                    {
+                                        caseToAdd.Remove(item);
+                                        tempCases.Add(item.Case);
+                                    }
+                                }
+                                else
+                                {
+                                    List<ExamCase> all = GetBundle(c, j.Id, todayTime);
+                                    List<ExamCase> easy = all.Where(x => x.Case.CaseDifficultyId == 108).Take(Needs(k, 108, caseToAdd)).ToList();
+                                    List<ExamCase> medium = all.Where(x => x.Case.CaseDifficultyId == 109).Take(Needs(k, 109, caseToAdd)).ToList();
+                                    List<ExamCase> hard = all.Where(x => x.Case.CaseDifficultyId == 110).Take(Needs(k, 110, caseToAdd)).ToList();
+
+                                    caseToAdd.AddRange(easy);
+                                    caseToAdd.AddRange(medium);
+                                    caseToAdd.AddRange(hard);
+                                }
+                            }
+
+                            m = caseToAdd.Where(x => x.Case.CaseMakerDetail.CaseMaking.CaseTypeId == k.CaseTypeId).Count();
+
+                            foreach (var item in caseToAdd)
+                            {
+                                Case cRemove = tempCases.Where(x => x.Id == item.CaseId).FirstOrDefault();
+                                if (cRemove != null)
+                                    tempCases.Remove(cRemove);
+                            }
+                        }
+                    }
+                    caseAll.AddRange(caseToAdd);
+                }
+            }
+
+            todayTime = DateTime.Now;
+            foreach (var item in caseAll)
+            {
+                item.GeneratedAt = todayTime;
+            }
+
+            examCaseRepository.Add(caseAll);
+
+            return 0;
+        }
+
+        [AuthorizeUser(Type = "Admin")]
+        private int Over(CaseSettingDetail detail, int difficultyId, List<ExamCase> caseToAdd)
+        {
+            CaseSettingDetailDifficulty temp = detail.CaseSettingDetailDifficulties.Where(y => y.CaseDifficultyId == difficultyId).FirstOrDefault();
+            int needs = temp == null ? 0 : temp.CaseCount;
+            int exists = caseToAdd.Where(x => x.Case.CaseDifficultyId == difficultyId).Count();
+
+            return exists - needs < 0 ? 0 : exists - needs;
+        }
+
+        [AuthorizeUser(Type = "Admin")]
+        private int Needs(CaseSettingDetail detail, int difficultyId, List<ExamCase> caseToAdd)
+        {
+            CaseSettingDetailDifficulty temp = detail.CaseSettingDetailDifficulties.Where(y => y.CaseDifficultyId == difficultyId).FirstOrDefault();
+            int needs = temp == null ? 0 : temp.CaseCount;
+            int exists = caseToAdd.Where(x => x.Case.CaseDifficultyId == difficultyId).Count();
+
+            return needs - exists < 0 ? 0 : needs - exists;
+        }
+
+        [AuthorizeUser(Type = "Admin")]
+        private List<ExamCase> GetBundle(Case c, int regisDetailId, DateTime todayTime)
+        {
+            List<ExamCase> temp = new List<ExamCase>();
+            temp.Add(new ExamCase
+            {
+                CaseId = c.Id,
+                ExamScheduleRegistrationDetailId = regisDetailId,
+                GeneratedAt = todayTime
+            });
+
+            foreach (var item in c.Case1)
+            {
+                temp.AddRange(GetBundle(item, regisDetailId, todayTime));
+            }
+
+            return temp;
+        }
+
+        [AuthorizeUser(Type = "Admin")]
+        private Case GetParent(Case c)
+        {
+            if (c.Case2 == null)
+                return c;
+
+            return GetParent(c.Case2);
+        }
+
+        [AuthorizeUser(Type = "Admin")]
+        private int[] BundleCount(Case cas)
+        {
+            int[] count = new int[] { 0, 0, 0 };
+            count[cas.CaseDifficultyId - 108] += 1;
+
+            foreach (var c in cas.Case1)
+            {
+                int[] result = BundleCount(c);
+                for (int i = 0; i < 3; i++)
+                {
+                    count[i] += result[i];
+                }
+            }
+
+            return count;
+        }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         [AuthorizeUser(Type = "Admin")]
@@ -1119,9 +1394,13 @@ namespace IAICertification.Controllers
                 if (detail.Count() != 3 || detail[0] == null || detail[1] == null || detail[2] == null
                     || detail[0].Trim() == "" || detail[1].Trim() == "" || detail[2].Trim() == "")
                 {
-                    response += member + " --- " + "Terdapat kesalahan format data yang dimasukan</br>";
-                    responseOri += member + "\n";
-                    continue;
+                    if (detail.Count() != 5 || detail[0] == null || detail[1] == null || detail[2] == null || detail[3] == null || detail[4] == null
+                    || detail[0].Trim() == "" || detail[1].Trim() == "" || detail[2].Trim() == "" || detail[3].Trim() == "" || detail[4].Trim() == "")
+                    {
+                        response += member + " --- " + "Terdapat kesalahan format data yang dimasukan</br>";
+                        responseOri += member + "\n";
+                        continue;
+                    }
                 }
 
                 string memberId = detail[0].Trim();
@@ -1173,27 +1452,108 @@ namespace IAICertification.Controllers
                 {
                     response += member + " --- " + "Jadwal ujian yang dipilih berbenturan</br>";
                     responseOri += member + "\n";
+                    continue;
                 }
                 else if (result == 2)
                 {
                     response += member + " --- " + "Jadwal ujian yang diregister memiliki subjek ujian yang sama</br>";
                     responseOri += member + "\n";
+                    continue;
                 }
                 else if (result == 3)
                 {
                     response += member + " --- " + "Jadwal ujian yang diregister lebih dari 1 untuk subjek ujian yang sama</br>";
                     responseOri += member + "\n";
+                    continue;
                 }
                 else if (result == 4)
                 {
                     response += member + " --- " + "Tidak bisa mendaftarkan korektor sebagai peserta</br>";
                     responseOri += member + "\n";
+                    continue;
                 }
                 else if (result == 5)
                 {
                     response += member + " --- " + "Tidak bisa mendaftarkan pengawas sebagai peserta</br>";
                     responseOri += member + "\n";
+                    continue;
                 }
+
+                if (detail.Count() != 5) continue;
+
+                int realScore = 0;
+                if (!Int32.TryParse(detail[3].Trim(), out realScore))
+                {
+                    response += member + " --- " + "Terdapat kesalahan format data yang dimasukan</br>";
+                    responseOri += member + "\n";
+                    continue;
+                }
+                else if (realScore < 0 || realScore > 100)
+                {
+                    response += member + " --- " + "Terdapat kesalahan format data yang dimasukan</br>";
+                    responseOri += member + "\n";
+                    continue;
+                }
+
+                int isPass = 0;
+                if (!Int32.TryParse(detail[4].Trim(), out isPass))
+                {
+                    response += member + " --- " + "Terdapat kesalahan format data yang dimasukan</br>";
+                    responseOri += member + "\n";
+                    continue;
+                }
+                else if (isPass != 1 && isPass != 0)
+                {
+                    response += member + " --- " + "Terdapat kesalahan format data yang dimasukan</br>";
+                    responseOri += member + "\n";
+                    continue;
+                }
+
+                ExamScheduleRegistrationDetail examScheduleRegistrationDetail = examScheduleRegistrationRepository
+                    .GetRegistrationDetails(x => x.ExamScheduleRegistration.MemberId == detail[0]
+                        && x.ExamScheduleRegistration.MembershipTypeId == certificationMembershipType.MembershipTypeId
+                        && x.ExamScheduleLocationId == locationId
+                    ).FirstOrDefault();
+
+                ExamScheduleVerification examScheduleVerification = new ExamScheduleVerification
+                {
+                    Approved = 1,
+                    Date = DateTime.Now,
+                    Description = "Register By Admin",
+                    UserId = 21,
+                };
+                examScheduleVerification.ExamScheduleRegistrationDetails.Add(examScheduleRegistrationDetail);
+                examScheduleRegistrationRepository.AddVerification(examScheduleVerification);
+
+                ExamResultVerification examResultVerification = new ExamResultVerification
+                {
+                    Approved = 1,
+                    Date = DateTime.Now,
+                    UserId = 21,
+                };
+                examResultVerification.ExamResultVerificationDetails.Add(new ExamResultVerificationDetail
+                {
+                    ExamScheduleRegistrationDetailId = examScheduleRegistrationDetail.Id
+                });
+                examScoreRepository.AddVerification(examResultVerification);
+
+                Yudisium yudisium = new Yudisium
+                {
+                    Approved = 1,
+                    Date = DateTime.Now,
+                    UserId = 21,
+                };
+                yudisium.ExamScheduleRegistrationDetails.Add(examScheduleRegistrationDetail);
+                yudisiumRepository.Add(yudisium);
+
+                ExamResult examResult = new ExamResult
+                {
+                    ExamScheduleRegistrationDetailId = examScheduleRegistrationDetail.Id,
+                    IsPass = isPass,
+                    TotalScore = realScore,
+                    TransferDate = DateTime.Now,
+                };
+                examResultRepository.Add(examResult);
             }
 
             return ResponseJson("success", JsonSerialize(new

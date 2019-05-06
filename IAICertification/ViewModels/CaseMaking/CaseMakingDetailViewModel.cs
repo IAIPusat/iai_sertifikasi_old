@@ -50,5 +50,17 @@ namespace IAICertification.ViewModels.CaseMaking
                 return "-";
             }
         }
+
+        public DateTime? GetEndRevisionDate(Models.Case c)
+        {
+            if (c.CaseReviews.Count() <= 0)
+                return null;
+
+            DateTime end = c.CaseReviews.OrderByDescending(x => x.ReviewDate).FirstOrDefault().ReviewDate.AddDays(14);
+
+            if (c.CaseMakerDetail.EndDate < end)
+                return c.CaseMakerDetail.EndDate;
+            return end;
+        }
     }
 }

@@ -12,7 +12,7 @@
   <xs:element name="DataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="DataSet" msprop:Generator_UserDSName="DataSet">
     <xs:complexType>
       <xs:choice minOccurs="0" maxOccurs="unbounded">
-        <xs:element name="Certificate" msprop:Generator_TableClassName="CertificateDataTable" msprop:Generator_TableVarName="tableCertificate" msprop:Generator_TablePropName="Certificate" msprop:Generator_RowDeletingName="CertificateRowDeleting" msprop:Generator_RowChangingName="CertificateRowChanging" msprop:Generator_RowEvHandlerName="CertificateRowChangeEventHandler" msprop:Generator_RowDeletedName="CertificateRowDeleted" msprop:Generator_UserTableName="Certificate" msprop:Generator_RowChangedName="CertificateRowChanged" msprop:Generator_RowEvArgName="CertificateRowChangeEvent" msprop:Generator_RowClassName="CertificateRow">
+        <xs:element name="Certificate" msprop:Generator_TableClassName="CertificateDataTable" msprop:Generator_TableVarName="tableCertificate" msprop:Generator_RowChangedName="CertificateRowChanged" msprop:Generator_TablePropName="Certificate" msprop:Generator_RowDeletingName="CertificateRowDeleting" msprop:Generator_RowChangingName="CertificateRowChanging" msprop:Generator_RowEvHandlerName="CertificateRowChangeEventHandler" msprop:Generator_RowDeletedName="CertificateRowDeleted" msprop:Generator_RowClassName="CertificateRow" msprop:Generator_UserTableName="Certificate" msprop:Generator_RowEvArgName="CertificateRowChangeEvent">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="IdSertifikasi" msprop:Generator_ColumnVarNameInTable="columnIdSertifikasi" msprop:Generator_ColumnPropNameInRow="IdSertifikasi" msprop:Generator_ColumnPropNameInTable="IdSertifikasiColumn" msprop:Generator_UserColumnName="IdSertifikasi" type="xs:string" minOccurs="0" />
@@ -20,6 +20,7 @@
               <xs:element name="TanggalLulus" msprop:Generator_ColumnVarNameInTable="columnTanggalLulus" msprop:Generator_ColumnPropNameInRow="TanggalLulus" msprop:Generator_ColumnPropNameInTable="TanggalLulusColumn" msprop:Generator_UserColumnName="TanggalLulus" type="xs:string" minOccurs="0" />
               <xs:element name="NamaPeserta" msprop:Generator_ColumnVarNameInTable="columnNamaPeserta" msprop:Generator_ColumnPropNameInRow="NamaPeserta" msprop:Generator_ColumnPropNameInTable="NamaPesertaColumn" msprop:Generator_UserColumnName="NamaPeserta" type="xs:string" minOccurs="0" />
               <xs:element name="FotoPeserta" msprop:Generator_ColumnVarNameInTable="columnFotoPeserta" msprop:Generator_ColumnPropNameInRow="FotoPeserta" msprop:Generator_ColumnPropNameInTable="FotoPesertaColumn" msprop:Generator_UserColumnName="FotoPeserta" type="xs:string" minOccurs="0" />
+              <xs:element name="TanggalLulusText" msprop:Generator_ColumnVarNameInTable="columnTanggalLulusText" msprop:Generator_ColumnPropNameInRow="TanggalLulusText" msprop:Generator_ColumnPropNameInTable="TanggalLulusTextColumn" msprop:Generator_UserColumnName="TanggalLulusText" type="xs:string" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
