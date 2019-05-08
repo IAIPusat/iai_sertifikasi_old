@@ -443,7 +443,7 @@ namespace IAICertification.Controllers
             if (caseSetting == null)
                 return ResponseJson("error", "Soal belum diatur");
 
-            int error = GenerateExamCase(caseSetting, examschedules);
+            int error = GenerateExamCaseNew(caseSetting, examschedules);
 
             if (error < 0)
                 return ResponseJson("error", "Soal tidak mencukupi");
@@ -634,7 +634,7 @@ namespace IAICertification.Controllers
         }
 
         [AuthorizeUser(Type = "Admin")]
-        public int GenerateExamCaseNew(CaseSetting data, List<ExamSchedule> examschedules, int detailId)
+        public int GenerateExamCaseNew(CaseSetting data, List<ExamSchedule> examschedules)
         {
             List<ExamCase> caseAll = new List<ExamCase>();
 
@@ -643,9 +643,7 @@ namespace IAICertification.Controllers
 
             foreach (var item in examschedules)
             {
-                List<ExamCase> removed = examCaseRepository.Get(x => x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamSchedule.Id == item.Id
-                    && x.ExamScheduleRegistrationDetailId == detailId
-                ).ToList();
+                List<ExamCase> removed = examCaseRepository.Get(x => x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamSchedule.Id == item.Id).ToList();
                 examCaseRepository.Delete(removed);
             }
 
@@ -664,7 +662,7 @@ namespace IAICertification.Controllers
 
             foreach (var i in examschedules.ToList())
             {
-                foreach (var j in i.ExamScheduleLocations.SelectMany(x => x.ExamScheduleRegistrationDetails).Where(x => x.Id == detailId).ToList())
+                foreach (var j in i.ExamScheduleLocations.SelectMany(x => x.ExamScheduleRegistrationDetails).ToList())
                 {
                     List<ExamCase> caseToAdd = new List<ExamCase>();
                     List<Case> tempCases = new List<Case>(cases);
@@ -728,7 +726,14 @@ namespace IAICertification.Controllers
                             else
                             {
                                 List<ExamCase> tempCaseToAdd = caseToAdd
+                                    .Select(x => new
+                                    {
+                                        ExamCase = x,
+                                        Case = caseRepository.Find(x.CaseId)
+                                    })
+                                    .Where(x => x.Case.CaseMakerDetail.CaseMaking.CaseTypeId == k.CaseTypeId)
                                     .Where(x => GetParent(x.Case).Case1 != null && GetParent(x.Case).Case1.Count() > 0)
+                                    .Select(x => x.ExamCase)
                                     .ToList();
 
                                 tempSpecCase = specCase
@@ -760,41 +765,62 @@ namespace IAICertification.Controllers
 
                                     int easy = Over(k, 108, caseToAdd);
                                     List<ExamCase> removeCase = caseToAdd
+                                        .Select(x => new
+                                        {
+                                            ExamCase = x,
+                                            Case = caseRepository.Find(x.CaseId)
+                                        })
+                                        .Where(x => x.Case.CaseMakerDetail.CaseMaking.CaseTypeId == k.CaseTypeId)
                                         .Where(x => GetParent(x.Case).Case1 == null || GetParent(x.Case).Case1.Count() <= 0)
                                         .Where(x => x.Case.CaseDifficultyId == 108)
+                                        .Select(x => x.ExamCase)
                                         .Take(easy)
                                         .ToList();
 
                                     foreach (var item in removeCase)
                                     {
                                         caseToAdd.Remove(item);
-                                        tempCases.Add(item.Case);
+                                        tempCases.Add(caseRepository.Find(item.CaseId));
                                     }
 
                                     int medium = Over(k, 109, caseToAdd);
                                     removeCase = caseToAdd
+                                        .Select(x => new
+                                        {
+                                            ExamCase = x,
+                                            Case = caseRepository.Find(x.CaseId)
+                                        })
+                                        .Where(x => x.Case.CaseMakerDetail.CaseMaking.CaseTypeId == k.CaseTypeId)
                                         .Where(x => GetParent(x.Case).Case1 == null || GetParent(x.Case).Case1.Count() <= 0)
                                         .Where(x => x.Case.CaseDifficultyId == 109)
+                                        .Select(x => x.ExamCase)
                                         .Take(medium)
                                         .ToList();
 
                                     foreach (var item in removeCase)
                                     {
                                         caseToAdd.Remove(item);
-                                        tempCases.Add(item.Case);
+                                        tempCases.Add(caseRepository.Find(item.CaseId));
                                     }
 
                                     int hard = Over(k, 110, caseToAdd);
                                     removeCase = caseToAdd
+                                        .Select(x => new
+                                        {
+                                            ExamCase = x,
+                                            Case = caseRepository.Find(x.CaseId)
+                                        })
+                                        .Where(x => x.Case.CaseMakerDetail.CaseMaking.CaseTypeId == k.CaseTypeId)
                                         .Where(x => GetParent(x.Case).Case1 == null || GetParent(x.Case).Case1.Count() <= 0)
                                         .Where(x => x.Case.CaseDifficultyId == 110)
+                                        .Select(x => x.ExamCase)
                                         .Take(hard)
                                         .ToList();
 
                                     foreach (var item in removeCase)
                                     {
                                         caseToAdd.Remove(item);
-                                        tempCases.Add(item.Case);
+                                        tempCases.Add(caseRepository.Find(item.CaseId));
                                     }
                                 }
                                 else
@@ -810,7 +836,8 @@ namespace IAICertification.Controllers
                                 }
                             }
 
-                            m = caseToAdd.Where(x => x.Case.CaseMakerDetail.CaseMaking.CaseTypeId == k.CaseTypeId).Count();
+                            m = caseToAdd.Where(x => caseRepository.Find(x.CaseId).CaseMakerDetail.CaseMaking.CaseTypeId == k.CaseTypeId).Count();
+                            m--;
 
                             foreach (var item in caseToAdd)
                             {
@@ -840,7 +867,10 @@ namespace IAICertification.Controllers
         {
             CaseSettingDetailDifficulty temp = detail.CaseSettingDetailDifficulties.Where(y => y.CaseDifficultyId == difficultyId).FirstOrDefault();
             int needs = temp == null ? 0 : temp.CaseCount;
-            int exists = caseToAdd.Where(x => x.Case.CaseDifficultyId == difficultyId).Count();
+            int exists = caseToAdd
+                .Select(x => caseRepository.Find(x.CaseId))
+                .Where(x => x.CaseDifficultyId == difficultyId 
+                && x.CaseMakerDetail.CaseMaking.CaseTypeId == detail.CaseTypeId).Count();
 
             return exists - needs < 0 ? 0 : exists - needs;
         }
@@ -850,7 +880,10 @@ namespace IAICertification.Controllers
         {
             CaseSettingDetailDifficulty temp = detail.CaseSettingDetailDifficulties.Where(y => y.CaseDifficultyId == difficultyId).FirstOrDefault();
             int needs = temp == null ? 0 : temp.CaseCount;
-            int exists = caseToAdd.Where(x => x.Case.CaseDifficultyId == difficultyId).Count();
+            int exists = caseToAdd
+                .Select(x => caseRepository.Find(x.CaseId))
+                .Where(x => x.CaseDifficultyId == difficultyId
+                && x.CaseMakerDetail.CaseMaking.CaseTypeId == detail.CaseTypeId).Count();
 
             return needs - exists < 0 ? 0 : needs - exists;
         }
