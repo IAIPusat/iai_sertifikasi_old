@@ -68,10 +68,10 @@
                                 <td>@i</td>
                                 <td>@item.CreatedDate.ToShortDateString()</td>
                                 <td>@Model.GetStatus(item.Id)</td>
-                                <td>@(item.CaseReviews.Count() <= 0 ? "-" : item.CaseReviews.OrderByDescending(x => x.ReviewDate).FirstOrDefault().ReviewDate.AddDays(14).ToShortDateString())</td>
+                                <td>@(!Model.GetEndRevisionDate(item).HasValue ? "-" : Model.GetEndRevisionDate(item).Value.ToShortDateString())</td>
                                 <td>
                                     <a data="@item.Id" class="btn btn-primary btn-see">Lihat</a>
-                                    @if (item.CaseReviews.Count() <= 0 || (item.CaseStatus() != Enums.CaseStatusDesc.Diterima.ToString() && item.CaseReviews.Count() > 0 && item.CaseReviews.LastOrDefault().ReviewDate.Date.AddDays(14) >= DateTime.Now.Date))
+                                    @if (item.CaseReviews.Count() <= 0 || (item.CaseStatus() != Enums.CaseStatusDesc.Diterima.ToString() && Model.GetEndRevisionDate(item).Value >= DateTime.Now.Date))
                         {
                             <a href="@Url.Action("Revision", "Case")?id=@item.Id" class="btn btn-default">Ubah</a>
             }

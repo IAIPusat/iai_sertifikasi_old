@@ -25,14 +25,14 @@
                 <ul class="nav nav-tabs">
                     @for (int i = 0; i < Model.ExamSchedule.ExamScheduleLocations.Count(); i++)
                     {
-                        <li class="@(i == 0 ? "active" : "")"><a to="@Model.ExamSchedule.ExamScheduleLocations.ElementAt(i).LocationId">@Model.ExamSchedule.ExamScheduleLocations.ElementAt(i).Location.Name</a></li>
+                        <li class="@(i == 0 ? "active" : "")"><a to="@Model.ExamSchedule.ExamScheduleLocations.ElementAt(i).Id">@Model.ExamSchedule.ExamScheduleLocations.ElementAt(i).Location.Name</a></li>
                     }
                 </ul>
                 <hr />
                 <div id="panels">
                     @foreach (var item in Model.ExamSchedule.ExamScheduleLocations)
                     {
-                        <div name="@item.LocationId" class="u-panel @(item.Id == Model.ExamSchedule.ExamScheduleLocations.First().Id ? "" : "hidden")">
+                        <div name="@item.Id" class="u-panel @(item.Id == Model.ExamSchedule.ExamScheduleLocations.First().Id ? "" : "hidden")">
                             <div class="form-group">
                                 <button type="button" class="btn btn-primary btn-view-register">Register Peserta</button>
                             </div>
@@ -44,12 +44,18 @@
                                     </div>
                                     <div class="form-group">
                                         [email_iai],[jenis_kepesertaan],[buat_pembayaran]
+                                        <br />
+                                        [email_iai],[jenis_kepesertaan],[buat_pembayaran],[nilai],[status_kelulusan]
                                         <br>
                                         Contoh:
                                         <br>
                                         test1@akuntanindonesia.or.id,Umum,1
                                         <br>
                                         test2@akuntanindonesia.or.id,Beasiswa,0
+                                        <br>
+                                        test3@akuntanindonesia.or.id,Umum,0,70,1
+                                        <br>
+                                        test4@akuntanindonesia.or.id,Beasiswa,0,10,0
                                     </div>
                                     <div class="form-group">
                                         <button type="button" class="btn btn-primary" name="btn-submit-register">Register</button>

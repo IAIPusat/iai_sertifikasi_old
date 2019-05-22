@@ -279,17 +279,67 @@ namespace IAICertification.Certificates {
         [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
         public partial class CertificateDataTable : global::System.Data.TypedTableBase<CertificateRow> {
             
-            private global::System.Data.DataColumn columnIdSertifikasi;
+            private global::System.Data.DataColumn columnKodeSertifikasi;
             
             private global::System.Data.DataColumn columnNamaSertifikasi;
             
-            private global::System.Data.DataColumn columnTanggalLulus;
+            private global::System.Data.DataColumn columnLogoSertifikasi;
+            
+            private global::System.Data.DataColumn columnMasaBerlakuSertifikasi;
+            
+            private global::System.Data.DataColumn columnDeskripsiSertifikasi;
+            
+            private global::System.Data.DataColumn columnJumlahSubjekUjianSertifikasi;
             
             private global::System.Data.DataColumn columnNamaPeserta;
             
             private global::System.Data.DataColumn columnFotoPeserta;
             
-            private global::System.Data.DataColumn columnTanggalLulusText;
+            private global::System.Data.DataColumn columnEmailPeserta;
+            
+            private global::System.Data.DataColumn columnEmailIAIPeserta;
+            
+            private global::System.Data.DataColumn columnJenisKelaminPeserta;
+            
+            private global::System.Data.DataColumn columnTempatLahirPeserta;
+            
+            private global::System.Data.DataColumn columnTanggalLahirPeserta;
+            
+            private global::System.Data.DataColumn columnTanggalLahirPesertaTextIndo;
+            
+            private global::System.Data.DataColumn columnTanggalLahirPesertaTextEng;
+            
+            private global::System.Data.DataColumn columnBulanLahirPeserta;
+            
+            private global::System.Data.DataColumn columnBulanLahirPesertaTextIndo;
+            
+            private global::System.Data.DataColumn columnBulanLahirPesertaTextEng;
+            
+            private global::System.Data.DataColumn columnTahunLahirPeserta;
+            
+            private global::System.Data.DataColumn columnTahunLahirPesertaTextIndo;
+            
+            private global::System.Data.DataColumn columnTahunLahirPesertaTextEng;
+            
+            private global::System.Data.DataColumn columnNoKTPPeserta;
+            
+            private global::System.Data.DataColumn columnTanggalLulus;
+            
+            private global::System.Data.DataColumn columnTanggalLulusTextIndo;
+            
+            private global::System.Data.DataColumn columnTanggalLulusTextEng;
+            
+            private global::System.Data.DataColumn columnBulanLulus;
+            
+            private global::System.Data.DataColumn columnBulanLulusTextIndo;
+            
+            private global::System.Data.DataColumn columnBulanLulusTextEng;
+            
+            private global::System.Data.DataColumn columnTahunLulus;
+            
+            private global::System.Data.DataColumn columnTahunLulusTextIndo;
+            
+            private global::System.Data.DataColumn columnTahunLulusTextEng;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
@@ -326,9 +376,9 @@ namespace IAICertification.Certificates {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn IdSertifikasiColumn {
+            public global::System.Data.DataColumn KodeSertifikasiColumn {
                 get {
-                    return this.columnIdSertifikasi;
+                    return this.columnKodeSertifikasi;
                 }
             }
             
@@ -342,9 +392,33 @@ namespace IAICertification.Certificates {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn TanggalLulusColumn {
+            public global::System.Data.DataColumn LogoSertifikasiColumn {
                 get {
-                    return this.columnTanggalLulus;
+                    return this.columnLogoSertifikasi;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn MasaBerlakuSertifikasiColumn {
+                get {
+                    return this.columnMasaBerlakuSertifikasi;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn DeskripsiSertifikasiColumn {
+                get {
+                    return this.columnDeskripsiSertifikasi;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn JumlahSubjekUjianSertifikasiColumn {
+                get {
+                    return this.columnJumlahSubjekUjianSertifikasi;
                 }
             }
             
@@ -366,9 +440,185 @@ namespace IAICertification.Certificates {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn TanggalLulusTextColumn {
+            public global::System.Data.DataColumn EmailPesertaColumn {
                 get {
-                    return this.columnTanggalLulusText;
+                    return this.columnEmailPeserta;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn EmailIAIPesertaColumn {
+                get {
+                    return this.columnEmailIAIPeserta;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn JenisKelaminPesertaColumn {
+                get {
+                    return this.columnJenisKelaminPeserta;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn TempatLahirPesertaColumn {
+                get {
+                    return this.columnTempatLahirPeserta;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn TanggalLahirPesertaColumn {
+                get {
+                    return this.columnTanggalLahirPeserta;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn TanggalLahirPesertaTextIndoColumn {
+                get {
+                    return this.columnTanggalLahirPesertaTextIndo;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn TanggalLahirPesertaTextEngColumn {
+                get {
+                    return this.columnTanggalLahirPesertaTextEng;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn BulanLahirPesertaColumn {
+                get {
+                    return this.columnBulanLahirPeserta;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn BulanLahirPesertaTextIndoColumn {
+                get {
+                    return this.columnBulanLahirPesertaTextIndo;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn BulanLahirPesertaTextEngColumn {
+                get {
+                    return this.columnBulanLahirPesertaTextEng;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn TahunLahirPesertaColumn {
+                get {
+                    return this.columnTahunLahirPeserta;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn TahunLahirPesertaTextIndoColumn {
+                get {
+                    return this.columnTahunLahirPesertaTextIndo;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn TahunLahirPesertaTextEngColumn {
+                get {
+                    return this.columnTahunLahirPesertaTextEng;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn NoKTPPesertaColumn {
+                get {
+                    return this.columnNoKTPPeserta;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn TanggalLulusColumn {
+                get {
+                    return this.columnTanggalLulus;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn TanggalLulusTextIndoColumn {
+                get {
+                    return this.columnTanggalLulusTextIndo;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn TanggalLulusTextEngColumn {
+                get {
+                    return this.columnTanggalLulusTextEng;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn BulanLulusColumn {
+                get {
+                    return this.columnBulanLulus;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn BulanLulusTextIndoColumn {
+                get {
+                    return this.columnBulanLulusTextIndo;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn BulanLulusTextEngColumn {
+                get {
+                    return this.columnBulanLulusTextEng;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn TahunLulusColumn {
+                get {
+                    return this.columnTahunLulus;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn TahunLulusTextIndoColumn {
+                get {
+                    return this.columnTahunLulusTextIndo;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn TahunLulusTextEngColumn {
+                get {
+                    return this.columnTahunLulusTextEng;
                 }
             }
             
@@ -409,15 +659,71 @@ namespace IAICertification.Certificates {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public CertificateRow AddCertificateRow(string IdSertifikasi, string NamaSertifikasi, string TanggalLulus, string NamaPeserta, string FotoPeserta, string TanggalLulusText) {
+            public CertificateRow AddCertificateRow(
+                        string KodeSertifikasi, 
+                        string NamaSertifikasi, 
+                        string LogoSertifikasi, 
+                        string MasaBerlakuSertifikasi, 
+                        string DeskripsiSertifikasi, 
+                        string JumlahSubjekUjianSertifikasi, 
+                        string NamaPeserta, 
+                        string FotoPeserta, 
+                        string EmailPeserta, 
+                        string EmailIAIPeserta, 
+                        string JenisKelaminPeserta, 
+                        string TempatLahirPeserta, 
+                        string TanggalLahirPeserta, 
+                        string TanggalLahirPesertaTextIndo, 
+                        string TanggalLahirPesertaTextEng, 
+                        string BulanLahirPeserta, 
+                        string BulanLahirPesertaTextIndo, 
+                        string BulanLahirPesertaTextEng, 
+                        string TahunLahirPeserta, 
+                        string TahunLahirPesertaTextIndo, 
+                        string TahunLahirPesertaTextEng, 
+                        string NoKTPPeserta, 
+                        string TanggalLulus, 
+                        string TanggalLulusTextIndo, 
+                        string TanggalLulusTextEng, 
+                        string BulanLulus, 
+                        string BulanLulusTextIndo, 
+                        string BulanLulusTextEng, 
+                        string TahunLulus, 
+                        string TahunLulusTextIndo, 
+                        string TahunLulusTextEng) {
                 CertificateRow rowCertificateRow = ((CertificateRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
-                        IdSertifikasi,
+                        KodeSertifikasi,
                         NamaSertifikasi,
-                        TanggalLulus,
+                        LogoSertifikasi,
+                        MasaBerlakuSertifikasi,
+                        DeskripsiSertifikasi,
+                        JumlahSubjekUjianSertifikasi,
                         NamaPeserta,
                         FotoPeserta,
-                        TanggalLulusText};
+                        EmailPeserta,
+                        EmailIAIPeserta,
+                        JenisKelaminPeserta,
+                        TempatLahirPeserta,
+                        TanggalLahirPeserta,
+                        TanggalLahirPesertaTextIndo,
+                        TanggalLahirPesertaTextEng,
+                        BulanLahirPeserta,
+                        BulanLahirPesertaTextIndo,
+                        BulanLahirPesertaTextEng,
+                        TahunLahirPeserta,
+                        TahunLahirPesertaTextIndo,
+                        TahunLahirPesertaTextEng,
+                        NoKTPPeserta,
+                        TanggalLulus,
+                        TanggalLulusTextIndo,
+                        TanggalLulusTextEng,
+                        BulanLulus,
+                        BulanLulusTextIndo,
+                        BulanLulusTextEng,
+                        TahunLulus,
+                        TahunLulusTextIndo,
+                        TahunLulusTextEng};
                 rowCertificateRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowCertificateRow);
                 return rowCertificateRow;
@@ -440,29 +746,105 @@ namespace IAICertification.Certificates {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             internal void InitVars() {
-                this.columnIdSertifikasi = base.Columns["IdSertifikasi"];
+                this.columnKodeSertifikasi = base.Columns["KodeSertifikasi"];
                 this.columnNamaSertifikasi = base.Columns["NamaSertifikasi"];
-                this.columnTanggalLulus = base.Columns["TanggalLulus"];
+                this.columnLogoSertifikasi = base.Columns["LogoSertifikasi"];
+                this.columnMasaBerlakuSertifikasi = base.Columns["MasaBerlakuSertifikasi"];
+                this.columnDeskripsiSertifikasi = base.Columns["DeskripsiSertifikasi"];
+                this.columnJumlahSubjekUjianSertifikasi = base.Columns["JumlahSubjekUjianSertifikasi"];
                 this.columnNamaPeserta = base.Columns["NamaPeserta"];
                 this.columnFotoPeserta = base.Columns["FotoPeserta"];
-                this.columnTanggalLulusText = base.Columns["TanggalLulusText"];
+                this.columnEmailPeserta = base.Columns["EmailPeserta"];
+                this.columnEmailIAIPeserta = base.Columns["EmailIAIPeserta"];
+                this.columnJenisKelaminPeserta = base.Columns["JenisKelaminPeserta"];
+                this.columnTempatLahirPeserta = base.Columns["TempatLahirPeserta"];
+                this.columnTanggalLahirPeserta = base.Columns["TanggalLahirPeserta"];
+                this.columnTanggalLahirPesertaTextIndo = base.Columns["TanggalLahirPesertaTextIndo"];
+                this.columnTanggalLahirPesertaTextEng = base.Columns["TanggalLahirPesertaTextEng"];
+                this.columnBulanLahirPeserta = base.Columns["BulanLahirPeserta"];
+                this.columnBulanLahirPesertaTextIndo = base.Columns["BulanLahirPesertaTextIndo"];
+                this.columnBulanLahirPesertaTextEng = base.Columns["BulanLahirPesertaTextEng"];
+                this.columnTahunLahirPeserta = base.Columns["TahunLahirPeserta"];
+                this.columnTahunLahirPesertaTextIndo = base.Columns["TahunLahirPesertaTextIndo"];
+                this.columnTahunLahirPesertaTextEng = base.Columns["TahunLahirPesertaTextEng"];
+                this.columnNoKTPPeserta = base.Columns["NoKTPPeserta"];
+                this.columnTanggalLulus = base.Columns["TanggalLulus"];
+                this.columnTanggalLulusTextIndo = base.Columns["TanggalLulusTextIndo"];
+                this.columnTanggalLulusTextEng = base.Columns["TanggalLulusTextEng"];
+                this.columnBulanLulus = base.Columns["BulanLulus"];
+                this.columnBulanLulusTextIndo = base.Columns["BulanLulusTextIndo"];
+                this.columnBulanLulusTextEng = base.Columns["BulanLulusTextEng"];
+                this.columnTahunLulus = base.Columns["TahunLulus"];
+                this.columnTahunLulusTextIndo = base.Columns["TahunLulusTextIndo"];
+                this.columnTahunLulusTextEng = base.Columns["TahunLulusTextEng"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             private void InitClass() {
-                this.columnIdSertifikasi = new global::System.Data.DataColumn("IdSertifikasi", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnIdSertifikasi);
+                this.columnKodeSertifikasi = new global::System.Data.DataColumn("KodeSertifikasi", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnKodeSertifikasi);
                 this.columnNamaSertifikasi = new global::System.Data.DataColumn("NamaSertifikasi", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnNamaSertifikasi);
-                this.columnTanggalLulus = new global::System.Data.DataColumn("TanggalLulus", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnTanggalLulus);
+                this.columnLogoSertifikasi = new global::System.Data.DataColumn("LogoSertifikasi", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnLogoSertifikasi);
+                this.columnMasaBerlakuSertifikasi = new global::System.Data.DataColumn("MasaBerlakuSertifikasi", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnMasaBerlakuSertifikasi);
+                this.columnDeskripsiSertifikasi = new global::System.Data.DataColumn("DeskripsiSertifikasi", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDeskripsiSertifikasi);
+                this.columnJumlahSubjekUjianSertifikasi = new global::System.Data.DataColumn("JumlahSubjekUjianSertifikasi", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnJumlahSubjekUjianSertifikasi);
                 this.columnNamaPeserta = new global::System.Data.DataColumn("NamaPeserta", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnNamaPeserta);
                 this.columnFotoPeserta = new global::System.Data.DataColumn("FotoPeserta", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnFotoPeserta);
-                this.columnTanggalLulusText = new global::System.Data.DataColumn("TanggalLulusText", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnTanggalLulusText);
+                this.columnEmailPeserta = new global::System.Data.DataColumn("EmailPeserta", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnEmailPeserta);
+                this.columnEmailIAIPeserta = new global::System.Data.DataColumn("EmailIAIPeserta", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnEmailIAIPeserta);
+                this.columnJenisKelaminPeserta = new global::System.Data.DataColumn("JenisKelaminPeserta", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnJenisKelaminPeserta);
+                this.columnTempatLahirPeserta = new global::System.Data.DataColumn("TempatLahirPeserta", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTempatLahirPeserta);
+                this.columnTanggalLahirPeserta = new global::System.Data.DataColumn("TanggalLahirPeserta", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTanggalLahirPeserta);
+                this.columnTanggalLahirPesertaTextIndo = new global::System.Data.DataColumn("TanggalLahirPesertaTextIndo", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTanggalLahirPesertaTextIndo);
+                this.columnTanggalLahirPesertaTextEng = new global::System.Data.DataColumn("TanggalLahirPesertaTextEng", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTanggalLahirPesertaTextEng);
+                this.columnBulanLahirPeserta = new global::System.Data.DataColumn("BulanLahirPeserta", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnBulanLahirPeserta);
+                this.columnBulanLahirPesertaTextIndo = new global::System.Data.DataColumn("BulanLahirPesertaTextIndo", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnBulanLahirPesertaTextIndo);
+                this.columnBulanLahirPesertaTextEng = new global::System.Data.DataColumn("BulanLahirPesertaTextEng", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnBulanLahirPesertaTextEng);
+                this.columnTahunLahirPeserta = new global::System.Data.DataColumn("TahunLahirPeserta", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTahunLahirPeserta);
+                this.columnTahunLahirPesertaTextIndo = new global::System.Data.DataColumn("TahunLahirPesertaTextIndo", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTahunLahirPesertaTextIndo);
+                this.columnTahunLahirPesertaTextEng = new global::System.Data.DataColumn("TahunLahirPesertaTextEng", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTahunLahirPesertaTextEng);
+                this.columnNoKTPPeserta = new global::System.Data.DataColumn("NoKTPPeserta", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnNoKTPPeserta);
+                this.columnTanggalLulus = new global::System.Data.DataColumn("TanggalLulus", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTanggalLulus);
+                this.columnTanggalLulusTextIndo = new global::System.Data.DataColumn("TanggalLulusTextIndo", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTanggalLulusTextIndo);
+                this.columnTanggalLulusTextEng = new global::System.Data.DataColumn("TanggalLulusTextEng", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTanggalLulusTextEng);
+                this.columnBulanLulus = new global::System.Data.DataColumn("BulanLulus", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnBulanLulus);
+                this.columnBulanLulusTextIndo = new global::System.Data.DataColumn("BulanLulusTextIndo", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnBulanLulusTextIndo);
+                this.columnBulanLulusTextEng = new global::System.Data.DataColumn("BulanLulusTextEng", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnBulanLulusTextEng);
+                this.columnTahunLulus = new global::System.Data.DataColumn("TahunLulus", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTahunLulus);
+                this.columnTahunLulusTextIndo = new global::System.Data.DataColumn("TahunLulusTextIndo", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTahunLulusTextIndo);
+                this.columnTahunLulusTextEng = new global::System.Data.DataColumn("TahunLulusTextEng", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTahunLulusTextEng);
+                this.columnTahunLahirPesertaTextIndo.Caption = "TahunLahirPeserta";
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -605,17 +987,17 @@ namespace IAICertification.Certificates {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string IdSertifikasi {
+            public string KodeSertifikasi {
                 get {
                     try {
-                        return ((string)(this[this.tableCertificate.IdSertifikasiColumn]));
+                        return ((string)(this[this.tableCertificate.KodeSertifikasiColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'IdSertifikasi\' in table \'Certificate\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'KodeSertifikasi\' in table \'Certificate\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableCertificate.IdSertifikasiColumn] = value;
+                    this[this.tableCertificate.KodeSertifikasiColumn] = value;
                 }
             }
             
@@ -637,17 +1019,66 @@ namespace IAICertification.Certificates {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string TanggalLulus {
+            public string LogoSertifikasi {
                 get {
                     try {
-                        return ((string)(this[this.tableCertificate.TanggalLulusColumn]));
+                        return ((string)(this[this.tableCertificate.LogoSertifikasiColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'TanggalLulus\' in table \'Certificate\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'LogoSertifikasi\' in table \'Certificate\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableCertificate.TanggalLulusColumn] = value;
+                    this[this.tableCertificate.LogoSertifikasiColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string MasaBerlakuSertifikasi {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.MasaBerlakuSertifikasiColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'MasaBerlakuSertifikasi\' in table \'Certificate\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.MasaBerlakuSertifikasiColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string DeskripsiSertifikasi {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.DeskripsiSertifikasiColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DeskripsiSertifikasi\' in table \'Certificate\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.DeskripsiSertifikasiColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string JumlahSubjekUjianSertifikasi {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.JumlahSubjekUjianSertifikasiColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'JumlahSubjekUjianSertifikasi\' in table \'Certificate\' is DBN" +
+                                "ull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.JumlahSubjekUjianSertifikasiColumn] = value;
                 }
             }
             
@@ -685,30 +1116,388 @@ namespace IAICertification.Certificates {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string TanggalLulusText {
+            public string EmailPeserta {
                 get {
                     try {
-                        return ((string)(this[this.tableCertificate.TanggalLulusTextColumn]));
+                        return ((string)(this[this.tableCertificate.EmailPesertaColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'TanggalLulusText\' in table \'Certificate\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'EmailPeserta\' in table \'Certificate\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableCertificate.TanggalLulusTextColumn] = value;
+                    this[this.tableCertificate.EmailPesertaColumn] = value;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsIdSertifikasiNull() {
-                return this.IsNull(this.tableCertificate.IdSertifikasiColumn);
+            public string EmailIAIPeserta {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.EmailIAIPesertaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'EmailIAIPeserta\' in table \'Certificate\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.EmailIAIPesertaColumn] = value;
+                }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetIdSertifikasiNull() {
-                this[this.tableCertificate.IdSertifikasiColumn] = global::System.Convert.DBNull;
+            public string JenisKelaminPeserta {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.JenisKelaminPesertaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'JenisKelaminPeserta\' in table \'Certificate\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.JenisKelaminPesertaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string TempatLahirPeserta {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.TempatLahirPesertaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TempatLahirPeserta\' in table \'Certificate\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.TempatLahirPesertaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string TanggalLahirPeserta {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.TanggalLahirPesertaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TanggalLahirPeserta\' in table \'Certificate\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.TanggalLahirPesertaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string TanggalLahirPesertaTextIndo {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.TanggalLahirPesertaTextIndoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TanggalLahirPesertaTextIndo\' in table \'Certificate\' is DBNu" +
+                                "ll.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.TanggalLahirPesertaTextIndoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string TanggalLahirPesertaTextEng {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.TanggalLahirPesertaTextEngColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TanggalLahirPesertaTextEng\' in table \'Certificate\' is DBNul" +
+                                "l.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.TanggalLahirPesertaTextEngColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string BulanLahirPeserta {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.BulanLahirPesertaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'BulanLahirPeserta\' in table \'Certificate\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.BulanLahirPesertaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string BulanLahirPesertaTextIndo {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.BulanLahirPesertaTextIndoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'BulanLahirPesertaTextIndo\' in table \'Certificate\' is DBNull" +
+                                ".", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.BulanLahirPesertaTextIndoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string BulanLahirPesertaTextEng {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.BulanLahirPesertaTextEngColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'BulanLahirPesertaTextEng\' in table \'Certificate\' is DBNull." +
+                                "", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.BulanLahirPesertaTextEngColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string TahunLahirPeserta {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.TahunLahirPesertaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TahunLahirPeserta\' in table \'Certificate\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.TahunLahirPesertaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string TahunLahirPesertaTextIndo {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.TahunLahirPesertaTextIndoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TahunLahirPesertaTextIndo\' in table \'Certificate\' is DBNull" +
+                                ".", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.TahunLahirPesertaTextIndoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string TahunLahirPesertaTextEng {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.TahunLahirPesertaTextEngColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TahunLahirPesertaTextEng\' in table \'Certificate\' is DBNull." +
+                                "", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.TahunLahirPesertaTextEngColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string NoKTPPeserta {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.NoKTPPesertaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'NoKTPPeserta\' in table \'Certificate\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.NoKTPPesertaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string TanggalLulus {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.TanggalLulusColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TanggalLulus\' in table \'Certificate\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.TanggalLulusColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string TanggalLulusTextIndo {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.TanggalLulusTextIndoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TanggalLulusTextIndo\' in table \'Certificate\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.TanggalLulusTextIndoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string TanggalLulusTextEng {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.TanggalLulusTextEngColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TanggalLulusTextEng\' in table \'Certificate\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.TanggalLulusTextEngColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string BulanLulus {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.BulanLulusColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'BulanLulus\' in table \'Certificate\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.BulanLulusColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string BulanLulusTextIndo {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.BulanLulusTextIndoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'BulanLulusTextIndo\' in table \'Certificate\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.BulanLulusTextIndoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string BulanLulusTextEng {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.BulanLulusTextEngColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'BulanLulusTextEng\' in table \'Certificate\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.BulanLulusTextEngColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string TahunLulus {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.TahunLulusColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TahunLulus\' in table \'Certificate\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.TahunLulusColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string TahunLulusTextIndo {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.TahunLulusTextIndoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TahunLulusTextIndo\' in table \'Certificate\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.TahunLulusTextIndoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string TahunLulusTextEng {
+                get {
+                    try {
+                        return ((string)(this[this.tableCertificate.TahunLulusTextEngColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TahunLulusTextEng\' in table \'Certificate\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertificate.TahunLulusTextEngColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsKodeSertifikasiNull() {
+                return this.IsNull(this.tableCertificate.KodeSertifikasiColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetKodeSertifikasiNull() {
+                this[this.tableCertificate.KodeSertifikasiColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -725,14 +1514,50 @@ namespace IAICertification.Certificates {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsTanggalLulusNull() {
-                return this.IsNull(this.tableCertificate.TanggalLulusColumn);
+            public bool IsLogoSertifikasiNull() {
+                return this.IsNull(this.tableCertificate.LogoSertifikasiColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetTanggalLulusNull() {
-                this[this.tableCertificate.TanggalLulusColumn] = global::System.Convert.DBNull;
+            public void SetLogoSertifikasiNull() {
+                this[this.tableCertificate.LogoSertifikasiColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsMasaBerlakuSertifikasiNull() {
+                return this.IsNull(this.tableCertificate.MasaBerlakuSertifikasiColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetMasaBerlakuSertifikasiNull() {
+                this[this.tableCertificate.MasaBerlakuSertifikasiColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsDeskripsiSertifikasiNull() {
+                return this.IsNull(this.tableCertificate.DeskripsiSertifikasiColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetDeskripsiSertifikasiNull() {
+                this[this.tableCertificate.DeskripsiSertifikasiColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsJumlahSubjekUjianSertifikasiNull() {
+                return this.IsNull(this.tableCertificate.JumlahSubjekUjianSertifikasiColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetJumlahSubjekUjianSertifikasiNull() {
+                this[this.tableCertificate.JumlahSubjekUjianSertifikasiColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -761,14 +1586,278 @@ namespace IAICertification.Certificates {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsTanggalLulusTextNull() {
-                return this.IsNull(this.tableCertificate.TanggalLulusTextColumn);
+            public bool IsEmailPesertaNull() {
+                return this.IsNull(this.tableCertificate.EmailPesertaColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetTanggalLulusTextNull() {
-                this[this.tableCertificate.TanggalLulusTextColumn] = global::System.Convert.DBNull;
+            public void SetEmailPesertaNull() {
+                this[this.tableCertificate.EmailPesertaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsEmailIAIPesertaNull() {
+                return this.IsNull(this.tableCertificate.EmailIAIPesertaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetEmailIAIPesertaNull() {
+                this[this.tableCertificate.EmailIAIPesertaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsJenisKelaminPesertaNull() {
+                return this.IsNull(this.tableCertificate.JenisKelaminPesertaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetJenisKelaminPesertaNull() {
+                this[this.tableCertificate.JenisKelaminPesertaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsTempatLahirPesertaNull() {
+                return this.IsNull(this.tableCertificate.TempatLahirPesertaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetTempatLahirPesertaNull() {
+                this[this.tableCertificate.TempatLahirPesertaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsTanggalLahirPesertaNull() {
+                return this.IsNull(this.tableCertificate.TanggalLahirPesertaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetTanggalLahirPesertaNull() {
+                this[this.tableCertificate.TanggalLahirPesertaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsTanggalLahirPesertaTextIndoNull() {
+                return this.IsNull(this.tableCertificate.TanggalLahirPesertaTextIndoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetTanggalLahirPesertaTextIndoNull() {
+                this[this.tableCertificate.TanggalLahirPesertaTextIndoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsTanggalLahirPesertaTextEngNull() {
+                return this.IsNull(this.tableCertificate.TanggalLahirPesertaTextEngColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetTanggalLahirPesertaTextEngNull() {
+                this[this.tableCertificate.TanggalLahirPesertaTextEngColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsBulanLahirPesertaNull() {
+                return this.IsNull(this.tableCertificate.BulanLahirPesertaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetBulanLahirPesertaNull() {
+                this[this.tableCertificate.BulanLahirPesertaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsBulanLahirPesertaTextIndoNull() {
+                return this.IsNull(this.tableCertificate.BulanLahirPesertaTextIndoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetBulanLahirPesertaTextIndoNull() {
+                this[this.tableCertificate.BulanLahirPesertaTextIndoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsBulanLahirPesertaTextEngNull() {
+                return this.IsNull(this.tableCertificate.BulanLahirPesertaTextEngColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetBulanLahirPesertaTextEngNull() {
+                this[this.tableCertificate.BulanLahirPesertaTextEngColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsTahunLahirPesertaNull() {
+                return this.IsNull(this.tableCertificate.TahunLahirPesertaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetTahunLahirPesertaNull() {
+                this[this.tableCertificate.TahunLahirPesertaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsTahunLahirPesertaTextIndoNull() {
+                return this.IsNull(this.tableCertificate.TahunLahirPesertaTextIndoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetTahunLahirPesertaTextIndoNull() {
+                this[this.tableCertificate.TahunLahirPesertaTextIndoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsTahunLahirPesertaTextEngNull() {
+                return this.IsNull(this.tableCertificate.TahunLahirPesertaTextEngColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetTahunLahirPesertaTextEngNull() {
+                this[this.tableCertificate.TahunLahirPesertaTextEngColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsNoKTPPesertaNull() {
+                return this.IsNull(this.tableCertificate.NoKTPPesertaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetNoKTPPesertaNull() {
+                this[this.tableCertificate.NoKTPPesertaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsTanggalLulusNull() {
+                return this.IsNull(this.tableCertificate.TanggalLulusColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetTanggalLulusNull() {
+                this[this.tableCertificate.TanggalLulusColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsTanggalLulusTextIndoNull() {
+                return this.IsNull(this.tableCertificate.TanggalLulusTextIndoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetTanggalLulusTextIndoNull() {
+                this[this.tableCertificate.TanggalLulusTextIndoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsTanggalLulusTextEngNull() {
+                return this.IsNull(this.tableCertificate.TanggalLulusTextEngColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetTanggalLulusTextEngNull() {
+                this[this.tableCertificate.TanggalLulusTextEngColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsBulanLulusNull() {
+                return this.IsNull(this.tableCertificate.BulanLulusColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetBulanLulusNull() {
+                this[this.tableCertificate.BulanLulusColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsBulanLulusTextIndoNull() {
+                return this.IsNull(this.tableCertificate.BulanLulusTextIndoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetBulanLulusTextIndoNull() {
+                this[this.tableCertificate.BulanLulusTextIndoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsBulanLulusTextEngNull() {
+                return this.IsNull(this.tableCertificate.BulanLulusTextEngColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetBulanLulusTextEngNull() {
+                this[this.tableCertificate.BulanLulusTextEngColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsTahunLulusNull() {
+                return this.IsNull(this.tableCertificate.TahunLulusColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetTahunLulusNull() {
+                this[this.tableCertificate.TahunLulusColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsTahunLulusTextIndoNull() {
+                return this.IsNull(this.tableCertificate.TahunLulusTextIndoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetTahunLulusTextIndoNull() {
+                this[this.tableCertificate.TahunLulusTextIndoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsTahunLulusTextEngNull() {
+                return this.IsNull(this.tableCertificate.TahunLulusTextEngColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetTahunLulusTextEngNull() {
+                this[this.tableCertificate.TahunLulusTextEngColumn] = global::System.Convert.DBNull;
             }
         }
         

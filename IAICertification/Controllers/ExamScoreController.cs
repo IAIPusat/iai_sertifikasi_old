@@ -113,14 +113,37 @@ namespace IAICertification.Controllers
 
             var res = result.Select(x => new
             {
-                IdSertifikasi = x.Key.Id,
+                KodeSertifikasi = x.Key.Code,
                 NamaSertifikasi = x.Key.Name,
-                TanggalLulus = x.Value.ToShortDateString(),
+                LogoSertifikasi = x.Key.Image,
+                MasaBerlakuSertifikasi = x.Key.Duration,
+                DeskripsiSertifikasi = x.Key.Description,
+                JumlahSubjekUjianSertifikasi = x.Key.Courses.Count(),
                 NamaPeserta = member.Name,
                 FotoPeserta = member.Photo,
-                TanggalLulusText = "Tanggal " + NumberHelper.ToText(x.Value.Day) + 
-                                    " Bulan " + NumberHelper.ToMonth(x.Value.Month) + 
-                                    " Tahun " + NumberHelper.ToText(x.Value.Year)
+                EmailPeserta = member.Email,
+                EmailIAIPeserta = member.EmailIAI,
+                JenisKelaminPeserta = member.Gender,
+                TempatLahirPeserta = member.BirthPlace,
+                TanggalLahirPeserta = member.BirthDate.Day,
+                TanggalLahirPesertaTextIndo = NumberHelper.ToText(member.BirthDate.Day),
+                TanggalLahirPesertaTextEng = NumberHelper.ToDateWordsEng(member.BirthDate.Day),
+                BulanLahirPeserta = member.BirthDate.Month,
+                BulanLahirPesertTextIndo = NumberHelper.ToMonth(member.BirthDate.Month),
+                BulanLahirPesertaTextEng = NumberHelper.ToMonthEng(member.BirthDate.Month),
+                TahunLahirPeserta = member.BirthDate.Year,
+                TahunLahirPesertaTextIndo = NumberHelper.ToText(member.BirthDate.Year),
+                TahunLahirPesertaTextEng = NumberHelper.ToTextEng(member.BirthDate.Year),
+                NoKTPPeserta = member.IDCardNumber,
+                TanggalLulus = x.Value.Day,
+                TanggalLulusTextIndo = NumberHelper.ToText(x.Value.Day),
+                TanggalLulusTextEng = NumberHelper.ToDateWordsEng(x.Value.Day),
+                BulanLulus = x.Value.Month,
+                BulanLulusTextIndo = NumberHelper.ToMonth(x.Value.Month),
+                BulanLulusTextEng = NumberHelper.ToMonthEng(x.Value.Month),
+                TahunLulus = x.Value.Year,
+                TahunLulusTextIndo = NumberHelper.ToText(x.Value.Year),
+                TahunLulusTextEng = NumberHelper.ToTextEng(x.Value.Year)
             }).ToList();
 
             // UPDATE DULU

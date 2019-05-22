@@ -302,7 +302,7 @@ function submit(errors, request) {
 }
 
 function sendRequest(request) {
-    if (request["confirm"]) {
+    if (request["confirm"] || request["loading"]) {
         // show loading screen
         var screen = document.createElement('div');
         screen.className = 'loading-screen';
@@ -335,7 +335,7 @@ function sendRequest(request) {
         //request['afterSubmit'] = request['afterSubmit'] || function () { }
         //request['afterSubmit']();
 
-        if (request["confirm"]) {
+        if (request["confirm"] || request["loading"]) {
             // remove loading screen
             document.getElementsByClassName('loading-screen')[0].remove();
         }

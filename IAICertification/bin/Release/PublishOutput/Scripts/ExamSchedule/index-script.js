@@ -11,10 +11,12 @@
             url: '/ExamSchedule/Synchronize',
             data: formData,
             type: 'post',
+            loading: true,
             success: function (response) {
-                swal('Berhasil', response, 'success');
-
-                btn.hide();
+                swal('Berhasil', response, 'success').then((data) => {
+                    window.location.reload();
+                });
+                
             }
         });
     });

@@ -1118,12 +1118,14 @@ namespace IAICertification.Controllers
             DateTime today = DateTime.Now.Date;
             DateTime todayTime = DateTime.Now;
 
-            foreach (var item in examschedules)
+            List<ExamCase> removed = examCaseRepository.Get(x => x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamSchedule.CourseId == data.CourseId
+                                        && x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamSchedule.ExamDate >= today)
+                                        .Where(x => x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamSchedule.ExamDate
+                                            .Add(x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamSchedule.StartTime) > todayTime).ToList();
+            foreach (var item in removed.Select(x => x.ExamScheduleRegistrationDetailId).Distinct().ToList())
             {
-                List<ExamCase> removed = examCaseRepository.Get(x => x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamSchedule.Id == item.Id
-                    && x.ExamScheduleRegistrationDetailId == detailId
-                ).ToList();
-                examCaseRepository.Delete(removed);
+                List<ExamCase> removedByDetail = examCaseRepository.Get(x => x.ExamScheduleRegistrationDetailId == item);
+                examCaseRepository.Delete(removedByDetail);
             }
 
             Random rand = new Random();
@@ -1141,186 +1143,91 @@ namespace IAICertification.Controllers
 
             foreach (var i in examschedules.ToList())
             {
-                foreach (var j in i.ExamScheduleLocations.SelectMany(x => x.ExamScheduleRegistrationDetails).Where(x => x.Id == detailId).ToList())
+                List<ExamScheduleRegistrationDetail> details = i.ExamScheduleLocations
+                    .SelectMany(x => x.ExamScheduleRegistrationDetails)
+                    .Where(x => x.Id == detailId).ToList();
+
+                foreach (var j in details)
                 {
+                    ExamScheduleRegistrationDetail tempDetail = examScheduleRegistrationRepository
+                        .GetRegistrationDetails(x => x.Id == j.Id).FirstOrDefault();
+                    if (tempDetail == null || (tempDetail.ExamCases != null && tempDetail.ExamCases.Count() > 0)) continue;
+
                     List<ExamCase> caseToAdd = new List<ExamCase>();
                     List<Case> tempCases = new List<Case>(cases);
-
-                    int length = data.CaseSettingDetails.Count();
-                    for(int ki = 0; ki < length; ki++)
+                    foreach (var k in data.CaseSettingDetails)
                     {
-                        CaseSettingDetail k = data.CaseSettingDetails.ElementAt(ki);
-                        int caseNeedCount = k.CaseSettingDetailDifficulties.Sum(x => x.CaseCount);
+                        List<ExamCase> examCaseByCaseType = new List<ExamCase>();
 
-                        for (int m = 0; m < caseNeedCount; m++)
+                        foreach (var l in k.CaseSettingDetailDifficulties)
                         {
                             List<Case> temp = tempCases
-                                .Where(x => x.CaseMakerDetail.CaseMaking.CaseTypeId == k.CaseTypeId).ToList();
+                                .Where(x => x.CaseMakerDetail.CaseMaking.CaseTypeId == k.CaseTypeId
+                                && x.CaseDifficultyId == l.CaseDifficultyId).ToList();
 
-                            int count = temp.Select(x => x.SyllabusSubMaterial.Syllabu).Distinct().Count();
-                            if (count <= 0) return -1;
+                            List<ExamCase> examCasesByDifficulty = new List<ExamCase>();
 
-                            Syllabu syllabus = temp.Select(x => x.SyllabusSubMaterial.Syllabu).Distinct().OrderBy(x => x.Id).ElementAt(m % count);
-
-                            count = temp.Select(x => x.SyllabusSubMaterial).Where(x => x.SyllabusId == syllabus.Id).Distinct().Count();
-                            if (count <= 0) return -1;
-
-                            int syllabus_idx = rand.Next(count);
-                            int subMaterialId = temp.Select(x => x.SyllabusSubMaterial).Where(x => x.SyllabusId == syllabus.Id).Distinct().ElementAt(syllabus_idx).Id;
-
-                            List<Case> specCase = temp.Where(x => x.SyllabusSubMaterialId == subMaterialId).ToList();
-                            if (specCase.Count <= 0) return -1;
-
-                            specCase = specCase
-                                    .Select(x => GetParent(x))
-                                    .Distinct().ToList();
-
-                            List<Case> tempSpecCase = specCase
-                                    .Select(x => new
-                                    {
-                                        Case = x,
-                                        Counts = BundleCount(x),
-                                    })
-                                    .Where(x =>
-                                        x.Counts[0] <= Needs(k, 108, caseToAdd)
-                                        && x.Counts[1] <= Needs(k, 109, caseToAdd)
-                                        && x.Counts[2] <= Needs(k, 110, caseToAdd)
-                                    )
-                                    .Select(x => x.Case).ToList();
-
-                            bool suitable = false;
-                            if (tempSpecCase.Count() > 0) {
-                                specCase = tempSpecCase;
-                                suitable = true;
-                            }
-
-                            int idx = rand.Next(specCase.Count);
-                            Case c = specCase.ElementAt(idx);
-
-                            if (suitable)
+                            for (int m = 0; m < l.CaseCount; m++)
                             {
-                                caseToAdd.AddRange(GetBundle(c, j.Id, todayTime));
-                            }
-                            else
-                            {
-                                List<ExamCase> tempCaseToAdd = caseToAdd
-                                    .Select(x => new
-                                    {
-                                        ExamCase = x,
-                                        Case = caseRepository.Find(x.CaseId)
-                                    })
-                                    .Where(x => GetParent(x.Case).Case1 != null && GetParent(x.Case).Case1.Count() > 0)
-                                    .Select(x => x.ExamCase)
-                                    .ToList();
+                                int count = temp.Select(x => x.SyllabusSubMaterial.Syllabu).Distinct().Count();
+                                if (count <= 0) return -1;
 
-                                tempSpecCase = specCase
-                                        .Select(x => new
-                                        {
-                                            Case = x,
-                                            Counts = BundleCount(x),
-                                        })
-                                        .Where(x =>
-                                            x.Counts[0] <= Needs(k, 108, tempCaseToAdd)
-                                            && x.Counts[1] <= Needs(k, 109, tempCaseToAdd)
-                                            && x.Counts[2] <= Needs(k, 110, tempCaseToAdd)
-                                        )
-                                        .Select(x => x.Case).ToList();
+                                Syllabu syllabus = temp.Select(x => x.SyllabusSubMaterial.Syllabu).Distinct().OrderBy(x => x.Id).ElementAt(m % count);
 
-                                suitable = false;
-                                if (tempSpecCase.Count() > 0)
+                                count = temp.Select(x => x.SyllabusSubMaterial).Where(x => x.SyllabusId == syllabus.Id).Distinct().Count();
+                                if (count <= 0) return -1;
+
+                                int syllabus_idx = rand.Next(count);
+                                int subMaterialId = temp.Select(x => x.SyllabusSubMaterial).Where(x => x.SyllabusId == syllabus.Id).Distinct().ElementAt(syllabus_idx).Id;
+
+                                List<Case> specCase = temp.Where(x => x.SyllabusSubMaterialId == subMaterialId).ToList();
+                                if (specCase.Count <= 0) return -1;
+
+                                int idx = rand.Next(specCase.Count);
+                                Case c = specCase.ElementAt(idx);
+
+                                List<ExamCase> examCases = GetBundle(GetParent(c), j.Id, DateTime.Now);
+                                if (examCases.Count() > (l.CaseCount - m))
                                 {
-                                    specCase = tempSpecCase;
-                                    suitable = true;
+                                    int nRemove = examCases.Count() - (l.CaseCount - m);
+                                    List<Case> singleCase = examCasesByDifficulty
+                                        .Select(x => caseRepository.Find(x.CaseId))
+                                        .Where(x => (x.Case1 == null || x.Case1.Count() <= 0)
+                                            && x.Case2 == null)
+                                        .ToList();
+
+                                    if (nRemove > singleCase.Count())
+                                    {
+                                        examCases = examCases.Take(l.CaseCount - m).ToList();
+                                    }
+                                    else
+                                    {
+                                        for (int n = 0; n < nRemove; n++)
+                                        {
+                                            ExamCase removedCase = examCasesByDifficulty
+                                                .Where(x => x.CaseId == singleCase.ElementAt(n).Id)
+                                                .FirstOrDefault();
+                                            if (removedCase != null) examCasesByDifficulty.Remove(removedCase);
+                                        }
+                                    }
                                 }
 
-                                idx = rand.Next(specCase.Count);
-                                c = specCase.ElementAt(idx);
+                                examCasesByDifficulty.AddRange(examCases);
+                                m += examCases.Count() - 1;
 
-                                if (suitable)
+                                foreach (var item in examCases)
                                 {
-                                    caseToAdd.AddRange(GetBundle(c, j.Id, todayTime));
-
-                                    int easy = Over(k, 108, caseToAdd);
-                                    List<ExamCase> removeCase = caseToAdd
-                                        .Select(x => new
-                                        {
-                                            ExamCase = x,
-                                            Case = caseRepository.Find(x.CaseId)
-                                        })
-                                        .Where(x => GetParent(x.Case).Case1 == null || GetParent(x.Case).Case1.Count() <= 0)
-                                        .Where(x => x.Case.CaseDifficultyId == 108)
-                                        .Select(x => x.ExamCase)
-                                        .Take(easy)
-                                        .ToList();
-
-                                    foreach (var item in removeCase)
-                                    {
-                                        caseToAdd.Remove(item);
-                                        tempCases.Add(caseRepository.Find(item.CaseId));
-                                    }
-
-                                    int medium = Over(k, 109, caseToAdd);
-                                    removeCase = caseToAdd
-                                        .Select(x => new
-                                        {
-                                            ExamCase = x,
-                                            Case = caseRepository.Find(x.CaseId)
-                                        })
-                                        .Where(x => GetParent(x.Case).Case1 == null || GetParent(x.Case).Case1.Count() <= 0)
-                                        .Where(x => x.Case.CaseDifficultyId == 109)
-                                        .Select(x => x.ExamCase)
-                                        .Take(medium)
-                                        .ToList();
-
-                                    foreach (var item in removeCase)
-                                    {
-                                        caseToAdd.Remove(item);
-                                        tempCases.Add(caseRepository.Find(item.CaseId));
-                                    }
-
-                                    int hard = Over(k, 110, caseToAdd);
-                                    removeCase = caseToAdd
-                                        .Select(x => new
-                                        {
-                                            ExamCase = x,
-                                            Case = caseRepository.Find(x.CaseId)
-                                        })
-                                        .Where(x => GetParent(x.Case).Case1 == null || GetParent(x.Case).Case1.Count() <= 0)
-                                        .Where(x => x.Case.CaseDifficultyId == 110)
-                                        .Select(x => x.ExamCase)
-                                        .Take(hard)
-                                        .ToList();
-
-                                    foreach (var item in removeCase)
-                                    {
-                                        caseToAdd.Remove(item);
-                                        tempCases.Add(caseRepository.Find(item.CaseId));
-                                    }
-                                }
-                                else
-                                {
-                                    List<ExamCase> all = GetBundle(c, j.Id, todayTime);
-                                    List<ExamCase> easy = all.Where(x => x.Case.CaseDifficultyId == 108).Take(Needs(k, 108, caseToAdd)).ToList();
-                                    List<ExamCase> medium = all.Where(x => x.Case.CaseDifficultyId == 109).Take(Needs(k, 109, caseToAdd)).ToList();
-                                    List<ExamCase> hard = all.Where(x => x.Case.CaseDifficultyId == 110).Take(Needs(k, 110, caseToAdd)).ToList();
-
-                                    caseToAdd.AddRange(easy);
-                                    caseToAdd.AddRange(medium);
-                                    caseToAdd.AddRange(hard);
+                                    Case caseTemp = tempCases.Where(x => x.Id == item.CaseId).FirstOrDefault();
+                                    if (temp != null) tempCases.Remove(caseTemp);
                                 }
                             }
 
-                            m = caseToAdd.Where(x => caseRepository.Find(x.CaseId).CaseMakerDetail.CaseMaking.CaseTypeId == k.CaseTypeId).Count();
-                            m--;
-
-                            foreach (var item in caseToAdd)
-                            {
-                                Case cRemove = tempCases.Where(x => x.Id == item.CaseId).FirstOrDefault();
-                                if (cRemove != null)
-                                    tempCases.Remove(cRemove);
-                            }
+                            examCaseByCaseType.AddRange(examCasesByDifficulty);
                         }
+
+                        caseToAdd.AddRange(examCaseByCaseType);
                     }
+
                     caseAll.AddRange(caseToAdd);
                 }
             }
