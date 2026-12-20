@@ -1,0 +1,44 @@
+﻿@model IAICertification.ViewModels.Exam.DetailViewModel
+@{
+    ViewBag.Title = "Detail";
+    Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+}
+
+<div class="panel">
+    <div class="panel-header">
+        <h3 class="panel-title">Rekapitulasi Ujian</h3>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-lg-12">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Jenis Soal</th>
+                            <th>Soal Terjawab</th>
+                            <th>Soal Tidak Terjawab</th>
+                            <th>Jumlah Soal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.ExamDetails)
+                        {
+                        <tr>
+                            <td>@item.Key</td>
+                            <td>@item.Value.Key</td>
+                            <td>@(item.Value.Value - item.Value.Key)</td>
+                            <td>@item.Value.Value</td>
+                        </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+            <div class="col-lg-12">
+                <a href="/" type="button" class="btn btn-primary">Selesai</a>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,164 @@
+﻿@model IAICertification.ViewModels.ExamReport.IndexViewModel
+@using IAICertification.Extensions
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+}
+
+<div class="exam-report-page">
+    <div class="row">
+        <div class="panel exam-report-panel">
+            <div class="panel-header">
+                <h3 class="panel-title">Histori Pengawas Ujian</h3>
+            </div>
+            <div class="panel-body">
+                <section class="exam-report-filters" aria-label="Filter histori ujian">
+                    <div class="exam-report-filter-grid">
+                        <div class="form-group">
+                            <label for="filter-certification" class="control-label">Sertifikasi</label>
+                            @Html.DropDownList("CertificationId", new SelectList(Model.Certifications, "Id", "Name"), "Semua sertifikasi", new { @class = "form-control", id = "filter-certification" })
+                        </div>
+                        <div class="form-group">
+                            <label for="filter-location" class="control-label">Lokasi</label>
+                            @Html.DropDownList("LocationId", new SelectList(Model.Locations, "Id", "Name"), "Semua lokasi", new { @class = "form-control", id = "filter-location" })
+                        </div>
+                        <div class="form-group">
+                            <label for="filter-course" class="control-label">Subjek ujian</label>
+                            @Html.DropDownList("CourseId", new SelectList(Model.Courses, "Id", "Name"), "Semua subjek", new { @class = "form-control", id = "filter-course" })
+                        </div>
+                        <div class="form-group">
+                            <label for="filter-exam-date" class="control-label">Tanggal ujian</label>
+                            <input id="filter-exam-date" type="date" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="exam-report-filter-actions">
+                        <button type="button" id="apply-exam-report-filters" class="btn btn-primary">
+                            <i class="fa fa-search" aria-hidden="true"></i> Cari
+                        </button>
+                        <button type="button" id="reset-exam-report-filters" class="btn btn-default">
+                            <i class="fa fa-undo" aria-hidden="true"></i> Reset
+                        </button>
+                    </div>
+                </section>
+
+                <div class="exam-report-table-scroll">
+                    @Html.AntiForgeryToken()
+                    <table id="tutor-exam-report-table" data-ajax-url="@Url.Action("Data", "ExamReport")" class="table table-bordered server-side-table">
+                        <thead>
+                            <tr>
+                                <th>Sertifikasi</th>
+                                <th>Subjek Ujian</th>
+                                <th>Tanggal Ujian</th>
+                                <th>Waktu Ujian</th>
+                                <th>Lokasi Ujian</th>
+                                <th>Jumlah Peserta Hadir</th>
+                                <th>Jumlah Peserta Tidak Hadir</th>
+                                <th>Berita Acara</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Invigilators)
+                            {
+                                <tr>
+                                    <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.Course.Certification.Name</td>
+                                    <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.Course.Name</td>
+                                    <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).GetStartDateTime().ToString("dd MMMM yyyy")</td>
+                                    <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).GetStartDateTime().TimeOfDay.ToTime() - @item.ExamScheduleLocation.GetEndDateTime().TimeOfDay.ToTime()</td>
+                                    <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).Location.Name</td>
+                                    <td>
+                                        @(item.ExamScheduleLocation.GetEndDateTime() > DateTime.Now ? "-" : Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamScheduleRegistrationDetails.Where(esrd => esrd.ExamLogs != null && esrd.ExamLogs.Count() > 0).Count() + "")
+                                    </td>
+                                    <td>
+                                        @(item.ExamScheduleLocation.GetEndDateTime() > DateTime.Now ? "-" : Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamScheduleRegistrationDetails.Count(rd => rd.ExamLogs == null || rd.ExamLogs.Count() == 0) + "")
+                                    </td>
+                                    <td>@(item.ExamReport == null ? "-" : item.ExamReport.Description)</td>
+                                    <td>@(item.ExamReport == null ? "Belum Selesai" : "Selesai")</td>
+                                    <td>
+                                        <a data="@item.ExamScheduleLocationId" class="btn btn-default btn-report">Download</a>
+                                        <a href="@Url.Action("DetailLocation", "ExamSchedule")?l=@item.ExamScheduleLocationId" class="btn btn-info">Lihat Absensi</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-6" id="report-wrapper" style="display: none;">
+                        <table id="report" style="width: 100%;" border="1">
+                            <tbody>
+                                <tr>
+                                    <td>Sertifikasi</td>
+                                    <td id="field-certification"></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>Tanggal Ujian</td>
+                                    <td id="field-date"></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>Waktu Ujian</td>
+                                    <td id="field-time"></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>Subjek Ujian</td>
+                                    <td id="field-subject"></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>Wilayah</td>
+                                    <td id="field-region"></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>Lokasi Ujian</td>
+                                    <td id="field-location"></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>ID Registrasi Ujian</td>
+                                    <td>No Anggota</td>
+                                    <td>Nama</td>
+                                    <td>Status Kepesertaan</td>
+                                </tr>
+                                <tr id="row-template">
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section styles {
+    <link rel="stylesheet" href="@Url.Content("~/Content/Styles/exam-report.css")" />
+}
+
+@section scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/1.3.8/FileSaver.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.22.0/moment.min.js"></script>
+    <script src="~/Scripts/ExamReport/index-script.js"></script>
+}

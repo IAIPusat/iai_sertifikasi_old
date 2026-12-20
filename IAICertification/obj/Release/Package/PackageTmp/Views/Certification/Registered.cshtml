@@ -1,0 +1,74 @@
+﻿@model IAICertification.ViewModels.Certification.RegisteredViewModel
+@using IAICertification.Constants
+@using IAICertification.Models;
+@{
+    ViewBag.Title = "Registered";
+    Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+    string memberId = ((Member)Session[Key.MEMBER]).Id;
+}
+
+<div class="panel">
+    <div class="panel-header">
+        <h3 class="panel-title">Sertifikasi Terdaftar</h3>
+    </div>
+
+    <div class="panel-body">
+        <div class="row">
+            @using (Html.BeginForm("Registered", "Certification", FormMethod.Post, new { @class = "form-horizontal" }))
+            {
+        @Html.AntiForgeryToken();
+            <div class="col-lg-12">
+                <div class="form-group">
+                    @Html.Label("CertificationId", "Sertifikasi", new { @class = "col-lg-2 u-control-label" })
+                    <div class="col-lg-10">
+                        @Html.DropDownList("CertificationId", new SelectList(Model.Courses.Select(x => x.Certification).Distinct().ToList(), "Id", "Name", TempData["CertificationId"]), "Pilih Sertifikasi", new { @class = "form-control", @validationName = "Sertifikasi" })
+                        <span class="red-text" type="error-msg" for="CertificationId"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-lg-10 col-lg-offset-2">
+                        <button type="submit" class="btn btn-primary u-next-toggle-btn">Cari</button>
+                    </div>
+                </div>
+            </div>
+            }
+
+
+            <div name="exam-result-container">
+                <div class="col-lg-12">
+                    <table class="table table-bordered u-table-center">
+                        <thead>
+                            <tr>
+                                <th>Sertifikasi</th>
+                                <th>Subjek Ujian</th>
+                                <th>Status</th>
+                                <th>Tanggal Aktif Sertifikasi</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Courses.Select(x => x.Certification).Distinct().ToList())
+                    {
+                        foreach (var it in item.Courses)
+                        {
+                            <tr>
+                                <td>@item.Name</td>
+                                <td>@it.Name</td>
+                                <td>@(Model.Courses.Select(x => x.Id).Contains(it.Id) ? "Sudah Diambil" : "Belum Diambil")</td>
+                                <td>@(item.CertificationMembers.Where(x => x.MemberId == memberId).LastOrDefault().Date.AddYears(item.Duration).ToString("dd MMMM yyyy"))</td>
+                                <td>
+                                    @if (!Model.Courses.Select(x => x.Id).Contains(it.Id))
+                            {
+                                <a href="@Url.Action("Create", "ExamScheduleRegistration")" class="btn btn-link">Registrasi</a>
+                    }
+                                </td>
+                            </tr>
+                }
+            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

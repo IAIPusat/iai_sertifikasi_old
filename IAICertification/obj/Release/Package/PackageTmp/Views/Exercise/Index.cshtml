@@ -1,0 +1,53 @@
+﻿@model IAICertification.ViewModels.Exercise.IndexViewModel
+
+@{
+    ViewBag.Title = "Search";
+    Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+}
+
+<div class="panel">
+    <div class="panel-header">
+        <h3 class="panel-title">Latihan Soal</h3>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            @using (Html.BeginForm("Index", "Exercise", FormMethod.Post, new { @class = "form-horizontal" }))
+    {
+        @Html.AntiForgeryToken();
+        <div class="col-lg-12">
+            <div class="form-group">
+                @Html.Label("CertificationId", "Sertifikasi", new { @class = "col-lg-2 u-control-label" })
+                <div class="col-lg-10">
+                    @Html.DropDownList("CertificationId", new SelectList(Model.Certifications, "Id", "Name"), "Pilih Sertifikasi", new { @class = "form-control", @validationName = "Sertifikasi" })
+                    <span class="red-text" type="error-msg" for="CertificationId"></span>
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.Label("CaseTypeId", "Jenis Soal", new { @class = "col-lg-2 u-control-label" })
+                <div class="col-lg-10">
+                    @Html.DropDownList("CaseTypeId", new SelectList(Model.CaseTypes, "Id", "Name"), "Pilih Jenis Soal", new { @class = "form-control", @validationName = "Jenis soal" })
+                    <span class="red-text" type="error-msg" for="CaseTypeId"></span>
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.Label("CourseId", "Subjek Ujian", new { @class = "col-lg-2 u-control-label" })
+                <div class="col-lg-10">
+                    @Html.DropDownList("CourseId", new SelectList(new List<String>(), "Id", "Name"), "Pilih Subjek Ujian", new { @class = "form-control", @validationName = "Subjek ujian" })
+                    <span class="red-text" type="error-msg" for="CourseId"></span>
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.Label("button", "", new { @class = "col-lg-2 u-control-label" })
+                <div class="col-lg-10">
+                    <button type="submit" class="btn btn-default">Tampilkan</button>
+                </div>
+            </div>
+        </div>
+}
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/Exercise/index-script.js"></script>
+}

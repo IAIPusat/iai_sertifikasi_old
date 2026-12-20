@@ -1,0 +1,59 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+    IAICertification.Models.User user = (IAICertification.Models.User)Session[IAICertification.Constants.Key.ADMIN];
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Template Email
+}
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">Template Email</h3>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div class="row">
+                @using (Html.BeginForm("", "", FormMethod.Post, new { id = "form" }))
+    {
+            @Html.AntiForgeryToken();
+            <div class="col-xs-12">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+
+                            @if (user.UserMenuAccesses.Where(x => x.MenuId == 1069 && x.AccessId == 3).Count() > 0)
+                {
+                    <th>Action</th>
+    }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in ViewBag.Emails)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    @if (user.UserMenuAccesses.Where(x => x.MenuId == 1069 && x.AccessId == 3).Count() > 0)
+        {
+            <td><a href="@Url.Action("Edit", "Email")?Id=@item.Id" class="btn btn-primary">Ubah</a></td>
+}
+                </tr>
+}
+                    </tbody>
+                </table>
+            </div>
+}
+            </div>
+        </div>
+    </div>
+</div>
+
+

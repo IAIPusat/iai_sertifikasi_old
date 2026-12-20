@@ -1,0 +1,156 @@
+﻿@model IAICertification.ViewModels.ExamScheduleRegistration.IndexViewModel
+@using IAICertification.Extensions;
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+
+}
+
+<div class="panel">
+    <div class="panel-header">
+        <h3 class="panel-title">Ujian Terdaftar</h3>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            @using (Html.BeginForm("SearchMyExamSchedule", "ExamSchedule", FormMethod.Post, new { @class = "form-horizontal" }))
+            {
+                @Html.AntiForgeryToken();
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        @Html.Label("Certification", "Sertifikasi", new { @class = "col-lg-4 u-control-label" })
+                        <div class="col-lg-8">
+                            @Html.DropDownList("CertificationId", new SelectList(Model.Certifications, "Id", "Name", TempData["Certification"]), "Semua", new { @class = "form-control", @validationName = "Sertifikasi" })
+                            <span class="red-text" type="error-msg" for="CertificationId"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.Label("PeriodId", "Periode", new { @class = "col-lg-4 u-control-label" })
+                        <div class="col-lg-8">
+                            @Html.DropDownList("PeriodId", new SelectList(Model.Periods, "Id", "Name", TempData["Period"]), "Semua", new { @class = "form-control", @validationName = "Periode" })
+                            <span class="red-text" type="error-msg" for="PeriodId"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.Label("Date", "Tanggal", new { @class = "col-lg-4 u-control-label" })
+                        <div class="col-lg-8">
+                            @Html.DropDownList("Date", new SelectList(Model.Dates, "Key", "Value", TempData["Date"]), "Semua", new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.Label("Time", "Waktu", new { @class = "col-lg-4 u-control-label" })
+                        <div class="col-lg-8">
+                            @Html.DropDownList("Time", new SelectList(Model.Times, "Key", "Value", TempData["Time"]), "Semua", new { @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        @Html.Label("RegionId", "Wilayah", new { @class = "col-lg-4 u-control-label" })
+                        <div class="col-lg-8">
+                            @Html.DropDownList("RegionId", new SelectList(Model.Regions, "Id", "Name", TempData["Region"]), "Semua", new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.Label("LocationId", "Lokasi", new { @class = "col-lg-4 u-control-label" })
+                        <div class="col-lg-8">
+                            @Html.DropDownList("LocationId", new SelectList(Model.Locations, "Id", "Name", TempData["Location"]), "Semua", new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.Label("StatusId", "Status", new { @class = "col-lg-4 u-control-label" })
+                        <div class="col-lg-8">
+                            @Html.DropDownList("StatusId", new SelectList(Model.Statuses, "Key", "Value", TempData["Status"]), "Semua", new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-lg-12">
+                            <button type="submit" class="btn btn-default u-next-toggle-btn">Cari</button>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @if (Model.ExamScheduleRegistrations != null)
+            {
+                <div name="exam-schedule-container">
+                    <div class="u-panel col-lg-12" style="margin-top: 20px" name="exam-schedule">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>No. Peserta Ujian</th>
+                                    <th>Sertifikasi & Subjek Ujian</th>
+                                    <th>Tanggal & Wakti Ujian</th>
+                                    @*<th>Status Kepersertaan</th>*@
+                                    <th>Jenis Kepesertaan</th>
+                                    <th>Lokasi & Wilayah</th>
+                                    <th>Dokumen</th>
+                                    <th>Status Registrasi</th>
+                                    <th>Status Pembayaran</th>
+                                    <th>Pembayaran</th>
+                                    <th>Catatan</th>
+                                    <th>Kartu Ujian</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @*                                @{ Model.GetPaymentStatus(Model.ExamScheduleRegistrations); }*@
+                                @foreach (var item in Model.ExamScheduleRegistrations)
+                                {
+                                    <tr>
+                                        <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.Course.Certification.CertificationMembers.Where(x => item.ExamScheduleRegistration.Date >= x.Date && item.ExamScheduleRegistration.Date <= x.Date.AddYears(x.Certification.Duration) && x.MemberId == item.ExamScheduleRegistration.MemberId).LastOrDefault().ExamMemberId</td>
+                                        <td>@(Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.Course.Certification.Name + ", " + Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.Course.Name)</td>
+                                        <td>@(Model.GetExamScheduleLocation(item.ExamScheduleLocationId).GetStartDateTime().ToString("dd MMMM yyyy") + ", " + Model.GetExamScheduleLocation(item.ExamScheduleLocationId).GetStartDateTime().TimeOfDay.ToTime() + " - " + @Model.GetExamScheduleLocation(item.ExamScheduleLocationId).GetEndDateTime().TimeOfDay.ToTime())</td>
+                                        @*<td>@Model.GetStatus(item.ExamScheduleLocation.ExamSchedule.CourseId, item.ExamScheduleRegistration.MemberId, item)</td>*@
+                                        <td>@item.ExamScheduleRegistration.MembershipType.Name</td>
+                                        <td>@(Model.GetExamScheduleLocation(item.ExamScheduleLocationId).Location.Name + ", " + Model.GetRegion(Model.GetExamScheduleLocation(item.ExamScheduleLocationId).Location.RegionId))</td>
+                                        <td><a href="/Document/Index?registrationDetailId=@item.Id" class="btn btn-link">Lihat Dokumen</a></td>
+										<td>
+                                            @(Model.GetVerified(item.Id) == 0 ? "Belum Diverifikasi" :
+                                    (Model.GetVerified(item.Id) == 1 ? "Diterima" : "Ditolak"))
+                                        </td>
+                                        <td>
+                                            @Model.GetPaymentStatusById(item)
+                                        </td>
+                                        <td>
+                                            @if (Model.GetPaymentStatusById(item) == "Pembayaran Gagal" ||
+Model.GetPaymentStatusById(item) == "Belum Terbayar")
+                                            {
+                                                <a href="@Url.Action("Payment", "ExamScheduleRegistration")?id=@Model.GetPaymentCode(item)" target="_blank">Bayar</a>
+                                            }
+                                        </td>
+                                        <td>
+                                            @(item.ExamScheduleVerifications.Count() < 1 ? "" :
+                                        item.ExamScheduleVerifications.OrderByDescending(x => x.Date).FirstOrDefault().Description)
+                                        </td>
+                                        <td><button type="button" class="btn btn-default btn-view" data-id="@item.ExamScheduleLocation.ExamSchedule.Course.CertificationId-@item.ExamScheduleLocation.ExamSchedule.PeriodId">Lihat</button></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    @*@if (TempData["Certification"] != null && TempData["Period"] != null)
+                    {
+                        <div class="col-lg-12">
+                            <button type="button" class="btn btn-default btn-view">Lihat kartu Ujian</button>
+                        </div>
+                    }*@
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script type="text/javascript">
+        $('#RegionId').find('option').first().val(-1);
+
+        $('#CertificationId').change(function (e) {
+            $('#viewExamCard').attr('href', 'ExamSchedule/Previewed?id=' + $(this).val() + '&period=' + $('#PeriodId').val());
+        });
+
+        $('#PeriodId').change(function (e) {
+            $('#viewExamCard').attr('href', 'ExamSchedule/Previewed?id=' + $('#CertificationId').val() + '&period=' + $(this).val());
+        });
+    </script>
+    <script src="~/Scripts/ExamScheduleRegistration/index-script.js"></script>
+}

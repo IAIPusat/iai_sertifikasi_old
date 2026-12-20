@@ -1,0 +1,422 @@
+﻿@model IAICertification.ViewModels.Certification.EditViewModel
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Sertifikasi
+}
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">Ubah Sertifikasi</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            @foreach (var Certification in Model.SelectedCertifications)
+    {
+        using (Html.BeginForm("Create", "Certification", FormMethod.Post, new { @id = "form" }))
+        {
+            @Html.AntiForgeryToken();
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-12" style="text-align: center">
+                            <img name="Certification.Image" src="@(Certification.Image == null || Certification.Image == "" ? "/Content/Images/ikatan-akuntansi-indonesia.png" : "/Files/" + Certification.Image)" height="200" width="200" alt="Alternate Text" />
+                            <input type="file" name="Certification.Image" value="" style="display: none" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-4">
+                            @Html.Hidden("Certification.Id", Certification.Id)
+                            @Html.Label("Certification.Code", "Kode")
+                        </div>
+                        <div class="col-md-8">
+                            @Html.TextBox("Certification.Code", Certification.Code, new { @class = "form-control", @maxlength = "2", @validationName = "Kode", @compare = "2" })
+                            <span class="red-text" type="error-msg" for="Certification.Code"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-4">
+                            @Html.Label("Certification.Name", "Nama")
+                        </div>
+                        <div class="col-md-8">
+                            @Html.TextBox("Certification.Name", Certification.Name, new { @class = "form-control", @validationName = "Nama", @compare = "2" })
+                            <span class="red-text" type="error-msg" for="Certification.Name"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-4">
+                            @Html.Label("Certification.Duration", "Masa Berlaku")
+                        </div>
+                        <div class="col-md-8">
+                            <div class="input-group">
+                                @Html.TextBox("Certification.Duration", Certification.Duration, new { @class = "form-control", @type = "number", @validationName = "Durasi", @compare = "1", @min = "1" })
+                                <span class="input-group-addon">Tahun</span>
+                            </div>
+                            <span class="red-text" type="error-msg" for="Certification.Duration"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-4">
+                            @Html.Label("Certification.Requirement", "Persyaratan")
+                        </div>
+                        <div class="col-md-8">
+                            <input type="checkbox" id="Certification.Requirement" name="Certification.Requirement" class="form-control" @(Certification.Requirement == 1 ? "checked" : "") /> IAI Membership
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-4">
+                            @Html.Label("Certification.ValidFrom", "Tanggal Mulai Efektif")
+                        </div>
+                        <div class="col-md-8">
+                            <div class="input-group date">
+                                <input id="validFrom" name="Certification.ValidFrom" value="@Certification.ValidFrom.ToString("dd MMMM yyyy")" type="datetime" class="form-control" validationName="Tanggal mulai efektif" compare="Certification.ValidTo" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                            <span class="red-text" type="error-msg" for="Certification.ValidFrom"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-4">
+                            @Html.Label("Certification.ValidTo", "Tanggal Akhir Efektif")
+                        </div>
+                        <div class="col-md-8">
+                            <div class="input-group date">
+                                <input id="validTo" name="Certification.ValidTo" value="@(Certification.ValidTo.HasValue ? Certification.ValidTo.Value.ToString("dd MMMM yyyy") : "")" type="datetime" class="form-control" validationName="Tanggal akhir efektif" compare="Certification.ValidFrom" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                            <span class="red-text" type="error-msg" for="Certification.ValidTo"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-4">
+                            @Html.Label("Certification.CertificateTemplate", "Template Sertifikat")
+                        </div>
+                        <div class="col-md-8">
+                            @Html.TextBox("Certification.CertificateTemplate", (Certification.CertificateTemplate ?? ""), new { @class = "form-control" })
+                            <span class="red-text" type="error-msg" for="Certification.CertificateTemplate"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr />
+        <div class="form-group">
+            <ul class="nav nav-tabs">
+                <li class="active"><a to="document">Dokumen</a></li>
+                <li><a to="course">Subjek Ujian</a></li>
+                <li><a to="membershipType">Jenis Kepesertaan</a></li>
+                <li><a to="rule">Peraturan Teknis</a></li>
+                <li><a to="agreement">Surat Pernyataan</a></li>
+            </ul>
+        </div>
+
+        <div name="document" class="u-panel">
+            <div class="panel-button-group">
+                <button type="button" class="btn btn-default btn-modal">
+                    <i class="fa fa-search" aria-hidden="true"></i> Cari Dokumen
+                </button>
+            </div>
+            <hr />
+            <div class="row">
+                <div class="col-lg-12">
+                    <table class="table" name="documentTable">
+                        <thead>
+                            <tr>
+                                <th>Dokumen</th>
+                                <th>Hapus</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var temp in Certification.DocumentTypes)
+                    {
+                        <tr>
+                            <td>
+                                <input type="hidden" name="id" value="@temp.Id" />
+                                <span>@temp.Name</span>
+                            </td>
+                            <td>
+                                <i class="fa fa-trash"></i>
+                                <input type="hidden" value="@temp.Description" />
+                            </td>
+                        </tr>
+            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div name="course" class="hidden u-panel">
+            <div class="row">
+                <div class="col-lg-3">
+                    <div class="form-group">
+                        @Html.Label("Course", "Subjek Ujian", new { @class = "control-label" })
+                        @Html.TextBox("Course", "", new { @class = "form-control", @validationName = "Subjek ujian", @table = "courseTable" })
+                        <span class="red-text" type="error-msg" for="Course"></span>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="form-group">
+                        @Html.Label("CorrectorCount", "Jumlah Korektor / Peserta", new { @class = "control-label" })
+                        @Html.TextBox("CorrectorCount", "", new { @class = "form-control", @type = "number", @validationName = "Jumlah korektor / peserta", @compare = "0" })
+                        <span class="red-text" type="error-msg" for="CorrectorCount"></span>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        @Html.Label("Description", "Keterangan", new { @class = "control-label" })
+                        @Html.TextBox("Description", "", new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <div class="form-group">
+                        <label class="control-label"></label>
+                        <button type="button" class="form-control btn btn-danger" btn-type="save">Simpan</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <table class="table must-exists" name="courseTable" validationName="Subjek ujian">
+                        <thead>
+                            <tr>
+                                <th>Subjek Ujian</th>
+                                <th>Jumlah Korektor</th>
+                                <th>Keterangan</th>
+                                <th>Hapus</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var temp in Certification.Courses)
+                    {
+                        <tr>
+                            <td>
+                                <input type="hidden" name="id" value="@temp.Id" />
+                                <span>@temp.Name</span>
+                            </td>
+                            <td>@temp.CourseHistories.Where(x => x.ValidTo == null).LastOrDefault().CorrectorCount</td>
+                            <td>@temp.Description</td>
+                            <td>
+                                <div class="btn-group">
+                                    <i class="btn fa fa-edit"></i>
+                                    <i class="btn fa fa-trash"></i>
+                                </div>
+                            </td>
+                        </tr>
+            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <span class="red-text" type="error-msg" for="courseTable"></span>
+        </div>
+
+        <div name="membershipType" class="hidden u-panel">
+            <div class="panel-button-group">
+                <button type="button" class="btn btn-default btn-modal">
+                    <i class="fa fa-search" aria-hidden="true"></i> Cari Jenis Kepesertaan
+                </button>
+            </div>
+            <hr />
+            <div class="row">
+                <div class="col-lg-12">
+                    <table class="table must-exists" name="membershipTypeTable" validationName="Jenis kepesertaan">
+                        <thead>
+                            <tr>
+                                <th>Jenis Kepesertaan</th>
+                                <th>Pembayaran dalam Paket</th>
+                                <th>Hapus</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var temp in Certification.CertificationMembershipTypes)
+                    {
+                        <tr>
+                            <td>
+                                <input type="hidden" name="id" value="@temp.MembershipType.Id" />
+                                <span>@temp.MembershipType.Name</span>
+                            </td>
+                            <td><input type="checkbox" @(temp.Packet > 0 ? "checked=\"checked\"" : "") /></td>
+                            <td>
+                                <i class="fa fa-trash"></i>
+                                <input type="hidden" value="@temp.MembershipType.Description" />
+                            </td>
+                        </tr>
+            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <span class="red-text" type="error-msg" for="membershipTypeTable"></span>
+        </div>
+
+        <div name="rule" class="hidden u-panel">
+            <div class="form-horizontal">
+                <div class="col-lg-12">
+                    <div class="form-group">
+                        <textarea name="Certification.Rule-@Certification.Id" validationName="Peraturan teknis" class="ckeditor">@Server.HtmlDecode(Certification.Rule)</textarea>
+                        <span class="red-text" type="error-msg" for="Certification.Rule-@Certification.Id"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div name="agreement" class="hidden u-panel">
+            <div class="form-horizontal">
+                <div class="col-lg-12">
+                    <div class="form-group">
+                        <textarea name="Certification.Agreement-@Certification.Id" validationName="Surat Pernyataan" class="ckeditor">@Server.HtmlDecode(Certification.Agreement)</textarea>
+                        <span class="red-text" type="error-msg" for="Certification.Agreement-@Certification.Id"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr />
+        <div class="form-group">
+            <div class="row">
+                <div class="col-md-2">
+                    @Html.Label("Certification.Description", "Keterangan")
+                </div>
+                <div class="col-md-10">
+                    @Html.TextArea("Certification.Description", Certification.Description, new { @class = "form-control" })
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-button-group">
+            <button type="submit" class="btn btn-danger">Simpan</button>
+            <button type="button" class="btn btn-default" btn-type="back">Kembali</button>
+        </div>
+}
+        <hr />
+}
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="documentModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="exampleModalLabel">Tambah Dokumen</h4>
+            </div>
+            <div class="modal-body">
+                <table class="table" saveAs="document">
+                    <thead>
+                        <tr>
+                            <th>@Html.CheckBox("select-all")</th>
+                            <th>Dokumen</th>
+                            <th>Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.AllDocumentTypes)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.Hidden(item.Id.ToString(), item.Id)
+                                    @Html.CheckBox("select")
+                                </td>
+                                <td>
+                                    @item.Name
+                                </td>
+                                <td>@item.Description</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Kembali</button>
+                <button type="button" class="btn btn-danger" btn-type="save">Simpan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="membershipTypeModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="exampleModalLabel">Tambah Jenis Kepesertaan</h4>
+            </div>
+            <div class="modal-body">
+                <table class="table" saveAs="membershipType">
+                    <thead>
+                        <tr>
+                            <th>@Html.CheckBox("select-all")</th>
+                            <th>Jenis Kepesertaan</th>
+                            <th>Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.AllMembershipTypes)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.Hidden(item.Id.ToString(), item.Id)
+                                    @Html.CheckBox("select")
+                                </td>
+                                <td>
+                                    @item.Name
+                                </td>
+                                <td>@item.Description</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Kembali</button>
+                <button type="button" class="btn btn-danger" btn-type="save">Simpan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/ckeditor/ckeditor.js"></script>
+    <script src="~/Scripts/Certification/script.js"></script>
+    <script src="~/Scripts/Certification/edit-script.js"></script>
+}

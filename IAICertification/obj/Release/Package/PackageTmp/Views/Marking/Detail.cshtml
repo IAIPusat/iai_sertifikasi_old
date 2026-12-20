@@ -1,0 +1,142 @@
+﻿@model IAICertification.ViewModels.Marking.IndexViewModel
+@{
+    ViewBag.Title = "Correction";
+    Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+}
+
+<div>
+    <br />
+    <div class="row">
+        <div class="panel">
+            <div class="panel-header">
+                <h3 class="panel-title">Koreksi Ujian</h3>
+            </div>
+            <div class="panel-body">
+                @using (Html.BeginForm("Detail", "Marking", FormMethod.Post, new { @class = "form-horizontal", @id = "form-correction" }))
+                {
+                    @Html.AntiForgeryToken();
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                @Html.Label("CertificationId", "Sertifikasi", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-8">
+                                    @Html.DropDownList("CertificationId", new SelectList(Model.Certifications, "Id", "Name", TempData["CertificationId"]), "Pilih Sertifikasi", new { @class = "form-control", @validationName = "Sertifikasi", @value = TempData["CertificationId"] })
+                                    <span class="red-text" type="error-msg" for="CertificationId"></span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("CourseId", "Subjek Ujian", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-8">
+                                    @Html.DropDownList("CourseId", new SelectList(Model.Courses, "Id", "Name", TempData["CourseId"]), "Pilih Subjek Ujian", new { @class = "form-control", @validationName = "Subjek ujian", @value = TempData["CourseId"] })
+                                    <span class="red-text" type="error-msg" for="CourseId"></span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("PeriodId", "Periode", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-8">
+                                    @Html.DropDownList("PeriodId", new SelectList(Model.Periods, "Id", "Name", TempData["PeriodId"]), "Pilih Periode", new { @class = "form-control", @validationName = "Periode", @value = TempData["PeriodId"] })
+                                    <span class="red-text" type="error-msg" for="PeriodId"></span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("ExamDate", "Tanggal Ujian", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-8">
+                                    @Html.DropDownList("ExamDate", new SelectList(Model.ExamDates, "Date", "Date", TempData["ExamDate"]), "Pilih Tanggal Ujian", new { @class = "form-control", @validationName = "Tanggal ujian", @value = TempData["ExamDate"] })
+                                    <span class="red-text" type="error-msg" for="ExamDate"></span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("StartTime", "Waktu Ujian", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-8">
+                                    @Html.DropDownList("StartTime", new SelectList(Model.StartTimes, TempData["StartTime"]), "Pilih Waktu Ujian", new { @class = "form-control", @validationName = "Waktu ujian", @value = TempData["StartTime"] })
+                                    <span class="red-text" type="error-msg" for="StartTime"></span>
+                                </div>
+                                <div class="col-lg-2">
+                                    <button class="btn btn-primary btn-search" type="button">Cari</button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-lg-12">
+                                    <table class="table table-bordered" id="table_correction" style="width: 100%;">
+                                        <thead>
+                                            <tr>
+                                                <th>No</th>
+                                                <th>Nomor Peserta Ujian</th>
+                                                <th>Nomor Anggota</th>
+                                                <th>Komponen</th>
+                                                <th>Nilai</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @{ int i = 1; }
+                                            @foreach (var item in Model.Exams)
+                                            {
+                                                <tr>
+                                                    <td>@i</td>
+                                                    <td>@item.ExamMemberId</td>
+                                                    <td>@(item.Member.MemberId == null || item.Member.MemberId == "" ? "" : item.Member.MemberId)</td>
+                                                    <td>Pilihan Ganda</td>
+                                                    <td>@(item.MultipleChoiceCount == 0 ? "-" : item.MultipleChoiceScore.ToString())</td>
+                                                    <td>
+                                                        @if (item.Deadline >= DateTime.Now.Date)
+                                                        {
+                                                            <a href="/ExamScore/Create?id=@item.RegistrationDetailId" class="btn btn-primary" target="_blank">@(item.IsCorrected ? "Ubah " : "")Koreksi</a>
+                                                        }
+                                                        else
+                                                        {
+                                                            <span>Sudah Lewat Deadline</span>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>@i</td>
+                                                    <td>@item.ExamMemberId</td>
+                                                    <td>@(item.Member.MemberId == null || item.Member.MemberId == "" ? "" : item.Member.MemberId)</td>
+                                                    <td>Isian</td>
+                                                    <td>@(item.EssayCount == 0 ? "-" : item.EssayScore.ToString())</td>
+                                                    <td>
+                                                        @if (item.Deadline >= DateTime.Now.Date)
+                                                        {
+                                                            <a href="/ExamScore/Create?id=@item.RegistrationDetailId" class="btn btn-primary" target="_blank">@(item.IsCorrected ? "Ubah " : "")Koreksi</a>
+                                                        }
+                                                        else
+                                                        {
+                                                            <span>Sudah Lewat Deadline</span>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>@i</td>
+                                                    <td>@item.ExamMemberId</td>
+                                                    <td>@(item.Member.MemberId == null || item.Member.MemberId == "" ? "" : item.Member.MemberId)</td>
+                                                    <td>Studi Kasus</td>
+                                                    <td>@(item.CasesCount == 0 ? "-" : item.CasesScore.ToString())</td>
+                                                    <td>
+                                                        @if (item.Deadline >= DateTime.Now.Date)
+                                                        {
+                                                            <a href="/ExamScore/Create?id=@item.RegistrationDetailId" class="btn btn-primary" target="_blank">@(item.IsCorrected ? "Ubah " : "")Koreksi</a>
+                                                        }
+                                                        else
+                                                        {
+                                                            <span>Sudah Lewat Deadline</span>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                                i++;
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {	
+    <script src="~/Scripts/Marking/detail-script.js"></script>
+}

@@ -1,0 +1,69 @@
+﻿@model IAICertification.ViewModels.ExamResult.IndexPostViewModel
+
+@{
+    ViewBag.Title = "View";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Transfer Nilai dan Status Kelulusan
+}
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">Transfer Nilai dan Status Kelulusan</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-horizontal">
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.StartDate, "Tanggal Mulai Ujian", htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            <div class="input-group date">
+                                <input id="StartDate" name="StartDate" type="datetime" class="form-control" validationName="Tanggal mulai" compare="EndDate" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                            <span class="red-text" type="error-msg" for="StartDate"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.EndDate, "Tanggal Akhir Ujian", htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            <div class="input-group date">
+                                <input id="EndDate" name="EndDate" type="datetime" class="form-control" validationName="Tanggal akhir" compare="StartDate" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                            <span class="red-text" type="error-msg" for="EndDate"></span>
+                        </div>
+                    </div>
+
+                    <div class="panel-button-group">
+                        <button type="button" class="btn btn-danger btn-save">Transfer</button>
+                        <button type="button" class="btn btn-default" btn-type="back">Kembali</button>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/ExamResult/index-script.js"></script>
+}

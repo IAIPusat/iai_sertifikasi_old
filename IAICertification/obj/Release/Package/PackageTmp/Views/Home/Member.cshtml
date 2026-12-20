@@ -1,0 +1,126 @@
+﻿@model IAICertification.ViewModels.Home.MemberViewModel
+@using IAICertification.Extensions
+@using IAICertification.Constants;
+@{
+    ViewBag.Title = "Member";
+    Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+}
+
+<div class="panel">
+    <div class="panel-header">
+        <h3 class="panel-title">Dashboard Sertifikasi</h3>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            @if (Session[Key.LOGIN_TYPE].ToString() == Key.MEMBER)
+            {
+                <div class="col-lg-12">
+                    <p><h3 style="margin-top: 0">Selamat datang "@Model.MemberName" di portal ujian Sertifikasi.</h3></p>
+                    <p><h4 style="text-align: justify; margin-bottom: 20px">silahkan akses "Registrasi Ujian" untuk melakukan registrasi ujian Sertifikasi di IAI yang telah terjadwal.</h4></p>
+                </div>
+                <div class="col-lg-12">
+                    <div class="panel panel-warning">
+                        <div class="panel-heading">Notice</div>
+                        <div class="panel-body">
+                            @if (Model.CloseExamSchedule != null)
+                            {
+                            <p>Ujian Terdekat Anda adalah:</p>
+                            <div class="row">
+                                <div class="col-lg-2">Sertifikasi</div>
+                                <div class="col-lg-8">: @Model.CloseExamSchedule.ExamScheduleLocation.ExamSchedule.Course.Certification.Name</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-2">Subjek Ujian</div>
+                                <div class="col-lg-8">: @Model.CloseExamSchedule.ExamScheduleLocation.ExamSchedule.Course.Name</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-2">Tanggal, Waktu</div>
+                                <div class="col-lg-8">: @Model.CloseExamSchedule.ExamScheduleLocation.ExamSchedule.ExamDate.ToString("dd MMMM yyyy"), @Model.CloseExamSchedule.ExamScheduleLocation.GetStartDateTime().TimeOfDay.ToTime() - @Model.CloseExamSchedule.ExamScheduleLocation.GetEndDateTime().TimeOfDay.ToTime()</div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col-lg-2">Lokasi</div>
+                                <div class="col-lg-8">: @Model.CloseExamSchedule.ExamScheduleLocation.Location.Name</div>
+                            </div>
+                            <p>Silahkan persiapkan diri Anda dari sekarang untuk melaksanakan ujian.</p>
+                            }
+                            else
+                            {
+                                <p>Anda tidak memiliki jadwal ujian untuk 7 hari kedepan.</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-12">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="panel panel-success">
+                                <div class="panel-body" style="padding-bottom: 10px; margin: 0">
+                                    <div style="display: inline-block">
+                                        UJIAN TERDAFTAR
+                                        <h3 style="margin-top: 0">@Model.RegisteredExamSchedule Ujian</h3>
+                                    </div>
+                                    <div style="display: inline-block; float: right">
+                                        <h1 style="margin-top: 0"><span class="fa fa-pencil"></span></h1>
+                                    </div>
+                                </div>
+                                <div class="panel-footer">
+                                    <a href="@Url.Action("Index", "ExamScheduleRegistration")">Lihat</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="panel panel-success">
+                                <div class="panel-body" style="padding-bottom: 10px; margin: 0">
+                                    <div style="display: inline-block">
+                                        UJIAN TERJADWAL
+                                        <h3 style="margin-top: 0">@Model.ScheduledExamSchedule Ujian</h3>
+                                    </div>
+                                    <div style="display: inline-block; float: right">
+                                        <h1 style="margin-top: 0"><span class="fa fa-pencil"></span></h1>
+                                    </div>
+                                </div>
+                                <div class="panel-footer">
+                                    <a href="@Url.Action("Create", "ExamScheduleRegistration")">Lihat</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="panel panel-success">
+                                <div class="panel-body" style="padding-bottom: 10px; margin: 0">
+                                    <div style="display: inline-block">
+                                        UJIAN LULUS
+                                        <h3 style="margin-top: 0">@Model.PassedExamSchedule Ujian</h3>
+                                    </div>
+                                    <div style="display: inline-block; float: right">
+                                        <h1 style="margin-top: 0"><span class="fa fa-pencil"></span></h1>
+                                    </div>
+                                </div>
+                                <div class="panel-footer">
+                                    <a href="@Url.Action("Detail", "ExamScore")">Lihat</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="panel panel-success">
+                                <div class="panel-body" style="padding-bottom: 10px; margin: 0">
+                                    <div style="display: inline-block">
+                                        UJIAN MENGULANG
+                                        <h3 style="margin-top: 0">@Model.FailedExamSchedule Ujian</h3>
+                                    </div>
+                                    <div style="display: inline-block; float: right">
+                                        <h1 style="margin-top: 0"><span class="fa fa-pencil"></span></h1>
+                                    </div>
+                                </div>
+                                <div class="panel-footer">
+                                    <a href="@Url.Action("Detail", "ExamScore")">Lihat</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

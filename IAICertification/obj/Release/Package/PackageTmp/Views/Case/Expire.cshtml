@@ -1,0 +1,378 @@
+﻿@model IAICertification.ViewModels.Case.ExpireViewModel
+
+@{
+    ViewBag.Title = "Setting";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Soal dan Daluarsa Soal
+}
+
+<div class="content">
+    @{ int j = 0; }
+    @foreach (var item in Model.CaseHeaders)
+    {
+        <div class="panel">
+            <div class="panel-header">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <h3 class="panel-title">Atur Soal</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-body">
+                @using (Html.BeginForm("Expire", "Case", FormMethod.Post, new { id = "form" }))
+    {
+            @Html.AntiForgeryToken();
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-2">
+                                @Html.Label("CertificationName", "Sertifikasi")
+                            </div>
+                            <div class="col-md-10">
+                                @Html.TextBox("CertificationName", item.Course.Certification.Name, new { @class = "form-control", @disabled = "disabled" })
+                                <span class="red-text">
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-2">
+                                @Html.Label("CourseName", "Subjek Ujian")
+                            </div>
+                            <div class="col-md-10">
+                                @Html.TextBox("CourseName", item.Course.Name, new { @class = "form-control", @disabled = "disabled" })
+                                <span class="red-text">
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-2">
+                                @Html.Label("CaseTypeName", "Jenis Soal")
+                            </div>
+                            <div class="col-md-10">
+                                @Html.TextBox("CaseTypeName", item.CaseRole.Name, new { @class = "form-control", @disabled = "disabled" })
+                                <span class="red-text">
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-2">
+                                @Html.Label("CaseDifficultyName", "Jenis Soal")
+                            </div>
+                            <div class="col-md-10">
+                                @Html.TextBox("CaseDifficultyName", item.CaseType.Name, new { @class = "form-control", @disabled = "disabled" })
+                                <span class="red-text">
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-2">
+                                @Html.Label("CaseDifficultyName", "Tingkat Kesulitan Soal")
+                            </div>
+                            <div class="col-md-10">
+                                @Html.TextBox("CaseDifficultyName", Model.Cases.ElementAt(j).FirstOrDefault().CaseDifficulty.Name, new { @class = "form-control", @disabled = "disabled" })
+                                <span class="red-text">
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-2">
+                                @Html.Label("EfectiveStartDate", "Tanggal Mulai Efektif")
+                            </div>
+                            <div class="col-md-10">
+                                <div class="input-group date">
+                                    <input id="EfectiveStartDate" name="EfectiveStartDate" compare="EfectiveEndDate" validationName="Tanggal mulai efektif" type="datetime" class="form-control" value="" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                                <span class="red-text" type="error-msg" for="EfectiveStartDate"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-2">
+                                @Html.Label("EfectiveEndDate", "Tanggal Akhir Efektif")
+                            </div>
+                            <div class="col-md-10">
+                                <div class="input-group date">
+                                    <input id="EfectiveEndDate" name="EfectiveEndDate" compare="EfectiveStartDate" validationName="Tanggal akhir efektif" type="datetime" class="form-control" value="" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                                <span class="red-text" type="error-msg" for="EfectiveEndDate"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-2">
+                                @Html.Label("ExpireDate", "Tanggal Kadaluarsa")
+                            </div>
+                            <div class="col-md-10">
+                                <div class="input-group date">
+                                    <input id="ExpireDate" name="ExpireDate" validationName="Tanggal kadaluarsa" type="datetime" class="form-control" value="" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                                <span class="red-text" type="error-msg" for="ExpireDate"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-2">
+                                @Html.Label("Duration", "Durasi Pakai")
+                            </div>
+                            <div class="col-md-10">
+                                <input id="Duration" name="Duration" validationName="Durasi pakai" type="number" class="form-control" value="" min="0" compare="1" />
+                                <span class="red-text" type="error-msg" for="Duration"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-2"></div>
+                            <div class="col-md-10">
+                                <button type="submit" class="btn btn-danger">Simpan</button>
+                                <button type="button" class="btn btn-default" btn-type="back">Kembali</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <br />
+            <div class="form-group">
+                <ul class="nav nav-tabs">
+                    <li class="active"><a to="tutor">Menambahkan Daluarsa Soal</a></li>
+                </ul>
+            </div>
+            <div class="u-panel" name="expire">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>@Html.CheckBox("select-all")</th>
+                                    <th>ID Detail Soal</th>
+                                    <th>Histori Pakai</th>
+                                    <th>Tanggal Mulai Efektif</th>
+                                    <th>Tanggal Akhir Efektif</th>
+                                    <th>Tanggal Daluarsa</th>
+                                    <th>Durasi Pakai</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{int i = 0;}
+                                @foreach (var child in Model.Cases.ElementAt(j))
+                    {
+                        <tr>
+                            <td>
+                                @Html.CheckBox("chkCases", new { @class = "chkCases", @caseId = child.Id })
+                            </td>
+                            <td>@child.Id</td>
+                            <td>@child.ExamCases.Count</td>
+                            <td>@(child.EfectiveStartDate.HasValue ? child.EfectiveStartDate.Value.ToString("dd MMMM yyyy") : "")</td>
+                            <td>@(child.EfectiveEndDate.HasValue ? child.EfectiveEndDate.Value.ToString("dd MMMM yyyy") : "")</td>
+                            <td>@(child.ExpiredDate.HasValue ? child.ExpiredDate.Value.ToString("dd MMMM yyyy") : "")</td>
+                            <td>@child.Duration</td>
+                            <td>
+                                <button data="@child.Id" type="button" class="btn btn-primary btnSee">Lihat</button>
+                            </td>
+                        </tr>
+            i++;
+        }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="panel-button-group">
+                    <button type="button" class="btn btn-danger btn-modal pull-left">Pilih</button>
+                </div>
+            </div>
+}
+            </div>
+        </div>
+        j++;
+    }
+</div>
+
+<div class="modal fade" id="modalPilih" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Atur Soal</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <div class="input-group date">
+                                <input id="ExpireDate" name="ExpireDate" placeholder="Tanggal Kadaluarsa" type="datetime" class="form-control" value="" validationName="Tanggal kadaluarsa" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                            <span class="red-text" type="error-msg" for="ExpireDate"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.TextBox("Duration", "", new { @class = "form-control", @placeholder = "Durasi Pakai", @type = "number", @min = 0, @compare = 1, @validationName = "Durasi pakai" })
+                            <span class="red-text" type="error-msg" for="Duration"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" btn-type="save">Simpan</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Kembali</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="caseModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="exampleModalLabel">Lihat Soal</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row u-next-toggle">
+                    <div class="col-lg-12 form-horizontal" style="max-height: 470px; overflow-y: scroll">
+                        <div class="col-lg-12">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <div class="row">
+                                        <div class="form-group">
+                                            @Html.Label("Region", "Silabus", new { @class = "col-lg-12 u-control-label" })
+                                            <div class="col-lg-12">
+                                                @Html.TextBox("Silabus", "", new { @class = "form-control", @disabled = "disabled" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="form-group">
+                                        @Html.Label("Region", "Materi", new { @class = "col-lg-12 u-control-label" })
+                                        <div class="col-lg-12">
+                                            @Html.TextBox("Materi", "", new { @class = "form-control", @disabled = "disabled" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="row">
+                                        <div class="form-group">
+                                            @Html.Label("Region", "Level Pemahaman", new { @class = "col-lg-12 u-control-label" })
+                                            <div class="col-lg-12">
+                                                @Html.TextBox("Level", "", new { @class = "form-control", @disabled = "disabled" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("Region", "Sub Materi", new { @class = "col-lg-12 u-control-label" })
+                            <div class="col-lg-12">
+                                @Html.TextBox("Submateri", "", new { @class = "form-control", @disabled = "disabled" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("Region", "Tingkat Kesulitan", new { @class = "col-lg-12 u-control-label" })
+                            <div class="col-lg-12">
+                                @Html.TextBox("Kesulitan", "", new { @class = "form-control", @disabled = "disabled" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("Region", "Soal", new { @class = "col-lg-12 u-control-label" })
+                            <div class="col-lg-12">
+                                <div contenteditable="false" name="Case" id="Case" class="ck-editor editor-answer" style="min-height: 100px;"></div>
+                            </div>
+                        </div>
+                        <div class="form-group hidden">
+                            @Html.Label("Region", "Gambar Soal", new { @class = "col-lg-12 u-control-label" })
+                            <div class="col-lg-12">
+                                <img style="max-width: 100%; max-height: 200px" name="Image" id="Image" alt="Gambar rusak" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("Region", "Jawaban", new { @class = "col-lg-12 u-control-label" })
+                            <div class="col-lg-12 choiceAnswer hidden">
+                                <div class="input-group choice">
+                                    <span class="input-group-addon" id="basic-addon1">
+                                    </span>
+                                    <span class="input-group-addon" id="basic-addon1">
+                                        <input type="radio" class="form-check-input" name="answers[0]" id="answers-0" value="0" disabled>
+                                    </span>
+                                    <div contenteditable="false" name="AnswerChoice" class="choicesAnswer"></div>
+                                    @*<input type="text" class="form-control" placeholder="" aria-describedby="basic-addon1" disabled>*@
+                                    <img style="padding: 5px; max-height: 100px" />
+                                </div>
+                            </div>
+                            <div class="col-lg-12 essayAnswer hidden">
+                                <div contenteditable="false" name="Answer" id="Answer" class="" style="min-height: 100px;"></div>
+                                @*<textarea class="form-control" disabled="disabled" name="Answer"></textarea>*@
+                                @*@Html.TextBox("Answer", "", new { @class = "form-control", @disabled = "disabled" })*@
+                            </div>
+                            <div class="col-lg-12 caseAnswer hidden">
+                                <div contenteditable="false" name="Answer" id="Answer" class="" style="min-height: 100px;"></div>
+                                @*@Html.TextArea("Answer", "", new { @class = "form-control", @rows = 5, @disabled = "disabled" })*@
+                            </div>
+                        </div>
+                        <div class="form-group answerImage hidden">
+                            @Html.Label("Region", "Gambar Jawaban", new { @class = "col-lg-12 u-control-label" })
+                            <div class="col-lg-12">
+                                <img style="max-height: 100px" name="AnswerImage" id="Image" alt="Gambar rusak" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("Region", "Grup ke soal", new { @class = "col-lg-12 u-control-label" })
+                            <div class="col-lg-12">
+                                @Html.TextBox("Group", "", new { @class = "form-control", @disabled = "disabled" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("Region", "Referensi", new { @class = "col-lg-12 u-control-label" })
+                            <div class="col-lg-12">
+                                @Html.TextArea("Referensi", "", new { @class = "form-control", @disabled = "disabled" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/Case/expire-script.js"></script>
+}

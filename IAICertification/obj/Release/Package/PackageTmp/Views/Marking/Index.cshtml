@@ -1,0 +1,102 @@
+﻿@model IAICertification.ViewModels.Marking.IndexViewModel
+@using IAICertification.Extensions
+@{
+    ViewBag.Title = "History Koreksi Ujian";
+    Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+}
+
+<div>
+    <br />
+    <div class="row">
+        <div class="panel">
+            <div class="panel-header">
+                <h3 class="panel-title">History Koreksi Ujian</h3>
+            </div>
+            <div class="panel-body">
+                <div class="form-horizontal">
+                    <hr class="navbar-inverse" />
+
+                    <div class="row u-next-toggle">
+                        <div class="col-lg-12">
+                            <table class="table table-bordered u-ble-center tableHistory">
+                                <thead>
+                                    <tr>
+                                        <th>Sertifikasi</th>
+                                        <th>Periode</th>
+                                        <th>Subjek Ujian</th>
+                                        <th>Tanggal Ujian</th>
+                                        <th>Waktu Ujian</th>
+                                        <th>Deadline</th>
+                                        <th>Jumlah Dikoreksi</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.Histories)
+                                    {
+                                        <tr>
+                                            <td>@item.ExamSchedule.Period.Certification.Name</td>
+                                            <td>@item.ExamSchedule.Period.Name</td>
+                                            <td>@item.ExamSchedule.Course.Name</td>
+                                            <td>@item.ExamSchedule.ExamDate.ToString("dd MMMM yyyy")</td>
+                                            <td>@item.ExamSchedule.StartTime.ToTime()</td>
+                                            <td>@item.Deadline.ToString("dd MMMM yyyy")</td>
+                                            <td>@((float)item.NumberOfCorrectionDone) / @((float)item.NumberOfExaminee)</td>
+                                            <td>@item.Status</td>
+                                            <td>
+                                                @if (item.Status == "Selesai" || item.Deadline < DateTime.Now.Date)
+                                                {
+                                                    <button class="btn btn-primary btnSee" exam_schedule_id="@item.ExamSchedule.Id">Lihat</button>
+                                                }
+                                                else
+                                                {
+                                                    <a href="/Marking/Detail?id=@item.ExamSchedule.Id" class="btn btn-primary">Koreksi</a>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalHistory" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Lihat Hasil Koreksi</h4>
+            </div>
+            <div class="modal-body">
+                <div class="panel">
+                    <div class="panel-body">
+                        <div class="row">
+                            <table class="table table-bordered u-ble-center tableDetail">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>No. Registrasi</th>
+                                        <th>No. Anggota</th>
+                                        @*<th>Nama Anggota</th>*@
+                                        <th>Komponen</th>
+                                        <th>Nilai</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/Marking/index-script.js"></script>
+}

@@ -1,0 +1,361 @@
+﻿@model IAICertification.ViewModels.ExamSchedule.EditViewModel
+@using IAICertification.Extensions;
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Ubah Jadwal Ujian
+}
+
+<div class="content">
+    <div>
+        <div class="panel">
+            <div class="panel-header">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <h3 class="panel-title">Ubah Jadwal Ujian</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-body">
+
+                @foreach (var item in Model.ExamSchedules)
+    {
+        using (Html.BeginForm("Edit", "ExamSchedule", FormMethod.Post, new { @class = "form-horizontal" }))
+        {
+            @Html.AntiForgeryToken();
+            <input type="hidden" value="@item.Id" name="ExamScheduleId">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        @Html.Label("CertificationId", "Sertifikasi", new { @class = "col-lg-4 u-control-label" })
+                        <div class="col-lg-8">
+                            @Html.DropDownList("CertificationId", new SelectList(Model.Certifications, "Id", "Name", item.Course.CertificationId), "Pilih Sertifikasi", new { @class = "form-control", @validationName = "Sertifikasi" })
+                            <span class="red-text" type="error-msg" for="Certification"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.Label("PeriodId", "Periode", new { @class = "col-lg-4 u-control-label" })
+                        <div class="col-lg-8">
+                            @Html.DropDownList("PeriodId", new SelectList(item.Course.Certification.Periods, "Id", "Name", item.PeriodId), "Pilih Periode", new { @class = "form-control", @validationName = "Periode" })
+                            <span class="red-text" type="error-msg" for="PeriodId"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.Label("CourseId", "Subjek Ujian", new { @class = "col-lg-4 u-control-label" })
+                        <div class="col-lg-8">
+                            @Html.DropDownList("CourseId", new SelectList(item.Course.Certification.Courses, "Id", "Name", item.CourseId), "Pilih Subjek Ujian", new { @class = "form-control", @validationName = "Subjek ujian" })
+                            <span class="red-text" type="error-msg" for="CourseId"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        @Html.Label("ExamDate", "Tanggal Ujian", new { @class = "col-lg-4 u-control-label" })
+                        <div class="col-lg-8">
+                            <div class="input-group date">
+                                <input id="ExamDate" name="ExamDate" value="@item.ExamDate.ToString("dd MMMM yyyy")" type="datetime" class="form-control" validationName="Tanggal ujian" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                            <span class="red-text" type="error-msg" for="ExamDate"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.Label("StartTime", "Waktu Mulai", new { @class = "col-lg-4 u-control-label" })
+                        <div class="col-lg-8">
+                            <div class="input-group time">
+                                <input id="StartTime" name="StartTime" value="@item.StartTime.ToTime()" type="datetime" class="form-control" validationName="Waktu mulai" compare="EndTime" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                            <span class="red-text" type="error-msg" for="StartTime"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.Label("EndTime", "Waktu Selesai", new { @class = "col-lg-4 u-control-label" })
+                        <div class="col-lg-8">
+                            <div class="input-group time">
+                                <input id="EndTime" disabled name="EndTime" value="@item.EndTime.ToTime()" type="datetime" class="form-control" validationName="Waktu selesai" compare="StartTime" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                            <span class="red-text" type="error-msg" for="EndTime"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr />
+            <ul class="nav nav-tabs">
+                <li class="active"><a to="location">Wilayah dan Lokasi</a></li>
+                <li><a to="fee">Biaya</a></li>
+                <li><a to="corrector">Korektor</a></li>
+            </ul>
+
+            <div name="location" class="u-panel">
+                <div class="panel-button-group">
+                    <button type="button" class="btn btn-default btn-modal">
+                        <i class="fa fa-search" aria-hidden="true"></i> Cari Wilayah
+                    </button>
+                </div>
+                <hr />
+                <div class="row">
+                    <div class="col-lg-12">
+                        <table class="table group must-exists" name="locationTable" validationName="Lokasi" columns="0,1,2">
+                            <thead>
+                                <tr>
+                                    <th>Wilayah</th>
+                                    <th>Lokasi</th>
+                                    <th>Cek Ip</th>
+                                    <th>Pengawas</th>
+                                    <th>Hapus</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item1 in item.ExamScheduleLocations)
+                    {
+                        foreach (var item2 in item1.ExamScheduleLocationInvigilators)
+                        {
+                            <tr>
+                                <td>
+                                    @Model.Locations.Where(x => x.Key.Id == item1.LocationId).FirstOrDefault().Value.Name
+                                </td>
+                                <td>
+                                    <div class="col-lg-12">
+                                        <div class="col-lg-5">
+                                            <input name="id" type="hidden" value="@item1.LocationId"><span>@item1.Location.Name</span>
+                                        </div>
+                                        <div class="col-lg-5">
+                                            <button type="button" class="btn btn-primary" name="btn-invigilator">Tambah Pengawas</button>
+                                        </div>
+                                        <div class="col-lg-2"><i class="fa fa-trash"></i></div>
+                                    </div>
+                                </td>
+                                <td><input type="checkbox" data-id="@item1.LocationId" class="form-control" @(item1.IsIpAddressActive == 1 ? "checked=checked" : "") /></td>
+                                <td>
+                                    <input name="UserId" type="hidden" value="@item2.UserId"><span>@item2.User.Username</span>
+                                </td>
+                                <td><i class="fa fa-trash partial"></i></td>
+                            </tr>
+            }
+        }
+                            </tbody>
+                        </table>
+                        <span class="red-text" type="error-msg" for="locationTable"></span>
+                    </div>
+                </div>
+            </div>
+
+
+            <div name="fee" class="u-panel hidden">
+                <hr />
+                <div class="row">
+                    <div class="col-lg-12">
+                        <table class="table must-exists" name="feeTable" validationName="Biaya subjek ujian">
+                            <thead>
+                                <tr>
+                                    <th>Subjek Ujian</th>
+                                    <th>Jenis Kepesertaan</th>
+                                    <th>Status Kepesertaan</th>
+                                    <th>Biaya</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item1 in Model.Certifications.Where(x => x.Id == item.Course.Certification.Id).FirstOrDefault().Courses.Where(x => x.Id == item.Course.Id).FirstOrDefault().Costs)
+                    {
+                        <tr>
+                            <td>@item1.Course.Name</td>
+                            <td>@item1.MembershipType.Name</td>
+                            <td>@item1.MembershipStatu.Name</td>
+                            <td>@item1.Amount</td>
+                        </tr>
+        }
+                        </table>
+                        <span class="red-text" type="error-msg" for="feeTable"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div name="corrector" class="u-panel hidden">
+                <div class="panel-button-group">
+                    <button type="button" class="btn btn-default btn-modal btn-search-corrector">
+                        <i class="fa fa-search" aria-hidden="true"></i> Cari Korektor
+                    </button>
+                </div>
+                <hr />
+                <div class="row">
+                    <div class="col-lg-12">
+                        <table class="table" name="correctorTable" validationName="Korektor">
+                            <thead>
+                                <tr>
+                                    <th>Nama Korektor</th>
+                                    <th>Hapus</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item1 in item.Users)
+                    {
+                        <tr>
+                            <td><input name="id" type="hidden" value="@item1.Id"><span>@item1.Username</span></td>
+                            <td><i class="fa fa-trash"></i></td>
+                        </tr>
+        }
+                            </tbody>
+                        </table>
+                        <span class="red-text" type="error-msg" for="correctorTable"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-button-group">
+                <button type="submit" class="btn btn-danger">Simpan</button>
+                <button type="button" class="btn btn-default" btn-type="back">Kembali</button>
+            </div>
+}
+            <br />
+}
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="locationModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="exampleModalLabel">Tambah Wilayah / Lokasi</h4>
+            </div>
+            <div class="modal-body">
+                <table class="table group" saveAs="location" columns="2">
+                    <thead>
+                        <tr>
+                            <th>@Html.CheckBox("select-all")</th>
+                            <th>Lokasi</th>
+                            <th>Wilayah</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Locations)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.Hidden("location", item.Key.Id)
+                                    @Html.CheckBox("select")
+                                </td>
+                                <td>
+                                    @item.Key.Name
+                                </td>
+                                <td>@item.Value.Name</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Kembali</button>
+                <button type="button" class="btn btn-danger" btn-type="save">Simpan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="invigilatorModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="exampleModalLabel">Tambah Pengawas</h4>
+            </div>
+            <div class="modal-body">
+                <table class="table" saveAs="invigilator">
+                    <thead>
+                        <tr>
+                            <th>@Html.CheckBox("select-all")</th>
+                            <th>Id</th>
+                            <th>Nama</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Invigilators)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.Hidden(item.Id.ToString(), item.Id)
+                                    @Html.CheckBox("select")
+                                </td>
+                                <td>
+                                    @item.Id
+                                </td>
+                                <td>
+                                    @item.Username
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Kembali</button>
+                <button type="button" class="btn btn-danger" btn-type="save">Simpan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="correctorModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="exampleModalLabel">Tambah Korektor</h4>
+            </div>
+            <div class="modal-body">
+                <table class="table" saveAs="corrector">
+                    <thead>
+                        <tr>
+                            <th>@Html.CheckBox("select-all")</th>
+                            <th>Id</th>
+                            <th>Nama</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Correctors)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.Hidden(item.Id.ToString(), item.Id)
+                                    @Html.CheckBox("select")
+                                </td>
+                                <td>
+                                    @item.Id
+                                </td>
+                                <td>
+                                    @item.Username
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Kembali</button>
+                <button type="button" class="btn btn-danger" btn-type="save">Simpan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/datatables/dataTables.rowsGroup.js"></script>
+    <script src="~/Scripts/ExamSchedule/script.js"></script>
+    <script src="~/Scripts/ExamSchedule/edit-script.js"></script>
+}

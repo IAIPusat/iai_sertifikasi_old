@@ -1,0 +1,179 @@
+﻿@model IAICertification.ViewModels.Syllabus.EditViewModel
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Silabus
+}
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">Ubah Silabus</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            @foreach (var item in Model.SelectedSyllabuses)
+    {
+        using (Html.BeginForm("", "", FormMethod.Post, new { id = "form" }))
+        {
+            @Html.AntiForgeryToken();
+        <div class="row">
+            <div class="col-lg-12">
+                @*<div class="form-group">
+                    <div class="row">
+                        <div class="col-md-2">
+                            @Html.Hidden("Syllabus.Id", item.Id)
+                            @Html.Label("Syllabus.Name", "Nama")
+                        </div>
+                        <div class="col-md-10">
+                            @Html.TextBox("Syllabus.Name", item.Name, new { @class = "form-control", @validationName = "Nama" })
+                            <span class="red-text" type="error-msg" for="Syllabus.Name"></span>
+                        </div>
+                    </div>
+                </div>*@
+
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-2">
+                            @Html.Hidden("Syllabus.Id", item.Id)
+                            @Html.Label("CertificationId", "Sertifikasi")
+                        </div>
+                        <div class="col-md-10">
+                            @Html.DropDownList("CertificationId", new SelectList(Model.Certifications, "Id", "Name", item.Course.CertificationId), "Pilih Sertifikasi", new { @class = "form-control", @validationName = "Sertifikasi" })
+                            <span class="red-text" type="error-msg" for="CertificationId"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-2">
+                            @Html.Label("Syllabus.CourseId", "Subjek Ujian")
+                        </div>
+                        <div class="col-md-10">
+                            @Html.DropDownList("Syllabus.CourseId", new SelectList(item.Course.Certification.Courses, "Id", "Name", item.CourseId), "Pilih Subjek Ujian", new { @class = "form-control", @validationName = "Subjek ujian" })
+                            <span class="red-text" type="error-msg" for="Syllabus.CourseId"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-2">
+                            @Html.Label("Syllabus.UnderstandingLevelId", "Level Pemahaman")
+                        </div>
+                        <div class="col-md-10">
+                            @Html.DropDownList("Syllabus.UnderstandingLevelId", new SelectList(Model.Levels, "Id", "Name", item.UnderstandingLevelId), "Pilih Level Pemahaman", new { @class = "form-control", @validationName = "Level pemahaman" })
+                            <span class="red-text" type="error-msg" for="Syllabus.UnderstandingLevelId"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-2">
+                            @Html.Label("Syllabus.ValidFrom", "Tanggal Mulai Efektif")
+                        </div>
+                        <div class="col-md-10">
+                            <div class="input-group date">
+                                <input id="Syllabus.ValidFrom" name="Syllabus.ValidFrom" value="@item.ValidFrom.ToString("dd MMMM yyyy")" type="datetime" class="form-control" compare="Syllabus.ValidTo" validationName="Tanggal mulai efektif" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                            <span class="red-text" type="error-msg" for="Syllabus.ValidFrom"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-2">
+                            @Html.Label("Syllabus.ValidTo", "Tanggal Akhir Efektif")
+                        </div>
+                        <div class="col-md-10">
+                            <div class="input-group date">
+                                <input id="Syllabus.ValidTo" name="Syllabus.ValidTo" value="@(item.ValidTo.HasValue ? item.ValidTo.Value.ToString("dd MMMM yyyy") : "")" type="datetime" class="form-control" compare="Syllabus.ValidFrom" validationName="Tanggal akhir efektif" />
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
+                            </div>
+                            <span class="red-text" type="error-msg" for="Syllabus.ValidTo"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-2">
+                            @Html.Label("Syllabus.Material", "Materi")
+                        </div>
+                        <div class="col-md-10">
+                            @Html.TextBox("Syllabus.Material", item.Material, new { @class = "form-control", @validationName = "Materi" })
+                            <span class="red-text" type="error-msg" for="Syllabus.Material"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-2">
+                            @Html.Label("SubMaterial", "Sub Materi")
+                        </div>
+                        <div class="col-md-10" name="subMaterial">
+                            @foreach (var item1 in item.SyllabusSubMaterials)
+                    {
+                        <div class="row" style="margin-bottom: 10px;">
+                            <div class="form-group">
+                                <div class="col-lg-12">
+                                    <div class="input-group">
+                                        @Html.Hidden("SubMaterialId", item1.Id)
+                                        @Html.TextBox("SubMaterial", item1.Name, new { @class = "form-control", @validationName = "Sub materi" })
+                                        <span class="input-group-btn">
+                                            <button type="button" class="btn btn-danger" btn-type="remove">X</button>
+                                        </span>
+                                    </div>
+                                    <span class="red-text" type="error-msg" for="SubMaterial"></span>
+                                </div>
+                            </div>
+                        </div>
+            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-offset-2 col-md-3">
+                            <button type="button" class="btn btn-default" btn-type="add" to="subMaterial"><i class="fa fa-plus"></i>Tambah Sub Materi</button>
+                        </div>
+                    </div>
+                </div>
+
+                <br />
+                <div class="panel-button-group">
+                    <button type="submit" class="btn btn-danger">Simpan</button>
+                    <button type="button" class="btn btn-default" btn-type="back">Kembali</button>
+                </div>
+            </div>
+        </div>
+}
+        <hr />
+}
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/Syllabus/script.js"></script>
+    <script src="~/Scripts/Syllabus/edit-script.js"></script>
+}

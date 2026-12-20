@@ -1,0 +1,94 @@
+﻿@model IAICertification.ViewModels.ExamSchedule.IndexViewModel
+@using IAICertification.Extensions;
+
+@{
+    ViewBag.Title = "Jadwal Ujian";
+    Layout = "~/Views/Shared/_BackEndLayout.cshtml";
+    IAICertification.Models.User user = (IAICertification.Models.User)Session[IAICertification.Constants.Key.ADMIN];
+}
+
+@section Breadcrumb{
+    <i class="fa fa-angle-right"></i>
+    Pengaturan Jadwal Ujian
+}
+
+<div class="content">
+    <div class="panel">
+        <div class="panel-header">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h3 class="panel-title">Pengaturan Jadwal Ujian</h3>
+                </div>
+                <div class="col-sm-6">
+                    <div class="panel-button-group">
+                        @if (user.UserMenuAccesses.Where(x => x.MenuId == 1048 && x.AccessId == 2).Count() > 0)
+                        {
+                            <a href="@Url.Action("Create", "ExamSchedule")" class="btn btn-danger btnSimpan" id="btnTambah">
+                                <i class="fa fa-plus" aria-hidden="true"></i> Tambah
+                            </a>
+                        }
+                        @if (user.UserMenuAccesses.Where(x => x.MenuId == 1048 && x.AccessId == 3).Count() > 0)
+                        {
+                            <button type="button" class="btn btn-danger btnEdit" id="btnEdit">
+                                <i class="fa fa-edit" aria-hidden="true"></i> Ubah
+                            </button>
+                        }
+                        @if (user.UserMenuAccesses.Where(x => x.MenuId == 1048 && x.AccessId == 4).Count() > 0)
+                        {
+                            <button type="button" class="btn btn-danger btnHapus" id="btnDelete">
+                                <i class="fa fa-trash-o" aria-hidden="true"></i> Hapus
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            <div class="row">
+                @using (Html.BeginForm("", "", FormMethod.Post, new { id = "form" }))
+                {
+            @Html.AntiForgeryToken();
+            <div class="col-sm-4">
+                <label for="filter-certification">Sertifikasi</label>
+                <select id="filter-certification" class="form-control">
+                    <option value="">Semua sertifikasi</option>
+                    @foreach (var certification in Model.Certifications)
+                    {
+                        <option value="@certification.Id">@certification.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-4">
+                <label for="filter-exam-date">Tanggal ujian</label>
+                <input id="filter-exam-date" type="date" class="form-control" />
+            </div>
+            <div class="col-sm-4" style="padding-top:25px">
+                <button type="button" id="btnFilter" class="btn btn-danger">Terapkan</button>
+                <button type="button" id="btnResetFilter" class="btn btn-default">Reset</button>
+            </div>
+            <div class="col-xs-12" style="margin-top:20px">
+                <table id="exam-schedule-table" class="table server-side-table">
+                    <thead>
+                        <tr>
+                            <th>@Html.CheckBox("select-all")</th>
+                            <th>Sertifikasi</th>
+                            <th>Periode</th>
+                            <th>Subjek Ujian</th>
+                            <th>Tanggal Ujian</th>
+                            <th>Waktu Ujian</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+}
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/ExamSchedule/server-side-index-script.js"></script>
+}

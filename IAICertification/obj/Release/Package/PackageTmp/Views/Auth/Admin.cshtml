@@ -1,0 +1,56 @@
+﻿@{
+    Layout = "";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Login | IAI</title>
+    @Styles.Render("~/BackEnd/Content/css")
+    @Styles.Render("~/BackEnd/Content/login")
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <center>
+                @using (Html.BeginForm("Login", "Auth", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="loginWrapperParent">
+                        <div class="loginWrapper">
+                            <header class="popupHeader2">
+                                <center>
+                                    <img src="~/Content/Images/ikatan-akuntansi-indonesia-fullbg.png" class="iaiLogo" style="width:50%;margin-bottom:10px;" /><br />
+                                    <span class="iailogo">IAI SERTIFIKASI</span>
+                                </center>
+                            </header>
+
+                            <section class="popupBody">
+                                <div class="form-group">
+                                    @Html.TextBox("Email", null, new { @class = "form-control fcText", @placeholder = "Email" })
+                                </div>
+                                <div class="form-group">
+                                    @Html.Password("Password", null, new { @class = "form-control fcText", @placeholder = "Password" })
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%" id="btnLogin">Login</button>
+                                <p class="error" id="msg-Error" style="color: red;text-align: center;">
+                                    @ViewBag.ErrorMessage
+                                </p>
+                            </section>
+                        </div>
+                    </div>
+                }
+            </center>
+        </div>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <script src="~/Scripts/iai-lib.js"></script>
+    <script src="~/Scripts/Auth/admin-script.js"></script>
+</body>
+</html>
