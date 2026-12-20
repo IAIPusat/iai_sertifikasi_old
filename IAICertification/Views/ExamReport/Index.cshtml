@@ -13,30 +13,22 @@
             </div>
             <div class="panel-body">
                 <section class="exam-report-filters" aria-label="Filter histori ujian">
-                    <div class="row exam-report-filter-grid">
-                        <div class="col-md-3 col-sm-6">
-                            <div class="form-group">
-                                <label for="filter-certification" class="control-label">Sertifikasi</label>
-                                @Html.DropDownList("CertificationId", new SelectList(Model.Certifications, "Id", "Name"), "Semua sertifikasi", new { @class = "form-control", id = "filter-certification" })
-                            </div>
+                    <div class="exam-report-filter-grid">
+                        <div class="form-group">
+                            <label for="filter-certification" class="control-label">Sertifikasi</label>
+                            @Html.DropDownList("CertificationId", new SelectList(Model.Certifications, "Id", "Name"), "Semua sertifikasi", new { @class = "form-control", id = "filter-certification" })
                         </div>
-                        <div class="col-md-3 col-sm-6">
-                            <div class="form-group">
-                                <label for="filter-location" class="control-label">Lokasi</label>
-                                @Html.DropDownList("LocationId", new SelectList(Model.Locations, "Id", "Name"), "Semua lokasi", new { @class = "form-control", id = "filter-location" })
-                            </div>
+                        <div class="form-group">
+                            <label for="filter-location" class="control-label">Lokasi</label>
+                            @Html.DropDownList("LocationId", new SelectList(Model.Locations, "Id", "Name"), "Semua lokasi", new { @class = "form-control", id = "filter-location" })
                         </div>
-                        <div class="col-md-3 col-sm-6">
-                            <div class="form-group">
-                                <label for="filter-course" class="control-label">Subjek ujian</label>
-                                @Html.DropDownList("CourseId", new SelectList(Model.Courses, "Id", "Name"), "Semua subjek", new { @class = "form-control", id = "filter-course" })
-                            </div>
+                        <div class="form-group">
+                            <label for="filter-course" class="control-label">Subjek ujian</label>
+                            @Html.DropDownList("CourseId", new SelectList(Model.Courses, "Id", "Name"), "Semua subjek", new { @class = "form-control", id = "filter-course" })
                         </div>
-                        <div class="col-md-3 col-sm-6">
-                            <div class="form-group">
-                                <label for="filter-exam-date" class="control-label">Tanggal ujian</label>
-                                <input id="filter-exam-date" type="date" class="form-control" />
-                            </div>
+                        <div class="form-group">
+                            <label for="filter-exam-date" class="control-label">Tanggal ujian</label>
+                            <input id="filter-exam-date" type="date" class="form-control" />
                         </div>
                     </div>
 

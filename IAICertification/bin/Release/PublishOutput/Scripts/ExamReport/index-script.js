@@ -4,10 +4,20 @@
         return $('<div>').text(data == null ? '' : data).html();
     }
 
+    function renderStatus(data, type) {
+        if (type !== 'display') return data;
+
+        var status = data == null ? '' : String(data);
+        var statusClass = status === 'Selesai' ? 'exam-report-status-complete' : 'exam-report-status-pending';
+        return '<span class="exam-report-status ' + statusClass + '">' + safeText(status, type) + '</span>';
+    }
+
     var table = $('#tutor-exam-report-table').DataTable({
         destroy: true,
         processing: true,
         serverSide: true,
+        autoWidth: false,
+        scrollX: true,
         pageLength: 10,
         order: [[2, 'desc']],
         ajax: {
@@ -30,14 +40,15 @@
             { data: 'attended', render: safeText },
             { data: 'absent', render: safeText },
             { data: 'report', render: safeText },
-            { data: 'status', render: safeText },
+            { data: 'status', render: renderStatus },
             {
                 data: null,
                 orderable: false,
                 searchable: false,
                 render: function (data, type, row) {
                     if (type !== 'display') return '';
-                    return row.download + ' <a href="' + row.detailUrl + '" class="btn btn-info">Lihat Absensi</a>';
+                    return '<div class="exam-report-actions">' + row.download +
+                        ' <a href="' + row.detailUrl + '" class="btn btn-info">Lihat Absensi</a></div>';
                 }
             }
         ],
@@ -46,6 +57,7 @@
             emptyTable: 'Belum ada jadwal ujian.',
             zeroRecords: 'Data tidak ditemukan.',
             search: 'Cari:',
+            searchPlaceholder: 'Sertifikasi, subjek, lokasi...',
             lengthMenu: 'Tampilkan _MENU_ baris',
             info: 'Menampilkan _START_–_END_ dari _TOTAL_ data',
             infoEmpty: 'Tidak ada data',
