@@ -1,15 +1,13 @@
-﻿using IAICertification.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System.Collections.Generic;
+using IAICertification.Models;
 
 namespace IAICertification.ViewModels.Exam
 {
-    public class ExamPostViewModel
-    {
-        public ExamScheduleRegistrationDetail registrationDetail { get; set; }
-        //public ExamCaseHeader caseHeader { get; set; }
-        public Dictionary<int, string> answers { get; set; }
-    }
+
+	public class ExamPostViewModel
+	{
+		public ExamScheduleRegistrationDetail registrationDetail { get; set; }
+
+		public Dictionary<int, string> answers { get; set; }
+	}
 }

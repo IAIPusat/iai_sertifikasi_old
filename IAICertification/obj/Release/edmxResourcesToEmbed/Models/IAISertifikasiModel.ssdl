@@ -50,6 +50,7 @@
     <Property Name="Image" Type="varchar" MaxLength="100" />
     <Property Name="GroupId" Type="int" />
     <Property Name="AnswerImage" Type="varchar" MaxLength="100" />
+    <Property Name="UpdatedDate" Type="datetime" />
   </EntityType>
   <EntityType Name="CaseChoice">
     <Key>
@@ -331,6 +332,16 @@
     <Property Name="UserId" Type="int" Nullable="false" />
     <Property Name="Description" Type="nvarchar(max)" />
     <Property Name="Details" Type="nvarchar" MaxLength="4000" />
+  </EntityType>
+  <EntityType Name="ExamResult">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ExamScheduleRegistrationDetailId" Type="int" Nullable="false" />
+    <Property Name="TotalScore" Type="int" Nullable="false" />
+    <Property Name="IsPass" Type="int" Nullable="false" />
+    <Property Name="TransferDate" Type="datetime" Nullable="false" />
   </EntityType>
   <EntityType Name="ExamResultVerification">
     <Key>
@@ -1319,6 +1330,18 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
+  <Association Name="FK_ExamResult_ExamScheduleRegistrationDetail">
+    <End Role="ExamScheduleRegistrationDetail" Type="Self.ExamScheduleRegistrationDetail" Multiplicity="1" />
+    <End Role="ExamResult" Type="Self.ExamResult" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ExamScheduleRegistrationDetail">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ExamResult">
+        <PropertyRef Name="ExamScheduleRegistrationDetailId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
   <Association Name="FK_ExamResultVerification_User">
     <End Role="User" Type="Self.User" Multiplicity="1" />
     <End Role="ExamResultVerification" Type="Self.ExamResultVerification" Multiplicity="*" />
@@ -1966,6 +1989,7 @@
     <EntitySet Name="ExamCorrector" EntityType="Self.ExamCorrector" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="ExamLog" EntityType="Self.ExamLog" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="ExamReport" EntityType="Self.ExamReport" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ExamResult" EntityType="Self.ExamResult" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="ExamResultVerification" EntityType="Self.ExamResultVerification" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="ExamResultVerificationDetail" EntityType="Self.ExamResultVerificationDetail" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="ExamSchedule" EntityType="Self.ExamSchedule" Schema="dbo" store:Type="Tables" />
@@ -2204,6 +2228,10 @@
     <AssociationSet Name="FK_ExamReport_User" Association="Self.FK_ExamReport_User">
       <End Role="User" EntitySet="User" />
       <End Role="ExamReport" EntitySet="ExamReport" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ExamResult_ExamScheduleRegistrationDetail" Association="Self.FK_ExamResult_ExamScheduleRegistrationDetail">
+      <End Role="ExamScheduleRegistrationDetail" EntitySet="ExamScheduleRegistrationDetail" />
+      <End Role="ExamResult" EntitySet="ExamResult" />
     </AssociationSet>
     <AssociationSet Name="FK_ExamResultVerification_User" Association="Self.FK_ExamResultVerification_User">
       <End Role="User" EntitySet="User" />

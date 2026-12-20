@@ -1,14 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-
-namespace IAICertification.ViewModels.Document
+﻿// IAICertification, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+// IAICertification.ViewModels.Document.SearchDocumentViewModel
+public class SearchDocumentViewModel
 {
-    public class SearchDocumentViewModel
-    {
-        public int CertificationId { get; set; }
+	public int CertificationId { get; set; }
 
-        public int StatusId { get; set; }
-    }
+	public int StatusId { get; set; }
+
+	public string Keyword { get; set; }
 }

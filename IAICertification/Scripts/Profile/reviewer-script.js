@@ -1,6 +1,6 @@
 ﻿$(document).ready(function () {
-    $('.date').datepicker({
-        format: 'mm/dd/yyyy'
+    $('.date input').datepicker({
+        format: 'dd MM yyyy'
     });
 
     $('#btnFetch').on('click', function (e) {
@@ -48,7 +48,7 @@
 
     $('#btnResetPassword').on('click', function (e) {
         submit({}, {
-            url: '/User/GetDefaultPassword',
+            url: '/User/GetDefaultPasswordReviewer',
             type: 'post',
             success: function (response) {
                 $('#Password').val(response);
@@ -215,7 +215,7 @@
                     data.append("url", input.files[0]);
                     data.set('__RequestVerificationToken', document.getElementsByName('__RequestVerificationToken')[0].value);
                     $.ajax({
-                        url: '/Image/Save',
+                        url: '/Image/SaveReviewer',
                         data: data,
                         type: 'POST',
                         processData: false,

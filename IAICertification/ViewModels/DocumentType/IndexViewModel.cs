@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using IAICertification.Models;
 using System.Linq;
 using System.Web;
 

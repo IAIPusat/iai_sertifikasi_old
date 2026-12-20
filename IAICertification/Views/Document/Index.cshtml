@@ -1,0 +1,102 @@
+﻿@model IAICertification.ViewModels.Document.IndexViewModel
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+
+}
+
+<div class="panel">
+    <div class="panel-header">
+        <h3 class="panel-title">Lihat Status Dokumen</h3>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            @if (Model.Documents != null)
+            {
+                <div name="exam-schedule-container">
+                    <div class="u-panel col-lg-12" style="margin-top: 20px" name="exam-schedule">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Dokumen</th>
+                                    <th>Status Verifikasi</th>
+                                    <th>Deskripsi</th>
+                                    <th>Download</th>
+                                    <th>Upload Ulang</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.Documents)
+                                {
+                                    <tr>
+                                        <td>@item.DocumentType.Name</td>
+                                        <td>@(item.DocumentVerifications.LastOrDefault() == null ? "Belum Diverifikasi" : (item.DocumentVerifications.LastOrDefault().Approved == 1 ? "Diterima" : "Ditolak"))</td>
+                                        <td>@(item.DocumentVerifications.LastOrDefault() == null ? "" : item.DocumentVerifications.LastOrDefault().Description)</td>
+                                        <td>
+                                            <a href="/Files/@item.Path" download="@item.Path.Split('/').LastOrDefault()" class=" btn btn-link">Download</a>
+                                        </td>
+                                        <td>
+                                            <input type="file" />
+                                            <button type="button" data-id="@item.Id" class="btn btn-primary btn-upload">Upload Ulang</button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script type="text/javascript">
+        $('body').on('click', '.btn-upload', function () {
+            const button = $(this);
+            const inputFile = button.parent().find('input[type="file"]');
+            var files = button.parent().find('input[type="file"]')[0].files;
+
+            if (files.length <= 0) {
+                swal("Gagal", "Dokumen belum dipilih", "error");
+                return;
+            }
+
+            if (files.length > 0) {
+                var data = new FormData();
+                data.append('file', files[0]);
+                data.append('Id', button.attr('data-id'));
+                data.set('__RequestVerificationToken', document.getElementsByName('__RequestVerificationToken')[0].value);
+                $.ajax({
+                    url: '/Document/UploadById',
+                    type: 'post',
+                    data: data,
+                    processData: false,
+                    contentType: false,
+                    beforeSend: function () {
+                        button.attr('disabled', 'disabled');
+                    },
+                    success: function (response) {
+                        if (response.status == "success") {
+                            button.removeAttr('disabled');
+                            swal('Berhasil', 'Dokumen sudah diupload', 'success');
+
+                            button.parents('tr').find('a').attr('href', '/Files/' + response.message);
+                            button.parents('tr').find('a').attr('download', response.message);
+
+                            inputFile.val('');
+                        }
+                        else {
+                            button.removeAttr('disabled');
+                            swal('Gagal', response.message, 'error');
+                        }
+
+                    },
+                    error: function (jqXhr, status, error) {
+                        button.removeAttr('disabled');
+                    }
+                });
+            }
+        });
+    </script>
+}

@@ -7,8 +7,8 @@ CKEDITOR.editorConfig = function( config ) {
 	// Define changes to default configuration here. For example:
 	// config.language = 'fr';
 	// config.uiColor = '#AADC6E';
-	config.filebrowserUploadUrl = 'http://dev.iaiglobal.or.id:52645/Image/CKEditorUpload';
-	config.filebrowserImageUploadUrl = 'http://dev.iaiglobal.or.id:52645/Image/CKEditorUpload';
+	config.filebrowserUploadUrl = 'http://sertifikasi.iaiglobal.or.id/Image/CKEditorUpload';
+    config.filebrowserImageUploadUrl = 'http://sertifikasi.iaiglobal.or.id/Image/CKEditorUpload';
 	config.toolbarGroups = [
 		{ name: 'clipboard',   groups: [ 'clipboard', 'undo' ] },
 		{ name: 'editing',     groups: [ 'find', 'selection', 'spellchecker' ] },

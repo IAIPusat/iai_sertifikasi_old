@@ -19,6 +19,7 @@ namespace IAICertification.Models
         public int CorrectorId { get; set; }
         public int Score { get; set; }
         public System.DateTime Date { get; set; }
+        public string Notes { get; set; }
     
         public virtual ExamCase ExamCase { get; set; }
         public virtual User User { get; set; }

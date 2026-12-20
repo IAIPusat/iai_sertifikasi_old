@@ -34,6 +34,8 @@
                     'Kasus': 'Kasus'
                 };
 
+                $('.modal table').DataTable().clear();
+
                 $.each(data, function (index, value) {
                     console.log(temp[index]);
                     console.log(value);
@@ -53,33 +55,42 @@
         });
     });
 
+    function copyToClipboard() {
+        var input = document.createElement("input");
+        input.setAttribute("value", "print screen disabled!");
+		
+        document.body.appendChild(input);
+        
+		input.select();
+        
+		document.execCommand("copy");
+        document.body.removeChild(input);
+    }
+
+    //$(window).keyup(function (e) {
+    //    if (e.keyCode == 44) {
+    //        copyToClipboard();
+    //    }
+    //});
+
     $('body').on('keydown', function (e) {
-        console.log('down');
-        console.log(e);
-
-        e.preventDefault();
-
-        if (e.keyCode == 44)
+        if (e.keyCode == 44) {
+            copyToClipboard();
             return false;
+        }
     });
 
     $('body').on('keyup', function (e) {
-        console.log('up');
-        console.log(e);
-
-        e.preventDefault();
-
-        if (e.keyCode == 44)
+        if (e.keyCode == 44) {
+            copyToClipboard();
             return false;
+        }
     });
 
     $('body').on('keypress', function (e) {
-        console.log('press');
-        console.log(e);
-
-        e.preventDefault();
-
-        if (e.keyCode == 44)
+        if (e.keyCode == 44) {
+            copyToClipboard();
             return false;
+        }
     });
 });

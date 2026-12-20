@@ -1,60 +1,123 @@
 ﻿$(document).ready(function () {
     function download(filename, hideCols) {
-        var table = $('table').parent().clone();
-        for (var i = 0; i < hideCols.length; i++) {
-            $.each(table.find('table tr'), function (index, value) {
-                $($(value).find('td')[hideCols[i]]).remove();
-                $($(value).find('th')[hideCols[i]]).remove();
-            });
-        }
-        table.find('table').attr('border', '1');
 
+        var table = $('table').parent();
+        table.find('table').attr('border', '1');
 
         var tr = table.find('table');
         var all = [];
 
+        // Print Table Row on Header
         var text = "";
         $.each(table.find('table th'), function (i, v) {
-            text += '" ' + v.innerHTML.trim().split('<div>').join('').split('</div>').join('\n').split('<span>').join('')
-                .split('</span>').join('\n').split('<br>').join('').split('  ').join('')
-                .split('\n\n').join('\n') + ' "';
-            if (table.find('table th').last()[0] != v) text += ',';
+            if (i != 0) {
+                text += '" ' + v.innerText.trim().split('<div>').join('').split('</div>').join('\n').split('<span>').join('')
+                    .split('</span>').join('\n').split('<br>').join('').split('  ').join('')
+                    .split('\n\n').join('\n') + ' "';
+                if (table.find('table th').last()[0] != v) text += ',';
+            }
         });
         all.push(text);
 
+        var check = 0;
+
         tr.DataTable().rows().every(function (index) {
             var item = $(this.node());
+            var checkbox = item.find('input[type="checkbox"]');
 
-            text = "";
-            $.each(item.children(), function (i, v) {
-                text += '" ' + v.innerHTML.trim().split('<div>').join('').split('</div>').join('\n').split('<span>').join('')
-                    .split('</span>').join('\n').split('<br>').join('').split('  ').join('')
-                    .split('\n\n').join('\n') + ' "';
+            if (checkbox.is(':checked')) {
+                check = 1;
+                text = "";
+                $.each(item.children(), function (i, v) {
+                    if (i != 0) {
+                        text += '" ' + v.innerText.trim().split('<div>').join('').split('</div>').join('\n').split('<span>').join('')
+                            .split('</span>').join('\n').split('<br>').join('').split('  ').join('')
+                            .split('\n\n').join('\n') + ' "';
 
-                if (item.children().last()[0] != v) text += ',';
-            });
+                        if (item.children().last()[0] != v) text += ',';
+                    }
+                });
 
-            all.push(text);
+                all.push(text);
+            }
         });
 
         all = all.join('\n');
 
-        var formData = new FormData();
-        formData.set("data", all);
-        formData.set("title", filename);
+        if (check == 1) {
 
-        submit({}, {
-            url: '/File/ExportToExcel',
-            data: formData,
-            type: 'post',
-            success: function (response) {
-                var a = '<a id="link-download" download="' + filename + '.xlsx" href="' + response + '"></a>'
-                $('body').append(a);
+            var formData = new FormData();
+            formData.set("data", all);
+            formData.set("title", filename);
 
-                $('body').find('a#link-download')[0].click();
-                $('body').find('a#link-download').remove();
-            }
-        });
+            submit({}, {
+                url: '/File/ExportToExcelAdmin',
+                data: formData,
+                type: 'post',
+                success: function (response) {
+                    var a = '<a id="link-download" download="' + filename + '.xlsx" href="' + response + '"></a>'
+                    $('body').append(a);
+
+                    $('body').find('a#link-download')[0].click();
+                    $('body').find('a#link-download').remove();
+                }
+            });
+        } else if (check == 0) {
+            all = [];
+
+            // Print Table Row on Header
+            var text = "";
+            $.each(table.find('table th'), function (i, v) {
+                if (i != 0) {
+                    text += '" ' + v.innerText.trim().split('<div>').join('').split('</div>').join('\n').split('<span>').join('')
+                        .split('</span>').join('\n').split('<br>').join('').split('  ').join('')
+                        .split('\n\n').join('\n') + ' "';
+                    if (table.find('table th').last()[0] != v) text += ',';
+                }
+            });
+            all.push(text);
+
+            tr.DataTable().rows().every(function (index) {
+                var item = $(this.node());
+                var checkbox = item.find('input[type="checkbox"]');
+
+                if (checkbox) {
+
+                    text = "";
+                    $.each(item.children(), function (i, v) {
+                        if (i != 0) {
+                            text += '" ' + v.innerText.trim().split('<div>').join('').split('</div>').join('\n').split('<span>').join('')
+                                .split('</span>').join('\n').split('<br>').join('').split('  ').join('')
+                                .split('\n\n').join('\n') + ' "';
+
+                            if (item.children().last()[0] != v) text += ',';
+                        }
+                    });
+
+                    all.push(text);
+                }
+            });
+
+            all = all.join('\n');
+
+            var formData = new FormData();
+            formData.set("data", all);
+            formData.set("title", filename);
+
+            submit({}, {
+                url: '/File/ExportToExcelAdmin',
+                data: formData,
+                type: 'post',
+                success: function (response) {
+                    var a = '<a id="link-download" download="' + filename + '.xlsx" href="' + response + '"></a>'
+                    $('body').append(a);
+
+                    $('body').find('a#link-download')[0].click();
+                    $('body').find('a#link-download').remove();
+                }
+            });
+
+        }
 
         //var fileType = "text/csv";
 
@@ -64,15 +127,21 @@
 
         //saveAs(blobData, filename);
     }
+    //var tables = $('.table').DataTable().destroy();
+    //tables = $('.table').DataTable({
+    //    stateSave: false,
+    //    autoWidth: false,
+    //    scrollX: true
+    //});
 
-    var tables = $('.table').DataTable().destroy();
-    tables = $('.table').DataTable({
-        stateSave: false,
-        autoWidth: false
-    });
+    var tables = $('.table');
+    tables.parent().css('overflow-x', 'scroll');
+    tables.parent().css('padding', '0');
+
+    tables.parent().parent().css('margin', '0');
 
     $('.btn-download').on('click', function () {
-        download('yudisium-report', ["0"]);
+        download('yudisium-report', []);
     })
 
     $('.u-next-toggle-btn').click(function (e) {

@@ -20,5 +20,7 @@ namespace IAICertification.Models
         public Nullable<System.DateTime> ValidTo { get; set; }
     
         public virtual Course Course { get; set; }
+        public virtual Course Course1 { get; set; }
+        public virtual Course Course2 { get; set; }
     }
 }

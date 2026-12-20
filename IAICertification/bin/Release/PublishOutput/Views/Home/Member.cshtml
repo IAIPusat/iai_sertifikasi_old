@@ -35,7 +35,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-lg-2">Tanggal, Waktu</div>
-                                <div class="col-lg-8">: @Model.CloseExamSchedule.ExamScheduleLocation.ExamSchedule.ExamDate.ToShortDateString(), @Model.CloseExamSchedule.ExamScheduleLocation.ExamSchedule.StartTime.ToTime() - @Model.CloseExamSchedule.ExamScheduleLocation.ExamSchedule.EndTime.ToTime()</div>
+                                <div class="col-lg-8">: @Model.CloseExamSchedule.ExamScheduleLocation.ExamSchedule.ExamDate.ToString("dd MMMM yyyy"), @Model.CloseExamSchedule.ExamScheduleLocation.GetStartDateTime().TimeOfDay.ToTime() - @Model.CloseExamSchedule.ExamScheduleLocation.GetEndDateTime().TimeOfDay.ToTime()</div>
                             </div>
                             <div class="row form-group">
                                 <div class="col-lg-2">Lokasi</div>

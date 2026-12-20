@@ -18,5 +18,7 @@ namespace IAICertification.Models
         public string MemberId { get; set; }
         public string Token { get; set; }
         public System.DateTime Expire { get; set; }
+        public string TransferReason { get; set; }
+        public string TransferSessionToken { get; set; }
     }
 }

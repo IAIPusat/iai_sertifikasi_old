@@ -194,9 +194,9 @@
                             </td>
                             <td>@child.Id</td>
                             <td>@child.ExamCases.Count</td>
-                            <td>@(child.EfectiveStartDate.HasValue ? child.EfectiveStartDate.Value.ToShortDateString() : "")</td>
-                            <td>@(child.EfectiveEndDate.HasValue ? child.EfectiveEndDate.Value.ToShortDateString() : "")</td>
-                            <td>@(child.ExpiredDate.HasValue ? child.ExpiredDate.Value.ToShortDateString() : "")</td>
+                            <td>@(child.EfectiveStartDate.HasValue ? child.EfectiveStartDate.Value.ToString("dd MMMM yyyy") : "")</td>
+                            <td>@(child.EfectiveEndDate.HasValue ? child.EfectiveEndDate.Value.ToString("dd MMMM yyyy") : "")</td>
+                            <td>@(child.ExpiredDate.HasValue ? child.ExpiredDate.Value.ToString("dd MMMM yyyy") : "")</td>
                             <td>@child.Duration</td>
                             <td>
                                 <button data="@child.Id" type="button" class="btn btn-primary btnSee">Lihat</button>
@@ -363,7 +363,7 @@
                         <div class="form-group">
                             @Html.Label("Region", "Referensi", new { @class = "col-lg-12 u-control-label" })
                             <div class="col-lg-12">
-                                @Html.TextBox("Referensi", "", new { @class = "form-control", @disabled = "disabled" })
+                                @Html.TextArea("Referensi", "", new { @class = "form-control", @disabled = "disabled" })
                             </div>
                         </div>
                     </div>

@@ -1,29 +1,32 @@
-﻿using IAICertification.Repositories;
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Web;
+using IAICertification.Models;
+using IAICertification.Repositories;
 
 namespace IAICertification.ViewModels.ExamReport
 {
-    public class TrackingViewModel
-    {
-        private ExamReportRepository examReportRepository;
 
-        public TrackingViewModel()
-        {
-            examReportRepository = ExamReportRepository.GetInstance();
-        }
+	public class TrackingViewModel
+	{
+		private ExamReportRepository examReportRepository;
 
-        public List<Models.Certification> Certifications { get; set; }
+		public List<IAICertification.Models.Certification> Certifications { get; set; }
 
-        public List<Models.ExamSchedule> ExamSchedules { get; set; }
+		public List<IAICertification.Models.ExamSchedule> ExamSchedules { get; set; }
 
-        public string GetReport(int userId, int locationId)
-        {
-            Models.ExamReport examReport = examReportRepository.Get(x => x.UserId == userId && x.ExamScheduleLocationId == locationId).FirstOrDefault();
+		public TrackingViewModel()
+		{
+			examReportRepository = ExamReportRepository.GetInstance();
+		}
 
-            return examReport == null ? "" : examReport.Description;
-        }
-    }
+		public string GetReport(int userId, int locationId)
+		{
+			IAICertification.Models.ExamReport examReport = examReportRepository.Get((IAICertification.Models.ExamReport x) => x.UserId == userId && x.ExamScheduleLocationId == locationId).FirstOrDefault();
+			if (examReport != null)
+			{
+				return examReport.Description;
+			}
+			return "";
+		}
+	}
 }

@@ -58,7 +58,7 @@
                         </td>
                         <td>@Model.GetMember(item.ExamScheduleRegistrationDetail.ExamScheduleRegistration.MemberId).Name</td>
                         <td>@item.User.Username</td>
-                        <td>@(item.Deadline.HasValue ? item.Deadline.Value.ToShortDateString() : "")</td>
+                        <td>@(item.Deadline.HasValue ? item.Deadline.Value.ToString("dd MMMM yyyy") : "")</td>
                         <td>
                             @(Model.GetScoreByCorrector(item.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamScheduleId, item.ExamScheduleRegistrationDetail.ExamScheduleRegistration.MemberId, item.CorrectorId) == -1 ?
                     "Belum Selesai" :

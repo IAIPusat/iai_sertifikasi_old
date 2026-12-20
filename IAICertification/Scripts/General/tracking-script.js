@@ -1,6 +1,6 @@
 ﻿$(document).ready(function () {
-    $('.date').datepicker({
-        format: 'mm/dd/yyyy'
+    $('.date input').datepicker({
+        format: 'dd MM yyyy'
     });
 
     function download(filename, hideCols) {
@@ -48,7 +48,7 @@
         formData.set("title", filename);
 
         submit({}, {
-            url: '/File/ExportToExcel',
+            url: '/File/ExportToExcelAdmin',
             data: formData,
             type: 'post',
             success: function (response) {

@@ -6,17 +6,17 @@ using System.Web;
 
 namespace IAICertification.ViewModels.Certification
 {
-    public class CreateViewModel
-    {
-        [Required]
-        public Models.Certification Certification { get; set; }
+	public class CreateViewModel
+	{
+		[Required]
+		public IAICertification.Models.Certification Certification { get; set; }
 
-        public List<Models.DocumentType> DocumentTypes { get; set; }
+		public List<IAICertification.Models.DocumentType> DocumentTypes { get; set; }
 
-        public Dictionary<int, bool> IsPackets { get; set; }
+		public Dictionary<int, bool> IsPackets { get; set; }
 
-        public List<Models.DocumentType> AllDocumentTypes { get; set; }
+		public List<IAICertification.Models.DocumentType> AllDocumentTypes { get; set; }
 
-        public List<Models.MembershipType> AllMembershipTypes { get; set; }
-    }
+		public List<IAICertification.Models.MembershipType> AllMembershipTypes { get; set; }
+	}
 }

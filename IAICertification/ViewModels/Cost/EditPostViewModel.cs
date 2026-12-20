@@ -1,17 +1,15 @@
-﻿using IAICertification.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System.Collections.Generic;
+using IAICertification.Models;
 
 namespace IAICertification.ViewModels.Cost
 {
-    public class EditPostViewModel
-    {
-        public List<PacketCost> PacketCosts { get; set; }
 
-        public List<Models.Cost> Costs { get; set; }
+	public class EditPostViewModel
+	{
+		public List<PacketCost> PacketCosts { get; set; }
 
-        public int CertificationId { get; set; }
-    }
+		public List<IAICertification.Models.Cost> Costs { get; set; }
+
+		public int CertificationId { get; set; }
+	}
 }

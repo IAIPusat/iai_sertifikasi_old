@@ -1,8 +1,10 @@
 @model IAICertification.ViewModels.Exam.IntroViewModel
+@using IAICertification.Extensions
+
 @{
     ViewBag.Title = "Exam Introduction";
     Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
-    var member = (IAICertification.Models.Member)Session[IAICertification.Constants.Key.USER];
+    var member = (IAICertification.Models.Member)Session[IAICertification.Constants.Key.MEMBER];
 }
 
 <div>
@@ -13,13 +15,31 @@
                 <h3 class="panel-title">Ujian</h3>
             </div>
             <div class="panel-body">
-                @if ((Model == null || Model.registrationDetail == null) && Session["ALREADY EXAM"] == null)
+                @if (Session["ALREADY EXAM"] != null)
+                {
+                    if ((string)Session["ALREADY EXAM"] == "TRANSFER_PENDING")
+                    {
+                        <h3>Permintaan pindah perangkat sedang menunggu persetujuan pengawas ujian.</h3>
+                        <p>Halaman ujian pada perangkat ini dikunci sementara sampai pengawas mengambil keputusan.</p>
+                        <p>Halaman ini akan diperbarui otomatis setelah pengawas mengambil keputusan.</p>
+                    }
+                    else
+                    {
+                        <h3>Sesi ujian Anda aktif di perangkat lain. Untuk pindah perangkat, ajukan permintaan kepada pengawas ujian.</h3>
+                        using (Html.BeginForm("RequestDeviceTransfer", "Exam", FormMethod.Post, new { id = "transfer-form" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <div class="form-group">
+                                <label for="reason">Alasan pindah perangkat</label>
+                                <textarea id="reason" name="reason" class="form-control" maxlength="500" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Ajukan ke Pengawas</button>
+                        }
+                    }
+                }
+                else if ((Model == null || Model.registrationDetail == null))
     {
             <h3>Anda tidak memiliki jadwal ujian saat ini</h3>
-}
-else if (Session["ALREADY EXAM"] != null)
-{
-            <h3>Anda hanya bisa melakukan ujian di satu tempat</h3>
 }
 else
 {
@@ -83,8 +103,8 @@ using (Html.BeginForm("Rule", "Exam", FormMethod.Post, new { @class = "form-hori
                     <div class="form-group">
                         @Html.Label("Waktu Ujian", new { @class = "col-lg-3 u-control-label" })
                         <div class="col-lg-8">
-                            : @(Model.registrationDetail.ExamScheduleLocation.ExamSchedule.StartTime.ToString(@"hh\:mm\:ss")
-                          + "-" + Model.registrationDetail.ExamScheduleLocation.ExamSchedule.EndTime.ToString(@"hh\:mm\:ss"))
+                            : @(Model.registrationDetail.ExamScheduleLocation.GetStartDateTime().ToString(@"hh\:mm\:ss")
+                + " - " + Model.registrationDetail.ExamScheduleLocation.GetEndDateTime().ToString(@"hh\:mm\:ss"))
                             @(Model.registrationDetail.TimeExtensions.Count > 0 ? "+ " + Model.registrationDetail.TimeExtensions.FirstOrDefault().ExtendTime + " Menit" : "")
                         </div>
                     </div>
@@ -93,6 +113,9 @@ using (Html.BeginForm("Rule", "Exam", FormMethod.Post, new { @class = "form-hori
                         <div class="col-lg-8">
                             : @Model.cases.Values.Sum()
                         </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-lg-8 remainingTime" style="color: red"></label>
                     </div>
                     <div class="form-group">
                         <div class="col-lg-12">
@@ -111,4 +134,76 @@ using (Html.BeginForm("Rule", "Exam", FormMethod.Post, new { @class = "form-hori
 
 @section scripts {
     <script src="~/Scripts/Exam/intro-script.js"></script>
-}
+    <script src="~/Scripts/Exam/exam-timer.js"></script>
+    <script>
+        $('#transfer-form').on('submit', function (e) {
+            e.preventDefault();
+            submit({}, {
+                url: this.action,
+                type: 'post',
+                data: new FormData(this)
+            });
+        });
+    </script>
+    @if ((string)Session["ALREADY EXAM"] == "TRANSFER_PENDING" && Session["DEVICE_TRANSFER_LOGIN_EXAM_ID"] != null)
+    {
+        <script>
+            (function () {
+                var loginExamId = @Convert.ToInt32(Session["DEVICE_TRANSFER_LOGIN_EXAM_ID"]);
+                var checking = false;
+                var finished = false;
+                var timer;
+
+                function checkTransferStatus() {
+                    if (checking || finished) return;
+                    checking = true;
+                    fetch('@Url.Action("GetDeviceTransferStatus", "Exam")?loginExamId=' + encodeURIComponent(loginExamId), {
+                        method: 'GET',
+                        credentials: 'same-origin',
+                        cache: 'no-store'
+                    }).then(function (response) {
+                        if (!response.ok) throw new Error('Status request failed');
+                        return response.json();
+                    }).then(function (result) {
+                        if (result.status === 'Pending') return;
+                        finished = true;
+                        window.clearInterval(timer);
+                        if (result.status === 'Approved' && result.role === 'PreviousDevice') {
+                            window.alert('Perpindahan device disetujui. SEB pada device lama akan ditutup.');
+                            window.location.href = '@Url.Action("ExitTransferDevice", "Exam")?loginExamId=' + encodeURIComponent(loginExamId);
+                        } else if (result.status === 'Rejected' && result.role === 'Requester') {
+                            window.alert('Permintaan pindah device ditolak. SEB pada device ini akan ditutup.');
+                            window.location.href = '@Url.Action("ExitTransferDevice", "Exam")?loginExamId=' + encodeURIComponent(loginExamId);
+                        } else if (result.status === 'Unavailable') {
+                            window.alert('Permintaan pindah device tidak lagi aktif. Silakan hubungi pengawas.');
+                        } else {
+                            window.alert(result.status === 'Approved'
+                                ? 'Permintaan pindah device disetujui. Halaman akan dimuat ulang.'
+                                : 'Permintaan pindah device ditolak. Device lama dapat melanjutkan ujian.');
+                            window.location.reload();
+                        }
+                    }).catch(function () {
+                        // Abaikan gangguan sementara dan coba lagi pada polling berikutnya.
+                    }).then(function () {
+                        checking = false;
+                    });
+                }
+
+                checkTransferStatus();
+                timer = window.setInterval(checkTransferStatus, 3000);
+            }());
+        </script>
+    }
+    @if (Model != null && Model.registrationDetail != null && Session["ALREADY EXAM"] == null)
+    {
+    <script>
+        startExamCountdown({
+            url: '/Exam/GetRemaining',
+            detailId: @Model.registrationDetail.ExamScheduleLocation.ExamScheduleId,
+            selector: '.remainingTime',
+            exam: false,
+            onExpired: function () { }
+        });
+    </script>
+        }
+    }

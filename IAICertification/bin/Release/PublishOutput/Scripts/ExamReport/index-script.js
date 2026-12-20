@@ -1,13 +1,72 @@
 ﻿$(document).ready(function () {
-    $('#date').datepicker({
-        format: 'mm/dd/yyyy'
+    function safeText(data, type) {
+        if (type !== 'display') return data;
+        return $('<div>').text(data == null ? '' : data).html();
+    }
+
+    var table = $('#tutor-exam-report-table').DataTable({
+        destroy: true,
+        processing: true,
+        serverSide: true,
+        pageLength: 10,
+        order: [[2, 'desc']],
+        ajax: {
+            url: $('#tutor-exam-report-table').attr('data-ajax-url'),
+            type: 'POST',
+            data: function (request) {
+                request.certificationId = $('#filter-certification').val();
+                request.locationId = $('#filter-location').val();
+                request.courseId = $('#filter-course').val();
+                request.examDate = $('#filter-exam-date').val();
+                request.__RequestVerificationToken = $('input[name="__RequestVerificationToken"]').first().val();
+            }
+        },
+        columns: [
+            { data: 'certification', render: safeText },
+            { data: 'course', render: safeText },
+            { data: 'examDate', render: safeText },
+            { data: 'time', orderable: false, render: safeText },
+            { data: 'location', render: safeText },
+            { data: 'attended', render: safeText },
+            { data: 'absent', render: safeText },
+            { data: 'report', render: safeText },
+            { data: 'status', render: safeText },
+            {
+                data: null,
+                orderable: false,
+                searchable: false,
+                render: function (data, type, row) {
+                    if (type !== 'display') return '';
+                    return row.download + ' <a href="' + row.detailUrl + '" class="btn btn-info">Lihat Absensi</a>';
+                }
+            }
+        ],
+        language: {
+            processing: 'Memuat data...',
+            emptyTable: 'Belum ada jadwal ujian.',
+            zeroRecords: 'Data tidak ditemukan.',
+            search: 'Cari:',
+            lengthMenu: 'Tampilkan _MENU_ baris',
+            info: 'Menampilkan _START_–_END_ dari _TOTAL_ data',
+            infoEmpty: 'Tidak ada data',
+            paginate: { previous: 'Sebelumnya', next: 'Berikutnya' }
+        }
     });
 
-    $('.btn-report').on('click', function (e) {
+    $('#apply-exam-report-filters').on('click', function () {
+        table.ajax.reload();
+    });
+
+    $('#reset-exam-report-filters').on('click', function () {
+        $('#filter-certification, #filter-location, #filter-course, #filter-exam-date').val('');
+        table.ajax.reload();
+    });
+
+    $('table').on('click', '.btn-report', function (e) {
         e.preventDefault();
 
         var formData = new FormData();
-        formData.set('examLocationId', $(this).attr('data'));
+        formData.set('examLocationId', $(this).attr('data-location-id') || $(this).attr('data'));
 
         submit({}, {
             url: '/ExamReport/GetDetail',
@@ -85,7 +144,7 @@
                 formData.set("title", filename);
 
                 submit({}, {
-                    url: '/File/ExportToExcel',
+                    url: '/File/ExportToExcelTutor',
                     data: formData,
                     type: 'post',
                     success: function (response) {

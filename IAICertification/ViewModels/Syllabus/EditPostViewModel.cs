@@ -1,14 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System.Collections.Generic;
+using IAICertification.Models;
 
 namespace IAICertification.ViewModels.Syllabus
 {
-    public class EditPostViewModel
-    {
-        public Models.Syllabu Syllabus { get; set; }
 
-        public Dictionary<int, string> SubMaterials { get; set; }
-    }
+	public class EditPostViewModel
+	{
+		public Syllabu Syllabus { get; set; }
+
+		public Dictionary<int, string> SubMaterials { get; set; }
+	}
 }

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="a8f478b1c7354d30a980e0551a3aa85a" Name="Diagram1">
+        <EntityTypeShape EntityType="SertifikasiNewModel.Access" Width="1.5" PointX="13.5" PointY="60.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.ActivityLog" Width="1.5" PointX="3" PointY="0.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.Application" Width="1.5" PointX="0.75" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.BackUpData" Width="1.5" PointX="0.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.Case" Width="1.5" PointX="15.75" PointY="48.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.CaseChoice" Width="1.5" PointX="18" PointY="48.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.CaseDifficulty" Width="1.5" PointX="13.5" PointY="48.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.CaseHistory" Width="1.5" PointX="18" PointY="52" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.CaseMakerDetail" Width="1.5" PointX="10.5" PointY="51.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.CaseMaking" Width="1.5" PointX="8.25" PointY="52" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.CaseReview" Width="1.5" PointX="21" PointY="52.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.CaseReviewerDetail" Width="1.5" PointX="13.5" PointY="51.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.CaseRole" Width="1.5" PointX="12.75" PointY="57.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.CaseSetting" Width="1.5" PointX="5.25" PointY="54.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.CaseSettingDetail" Width="1.5" PointX="7.5" PointY="56.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.CaseSettingDetailDifficulty" Width="1.5" PointX="9.75" PointY="56.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.CaseType" Width="1.5" PointX="8.25" PointY="75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.Certification" Width="1.5" PointX="0.75" PointY="51" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.CertificationMember" Width="1.5" PointX="3" PointY="44.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.CertificationMembershipType" Width="1.5" PointX="6" PointY="50.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.Cost" Width="1.5" PointX="8.25" PointY="60" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.Course" Width="1.5" PointX="3" PointY="51.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.CourseHistory" Width="1.5" PointX="5.25" PointY="60.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.Document" Width="1.5" PointX="5.25" PointY="57.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.DocumentType" Width="1.5" PointX="3" PointY="60.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.DocumentVerification" Width="1.5" PointX="15.75" PointY="61" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.Email" Width="1.5" PointX="2.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.ExamAnswer" Width="1.5" PointX="20.25" PointY="48.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.ExamCase" Width="1.5" PointX="18" PointY="59.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.ExamCorrector" Width="1.5" PointX="15.75" PointY="71.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.ExamLog" Width="1.5" PointX="12" PointY="75.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.ExamReport" Width="1.5" PointX="18" PointY="64" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.ExamResult" Width="1.5" PointX="12" PointY="78" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.ExamResultVerification" Width="1.5" PointX="12.75" PointY="63.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.ExamResultVerificationDetail" Width="1.5" PointX="18" PointY="67.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.ExamSchedule" Width="1.5" PointX="5.25" PointY="64.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.ExamScheduleLocation" Width="1.5" PointX="7.5" PointY="67.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.ExamScheduleLocationInvigilator" Width="1.5" PointX="15.75" PointY="68.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.ExamScheduleRegistration" Width="1.5" PointX="7.5" PointY="71.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.ExamScheduleRegistrationDetail" Width="1.5" PointX="9.75" PointY="70.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.ExamScheduleVerification" Width="1.5" PointX="18.75" PointY="70.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.ExamScore" Width="1.5" PointX="20.25" PointY="62.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.Location" Width="1.5" PointX="5.25" PointY="70" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.LoginExam" Width="1.5" PointX="4.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.MembershipStatu" Width="1.5" PointX="6" PointY="75.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.MembershipType" Width="1.5" PointX="3.75" PointY="40" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.Menu" Width="1.5" PointX="10.5" PointY="44.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.Notification" Width="1.5" PointX="6.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.PacketCost" Width="1.5" PointX="3" PointY="63" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.PacketCostDetail" Width="1.5" PointX="8.25" PointY="64.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.Period" Width="1.5" PointX="3" PointY="66.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.Region" Width="1.5" PointX="3" PointY="70.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.Syllabu" Width="1.5" PointX="8.25" PointY="47.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.SyllabusSubMaterial" Width="1.5" PointX="10.5" PointY="48.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.sysdiagram" Width="1.5" PointX="0.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.TimeExtension" Width="1.5" PointX="12" PointY="82.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.UnderstandingLevel" Width="1.5" PointX="6" PointY="47.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.User" Width="1.5" PointX="10.5" PointY="59.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.UserCertification" Width="1.5" PointX="12.75" PointY="66.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.UserEducation" Width="1.5" PointX="12.75" PointY="69.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.UserJobHistory" Width="1.5" PointX="12.75" PointY="72.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.UserMenuAccess" Width="1.5" PointX="15.75" PointY="64.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.UserRole" Width="1.5" PointX="8.25" PointY="77.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.UserType" Width="1.5" PointX="12.75" PointY="44.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.UserTypeDetail" Width="1.5" PointX="15" PointY="56.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SertifikasiNewModel.Yudisium" Width="1.5" PointX="20.75" PointY="65.875" IsExpanded="true" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_UserMenuAccess_Access" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ActivityLog_Application" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK__Case__CaseChoice__2057CCD0" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK__Case__CaseMakerD__1E6F845E" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK__Case__GroupId__0F624AF8" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK__Case__SyllabusSu__1F63A897" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK__CaseChoic__CaseI__2334397B" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK__ExamCase__CaseId__24285DB4" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_Case_CaseDifficulty" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_CaseHistory_Case" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_CaseReview_Case" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamAnswer_CaseChoice" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_CaseSettingDetailDifficulty_CaseDifficulty" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_CaseMakerDetail_CaseMakingId" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_CaseMakerDetail_UserId" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_CaseMaking_CaseRole" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_CaseMaking_CaseType" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_CaseMaking_Course" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_CaseReviewerDetail_CaseMaking" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_CaseReview_CaseReviewerDetail" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_CaseReviewerDetail_User" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_UserTypeDetail_CaseRole" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_CaseSetting_Course" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_CaseSettingDetail_CaseSetting" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_CaseSettingDetail_CaseType" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_CaseSettingDetailDifficulty_CaseSettingDetail" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_UserTypeDetail_CaseType" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_CertificationMember_Certification" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_CertificationMembershipType_Certification" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_Course_Certification" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_Document_Certification" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_PacketCost_Certification" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_Period_Certification" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_UserTypeDetail_Certification" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_CertificationMembershipType_MembershipType" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_Cost_Course" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_Cost_MembershipStatus" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_Cost_MembershipType" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_Cost_PacketCost" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK__CourseHis__Cours__3864608B" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK__CourseHis__Cours__41B8C09B" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK__CourseHis__Cours__50C5FA01" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamSchedule_Course" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_Syllabus_Course" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_Document_DocumentType" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_DocumentVerification_User" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamAnswer_ExamCase" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamCase_ExamScheduleRegistrationDetail" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamScore_ExamAnswer" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamCorrector_ExamScheduleRegistrationDetail" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamCorrector_User" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamLog_ExamScheduleRegistrationDetail" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamReport_ExamScheduleLocation" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamReport_User" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamResult_ExamScheduleRegistrationDetail" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamResultVerification_User" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamResultVerificationDetail_ExamResultVerification" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamResultVerificationDetail_ExamScheduleRegistrationDetail" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamSchedule_Period" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamSchedule_User" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamScheduleLocation_ExamSchedule" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamScheduleLocation_Location" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamScheduleLocationInvigilator_ExamScheduleLocationId" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamScheduleRegistrationDetail_ExamScheduleLocation" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamScheduleLocationInvigilator_UserId" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamScheduleRegistration_MembershipType" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamScheduleRegistrationDetail_ExamScheduleRegistration" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_TimeExtension_ExamScheduleRegistrationDetail" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK__ExamSched__UserI__269AB60B" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_ExamScore_User" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_Location_Region" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_MembershipType_MembershipType" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_PacketCostDetail_MembershipType" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_Menu_Menu" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_UserMenuAccess_Menu" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_PacketCostDetail_PacketCost" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_Syllabus_UnderstandingLevel" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_SyllabusSubMaterial_Syllabus" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK__UserTypeD__UserI__5CA1C101" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_User_UserRole" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_UserCertification_User" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_UserEducation_User" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_UserJobHistory_User" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_UserMenuAccess_User" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK_Yudisium_User" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK__UserType__UserRo__5BAD9CC8" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.FK__UserTypeD__UserT__5D95E53A" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.CertificationDocumentType" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.DocumentVerificationDetail" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.ExamScheduleCorrector" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.ExamScheduleVerificationDetail" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.ReviewerCertification" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.UserCaseRole" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.UserCaseType" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.UserTypeMenu" ManuallyRouted="false" />
+        <AssociationConnector Association="SertifikasiNewModel.YudisiumDetail" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

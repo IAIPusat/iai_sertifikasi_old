@@ -4,7 +4,7 @@
 @{
     ViewBag.Title = "Registered";
     Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
-    string memberId = ((Member)Session[Key.USER]).Id;
+    string memberId = ((Member)Session[Key.MEMBER]).Id;
 }
 
 <div class="panel">
@@ -55,7 +55,7 @@
                                 <td>@item.Name</td>
                                 <td>@it.Name</td>
                                 <td>@(Model.Courses.Select(x => x.Id).Contains(it.Id) ? "Sudah Diambil" : "Belum Diambil")</td>
-                                <td>@(item.CertificationMembers.Where(x => x.MemberId == memberId).LastOrDefault().Date.AddYears(item.Duration).ToShortDateString())</td>
+                                <td>@(item.CertificationMembers.Where(x => x.MemberId == memberId).LastOrDefault().Date.AddYears(item.Duration).ToString("dd MMMM yyyy"))</td>
                                 <td>
                                     @if (!Model.Courses.Select(x => x.Id).Contains(it.Id))
                             {

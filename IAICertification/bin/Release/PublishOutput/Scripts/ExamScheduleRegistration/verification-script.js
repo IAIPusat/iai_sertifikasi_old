@@ -5,6 +5,9 @@
 
     tables.parent().parent().css('margin', '0');
 
+    $('.time').datetimepicker({ format: 'HH:mm' });
+    $('.date input').datepicker({ format: 'dd MM yyyy' });
+
     $('.u-next-toggle-btn').click(function (e) {
         var div = $(this).parents('.u-next-toggle');
         if (div.length > 0) {
@@ -21,7 +24,7 @@
                 var examMemberId = tr.children('td').get(1).innerHTML;
                 var memberId = tr.children('td').get(2).innerHTML;
                 var memberName = tr.children('td').get(3).innerHTML;
-                var status = tr.children('td').get(10).innerHTML;
+                var status = tr.children('td').get(11).innerHTML;
 
                 div.next().find('input[name="ExamMemberId"]').val(examMemberId);
                 div.next().find('input[name="MemberId"]').val(memberId);
@@ -50,9 +53,9 @@
 
         if (Object.keys(errors).length > 0) return;
 
-        var table = $('table');
         var formData = new FormData(this);
-        table.DataTable().rows().every(function (index) {
+        var table = $('#verification-table').DataTable();
+        table.rows().every(function (index) {
             var node = $(this.node());
 
             formData.set("Ids[" + index + "].Key", node.find('input[type="hidden"]').val());
@@ -72,7 +75,7 @@
         formData.set("id", $(this).val());
 
         refreshDropDown({
-            url: '/Certification/GetCourses',
+            url: '/Certification/GetCoursesAdmin',
             data: formData
         }, $(this).parents('form').find('select[name="CourseId"]')[0], "Semua");
 
@@ -82,4 +85,5 @@
         }, $(this).parents('form').find('select[name="PeriodId"]')[0], "Semua");
     });
     $('#CertificationId').change();
+
 });

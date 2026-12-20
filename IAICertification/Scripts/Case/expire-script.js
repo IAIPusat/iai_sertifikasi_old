@@ -1,8 +1,8 @@
 ﻿$(document).ready(function () {
     tempStorage = {};
 
-    $('.date').datepicker({
-        format: 'mm/dd/yyyy'
+    $('.date input').datepicker({
+        format: 'dd MM yyyy'
     });
 
     function validateIds(form) {
@@ -90,12 +90,12 @@
         });
     });
 
-    $('.btnSee').click(function () {
+    $('body').on('click', '.btnSee', function () {
         var formData = new FormData();
         formData.set('id', $(this).attr('data'));
 
         submit({}, {
-            url: '/Case/GetCase',
+            url: '/Case/GetCaseAdmin',
             data: formData,
             type: 'post',
             success: function (response) {

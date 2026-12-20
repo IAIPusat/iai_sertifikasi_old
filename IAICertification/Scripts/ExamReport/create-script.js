@@ -1,6 +1,6 @@
 ﻿$(document).ready(function () {
     $('#date').datepicker({
-        format: 'mm/dd/yyyy',
+        format: 'dd MM yyyy',
         startDate: ($(this).val() == "" ? new Date() : new Date($(this).val()))
     });
 
@@ -11,7 +11,7 @@
         data.set("id", $(this).val());
 
         refreshDropDown({
-            url: '/Certification/GetCourses',
+            url: '/Certification/GetCoursesTutor',
             data: data,
             type: 'post'
         }, $('#Course')[0], "Pilih Subjek Ujian");

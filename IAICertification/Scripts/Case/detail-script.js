@@ -30,7 +30,7 @@
                 data.append("url", file.files[0]);
                 data.set('__RequestVerificationToken', document.getElementsByName('__RequestVerificationToken')[0].value);
                 $.ajax({
-                    url: '/Image/Save',
+                    url: '/Image/SaveAdmin',
                     data: data,
                     type: 'POST',
                     processData: false,
@@ -56,7 +56,7 @@
             formData.set("id", $(this).parents('form').find('input[type="hidden"][name="Id"]').val());
 
             submit({}, {
-                url: '/Case/DeleteImage',
+                url: '/Case/DeleteImageAdmin',
                 type: 'post',
                 data: formData
             });
@@ -91,7 +91,7 @@
 
         var choicesCount = $(this).find('.choice-container').length;
         for (var i = 0; i < choicesCount; i++) {
-            formData.set('CaseChoices[' + i + '].Answer', $('<div />').text(CKEDITOR.instances['CaseChoices[' + i + '].Answer'].getData()).html())
+            formData.set('CaseChoices[' + i + '].Answer', $('<div />').text(CKEDITOR.instances['CaseChoices[' + i + '].Answer' + id].getData()).html())
         }
 
         submit(errors, {

@@ -99,7 +99,7 @@
                             <div class="col-lg-4">
                                 @if (user.UserMenuAccesses.Where(x => x.MenuId == 1064 && x.AccessId == 2).Count() > 0)
                 {
-                    <button type="button" class="btn btn-default u-next-toggle-btn">Lanjutkan</button>
+                    <button type="button" class="btn btn-danger u-next-toggle-btn">Ubah Persetujuan</button>
 }
                                 <button type="button" class="btn btn-link btn-download">Download</button>
                             </div>
@@ -124,7 +124,7 @@
                         </div>
 
                         <div class="form-group">
-                            @Html.Label("MemberName", "Nama Anggota", new { @class = "col-lg-4 u-control-label" })
+                            @Html.Label("MemberName", "Subjek Ujian", new { @class = "col-lg-4 u-control-label" })
                             <div class="col-lg-8">
                                 @Html.TextBox("MemberName", null, new { @class = "form-control", @disabled = "true" })
                             </div>

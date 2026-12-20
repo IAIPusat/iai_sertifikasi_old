@@ -184,8 +184,8 @@
             '<span class="red-text" type="error-msg" for="ValidToTemp"></span>');
         $(td[4]).html('<textarea name="Notes" class="form-control">' + $(td[4]).html() + '</textarea>');
 
-        $('.date').datepicker({
-            format: 'mm/dd/yyyy'
+        $('.date input').datepicker({
+            format: 'dd MM yyyy'
         });
 
         $(this).removeClass('fa-edit');
@@ -205,7 +205,7 @@
         formData.set('id', $(this).val().trim());
 
         refreshDropDown({
-            url: '/Certification/GetCourses',
+            url: '/Certification/GetCoursesAdmin',
             data: formData
         }, form.find('select[name="CourseId"]')[0], "Pilih Subjek Ujian");
 

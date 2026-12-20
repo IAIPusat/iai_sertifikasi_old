@@ -1,6 +1,6 @@
 ﻿$(document).ready(function () {
-    $('.date').datepicker({
-        format: 'mm/dd/yyyy'
+    $('.date input').datepicker({
+        format: 'dd MM yyyy'
     });
 
     $('.btn-save').on('click', function () {

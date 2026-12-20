@@ -38,8 +38,8 @@
                                 <td>@item.CaseMaking.Course.Name</td>
                                 <td>@item.CaseMaking.CaseRole.Name</td>
                                 <td>@item.CaseMaking.CaseType.Name</td>
-                                <td>@item.StartDate.ToShortDateString()</td>
-                                <td>@item.EndDate.ToShortDateString()</td>
+                                <td>@item.StartDate.ToString("dd MMMM yyyy")</td>
+                                <td>@item.EndDate.ToString("dd MMMM yyyy")</td>
                                 <td>@item.Cases.Count() / @item.Count</td>
                                 <td>@item.Cases.Where(x => x.CaseDifficulty.Name.ToLower() == "mudah").Count()</td>
                                 <td>@item.Cases.Where(x => x.CaseDifficulty.Name.ToLower() == "sedang").Count()</td>
@@ -50,9 +50,11 @@
                                 <td>
                                     <span><a href="@Url.Action("CaseMakingDetail", "CaseMaking")?id=@item.Id" class="btn"><i class="fa fa-eye"></i></a></span>
                                     @if (item.Cases.Count() < @item.Count && item.EndDate >= DateTime.Now.Date)
-                                    {
-                                        <span><a href="@Url.Action("Create", "Case")?id=@item.Id" class="btn"><i class="fa fa-arrow-circle-right"></i></a></span>
-                                    }
+    {
+                                <span><a href="@Url.Action("Create", "Case")?id=@item.Id" class="btn"><i class="fa fa-arrow-circle-right"></i></a></span>
+}
+                                    <span><a href="#" data-id="@item.Id" class="btn btn-download-case"><i class="fa fa-download"></i></a></span>
+									<span><a href="#" data-id="@item.Id" class="btn btn-send-email"><i class="fa fa-envelope"></i></a></span>
                                 </td>
                             </tr>
                         }
@@ -64,19 +66,6 @@
 </div>
 
 @section scripts {
-    <script>
-        var tables = $('.table');
-        tables.parent().css('overflow-x', 'scroll');
-        tables.parent().css('padding', '0');
-
-        tables.parent().parent().css('margin', '0');
-
-        var tabels = $('.table').DataTable({
-            stateSave: false,
-            autoWidth: false,
-            ordering: false,
-            destroy: true
-        });
-    </script>
+    <script src="~/Scripts/CaseMaking/case-making-script.js"></script>
 }
 

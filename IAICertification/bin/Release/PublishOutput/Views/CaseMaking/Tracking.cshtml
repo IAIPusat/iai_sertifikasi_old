@@ -123,8 +123,8 @@
                         <td>@item.CaseMaking.Course.Name</td>
                         <td>@item.CaseMaking.CaseRole.Name</td>
                         <td>@item.CaseMaking.CaseType.Name</td>
-                        <td>@item.StartDate.ToShortDateString()</td>
-                        <td>@item.EndDate.ToShortDateString()</td>
+                        <td>@item.StartDate.ToString("dd MMMM yyyy")</td>
+                        <td>@item.EndDate.ToString("dd MMMM yyyy")</td>
                         <td>
                             @item.Cases.Where(x => x.CaseReviews.Count() > 0 &&
                      x.CaseReviews.OrderByDescending(y => y.ReviewDate).FirstOrDefault().Status == 1).Count() / @item.Count

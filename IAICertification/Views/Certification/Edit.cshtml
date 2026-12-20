@@ -97,7 +97,7 @@
                         </div>
                         <div class="col-md-8">
                             <div class="input-group date">
-                                <input id="validFrom" name="Certification.ValidFrom" value="@Certification.ValidFrom.ToShortDateString()" type="datetime" class="form-control" validationName="Tanggal mulai efektif" compare="Certification.ValidTo" />
+                                <input id="validFrom" name="Certification.ValidFrom" value="@Certification.ValidFrom.ToString("dd MMMM yyyy")" type="datetime" class="form-control" validationName="Tanggal mulai efektif" compare="Certification.ValidTo" />
                                 <span class="input-group-addon">
                                     <span class="glyphicon glyphicon-calendar"></span>
                                 </span>
@@ -114,7 +114,7 @@
                         </div>
                         <div class="col-md-8">
                             <div class="input-group date">
-                                <input id="validTo" name="Certification.ValidTo" value="@(Certification.ValidTo.HasValue ? Certification.ValidTo.Value.ToShortDateString() : "")" type="datetime" class="form-control" validationName="Tanggal akhir efektif" compare="Certification.ValidFrom" />
+                                <input id="validTo" name="Certification.ValidTo" value="@(Certification.ValidTo.HasValue ? Certification.ValidTo.Value.ToString("dd MMMM yyyy") : "")" type="datetime" class="form-control" validationName="Tanggal akhir efektif" compare="Certification.ValidFrom" />
                                 <span class="input-group-addon">
                                     <span class="glyphicon glyphicon-calendar"></span>
                                 </span>

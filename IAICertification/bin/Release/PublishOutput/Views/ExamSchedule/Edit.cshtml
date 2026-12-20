@@ -8,7 +8,7 @@
 
 @section Breadcrumb{
     <i class="fa fa-angle-right"></i>
-    Tambah Jadwal Ujian
+    Ubah Jadwal Ujian
 }
 
 <div class="content">
@@ -17,7 +17,7 @@
             <div class="panel-header">
                 <div class="row">
                     <div class="col-sm-6">
-                        <h3 class="panel-title">Tambah Jadwal Ujian</h3>
+                        <h3 class="panel-title">Ubah Jadwal Ujian</h3>
                     </div>
                 </div>
             </div>
@@ -58,7 +58,7 @@
                         @Html.Label("ExamDate", "Tanggal Ujian", new { @class = "col-lg-4 u-control-label" })
                         <div class="col-lg-8">
                             <div class="input-group date">
-                                <input id="ExamDate" name="ExamDate" value="@item.ExamDate.ToShortDateString()" type="datetime" class="form-control" validationName="Tanggal ujian" />
+                                <input id="ExamDate" name="ExamDate" value="@item.ExamDate.ToString("dd MMMM yyyy")" type="datetime" class="form-control" validationName="Tanggal ujian" />
                                 <span class="input-group-addon">
                                     <span class="glyphicon glyphicon-calendar"></span>
                                 </span>
@@ -138,7 +138,7 @@
                                         <div class="col-lg-2"><i class="fa fa-trash"></i></div>
                                     </div>
                                 </td>
-                                <td><input type="checkbox" data-id="@item1.LocationId" class="form-control" @(item1.IsIpAddressActive == 1 ? "checked=\"checked\"" : "") /></td>
+                                <td><input type="checkbox" data-id="@item1.LocationId" class="form-control" @(item1.IsIpAddressActive == 1 ? "checked=checked" : "") /></td>
                                 <td>
                                     <input name="UserId" type="hidden" value="@item2.UserId"><span>@item2.User.Username</span>
                                 </td>

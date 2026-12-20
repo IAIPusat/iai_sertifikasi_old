@@ -1,197 +1,164 @@
-﻿using IAICertification.Models;
-using IAICertification.Repositories;
-using IAICertification.WebServices;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Web;
+using IAICertification.Models;
+using IAICertification.Repositories;
+using IAICertification.WebServices;
 
 namespace IAICertification.ViewModels.ExamScheduleRegistration
 {
-    public class IndexViewModel
-    {
-        private ExamScheduleRegistrationRepository examScheduleRegistrationRepository;
-        private MembershipStatusRepository membershipStatusRepository;
-        private PaymentWebService paymentWebService;
-        private CertificationRepository certificationRepository;
-        private ExamScheduleRepository examScheduleRepository;
-        private CourseRepository courseRepository;
-        private List<PaymentStatus> paymentStatuses;
 
-        public IndexViewModel()
-        {
-            examScheduleRegistrationRepository = ExamScheduleRegistrationRepository.GetInstance();
-            membershipStatusRepository = MembershipStatusRepository.GetInstance();
-            paymentWebService = PaymentWebService.GetInstance();
-            certificationRepository = CertificationRepository.GetInstance();
-            examScheduleRepository = ExamScheduleRepository.GetInstance();
-            courseRepository = CourseRepository.GetInstance();
-            paymentStatuses = new List<PaymentStatus>();
-        }
+	public class IndexViewModel
+	{
+		private ExamScheduleRegistrationRepository examScheduleRegistrationRepository;
 
-        public int GetTried(int course, string member, Models.ExamScheduleRegistrationDetail examScheduleRegistrationDetail)
-        {
-            // Jika berdasarkan membershiptype
-            //return examScheduleRegistrationRepository.GetRegistrationDetails(x => x.ExamScheduleRegistration.MemberId == member
-            //        && x.ExamScheduleRegistration.MembershipTypeId == membershipTypeId)
-            //    .Where(x => GetExamScheduleLocation(x.ExamScheduleLocationId).ExamSchedule.CourseId == course)
-            //    .Count();
+		private MembershipStatusRepository membershipStatusRepository;
 
-            // jika berdasarkan masa berlaku sertifikasi
-            Models.ExamScheduleRegistration examScheduleRegistration = examScheduleRegistrationDetail.ExamScheduleRegistration;
+		private PaymentWebService paymentWebService;
 
-            int cId = courseRepository.Find(course).CertificationId;
-            CertificationMember cm = certificationRepository.GetMembers(x => x.MemberId == member && x.CertificationId == cId)
-                .Where(x => examScheduleRegistration.Date >= x.Date
-                    && examScheduleRegistration.Date <= x.Date.AddYears(x.Certification.Duration)
-                )
-                .LastOrDefault();
+		private CertificationRepository certificationRepository;
 
-            return examScheduleRegistrationRepository.GetRegistrationDetails(x => x.ExamScheduleRegistration.MemberId == member)
-                .Where(x => GetExamScheduleLocation(x.ExamScheduleLocationId).ExamSchedule.CourseId == course
-                    && x.ExamScheduleRegistration.Date >= cm.Date
-                    && x.ExamScheduleRegistration.Date <= cm.Date.AddYears(cm.Certification.Duration))
-                .ToList().FindIndex(x => x.Id == examScheduleRegistrationDetail.Id);
+		private ExamScheduleRepository examScheduleRepository;
 
-            // jika keduanya
-            //int cId = courseRepository.Find(course).CertificationId;
-            //CertificationMember cm = certificationRepository.GetMembers(x => x.MemberId == member && x.CertificationId == cId).LastOrDefault();
+		private CourseRepository courseRepository;
 
-            //return examScheduleRegistrationRepository.GetRegistrationDetails(x => x.ExamScheduleRegistration.MemberId == member
-            //        && x.ExamScheduleRegistration.MembershipTypeId == membershipTypeId)
-            //    .Where(x => GetExamScheduleLocation(x.ExamScheduleLocationId).ExamSchedule.CourseId == course
-            //        && x.ExamScheduleRegistration.Date >= cm.Date)
-            //    .Count();
+		private List<PaymentStatus> paymentStatuses;
 
-            // default
-            //return examScheduleRegistrationRepository.GetRegistrationDetails(x => x.ExamScheduleRegistration.MemberId == member)
-            //    .Where(x => GetExamScheduleLocation(x.ExamScheduleLocationId).ExamSchedule.CourseId == course)
-            //    .Count();
-        }
+		public HttpRequestBase Request { get; set; }
 
-        public async Task GetPaymentStatus(List<ExamScheduleRegistrationDetail> details)
-        {
-            if (details.Count() <= 0)
-                paymentStatuses = new List<PaymentStatus>();
-            else
-            {
-                List<string> ids = new List<string>();
+		public IAICertification.Models.Member Member { get; set; }
 
-                foreach (var item in details)
-                {
-                    int certificationId = item.ExamScheduleLocation.ExamSchedule.Course.CertificationId;
-                    string memberid = item.ExamScheduleRegistration.MemberId;
+		public string ExamMemberId { get; set; }
 
-                    CertificationMember m = certificationRepository.GetMembers(x => x.CertificationId == certificationId && x.MemberId == memberid)
-                        .Where(x => item.ExamScheduleRegistration.Date >= x.Date
-                            && item.ExamScheduleRegistration.Date <= x.Date.AddYears(x.Certification.Duration)
-                        )
-                        .LastOrDefault();
-                    string kode = m == null ? "" : m.ExamMemberId;
+		public List<IAICertification.Models.Certification> Certifications { get; set; }
 
-                    string[] codes = kode.Split('/');
-                    string noTrans = codes[0] + "-" + item.ExamScheduleRegistration.Date.Date.Month + "/" + item.ExamScheduleRegistration.Date.Date.Year + "/" + item.ExamScheduleRegistration.Id;
+		public List<IAICertification.Models.Period> Periods { get; set; }
 
-                    ids.Add(noTrans);
-                }
+		public Dictionary<string, string> Dates { get; set; }
 
-                paymentStatuses = await paymentWebService.GetPaymentStatus(Request, ids);
-            }
-        }
+		public Dictionary<string, string> Times { get; set; }
 
-        public string GetPaymentStatusById(ExamScheduleRegistrationDetail esrd)
-        {
-            int certificationId = esrd.ExamScheduleLocation.ExamSchedule.Course.CertificationId;
-            string memberid = esrd.ExamScheduleRegistration.MemberId;
+		public List<WebServiceRegion> Regions { get; set; }
 
-            CertificationMember m = certificationRepository.GetMembers(x => x.CertificationId == certificationId && x.MemberId == memberid)
-                .Where(x => esrd.ExamScheduleRegistration.Date >= x.Date
-                    && esrd.ExamScheduleRegistration.Date <= x.Date.AddYears(x.Certification.Duration)
-                )
-                .LastOrDefault();
-            string kode = m == null ? "" : m.ExamMemberId;
+		public List<Location> Locations { get; set; }
 
-            string[] codes = kode.Split('/');
-            string noTrans = codes[0] + "-" + esrd.ExamScheduleRegistration.Date.Date.Month + "/" + esrd.ExamScheduleRegistration.Date.Date.Year + "/" + esrd.ExamScheduleRegistration.Id;
+		public Dictionary<int, string> Statuses { get; set; }
 
-            try
-            {
-                return paymentStatuses.Where(x => x.Code == noTrans).FirstOrDefault().Status;
-            }
-            catch (Exception e)
-            {
-                return "-";
-            }
-        }
+		public List<ExamScheduleRegistrationDetail> ExamScheduleRegistrations { get; set; }
 
-        public string GetPaymentCode(ExamScheduleRegistrationDetail esrd)
-        {
-            int certificationId = esrd.ExamScheduleLocation.ExamSchedule.Course.CertificationId;
-            string memberid = esrd.ExamScheduleRegistration.MemberId;
+		public IndexViewModel()
+		{
+			examScheduleRegistrationRepository = ExamScheduleRegistrationRepository.GetInstance();
+			membershipStatusRepository = MembershipStatusRepository.GetInstance();
+			paymentWebService = PaymentWebService.GetInstance();
+			certificationRepository = CertificationRepository.GetInstance();
+			examScheduleRepository = ExamScheduleRepository.GetInstance();
+			courseRepository = CourseRepository.GetInstance();
+			paymentStatuses = new List<PaymentStatus>();
+		}
 
-            CertificationMember m = certificationRepository.GetMembers(x => x.CertificationId == certificationId && x.MemberId == memberid)
-                .Where(x => esrd.ExamScheduleRegistration.Date >= x.Date
-                    && esrd.ExamScheduleRegistration.Date <= x.Date.AddYears(x.Certification.Duration)
-                )
-                .LastOrDefault();
-            string kode = m == null ? "" : m.ExamMemberId;
+		public int GetTried(int course, string member, ExamScheduleRegistrationDetail examScheduleRegistrationDetail)
+		{
+			IAICertification.Models.ExamScheduleRegistration examScheduleRegistration = examScheduleRegistrationDetail.ExamScheduleRegistration;
+			int cId = courseRepository.Find(course).CertificationId;
+			CertificationMember cm = (from x in certificationRepository.GetMembers((CertificationMember x) => x.MemberId == member && x.CertificationId == cId)
+									  where examScheduleRegistration.Date >= x.Date && examScheduleRegistration.Date <= x.Date.AddYears(x.Certification.Duration)
+									  select x).LastOrDefault();
+			return (from x in examScheduleRegistrationRepository.GetRegistrationDetails((ExamScheduleRegistrationDetail x) => x.ExamScheduleRegistration.MemberId == member)
+					where GetExamScheduleLocation(x.ExamScheduleLocationId).ExamSchedule.CourseId == course && x.ExamScheduleRegistration.Date >= cm.Date && x.ExamScheduleRegistration.Date <= cm.Date.AddYears(cm.Certification.Duration) && x.ExamScheduleVerifications.Count() > 0 && x.ExamScheduleVerifications.OrderByDescending((ExamScheduleVerification z) => z.Date).FirstOrDefault().Approved == 1
+					select x).ToList().FindIndex((ExamScheduleRegistrationDetail x) => x.Id == examScheduleRegistrationDetail.Id);
+		}
 
-            string[] codes = kode.Split('/');
-            string noTrans = codes[0] + "-" + esrd.ExamScheduleRegistration.Date.Date.Month + "/" + esrd.ExamScheduleRegistration.Date.Date.Year + "/" + esrd.ExamScheduleRegistration.Id;
+		public async Task GetPaymentStatus(List<ExamScheduleRegistrationDetail> details)
+		{
+			if (details.Count() <= 0)
+			{
+				paymentStatuses = new List<PaymentStatus>();
+				return;
+			}
+			List<string> ids = new List<string>();
+			foreach (ExamScheduleRegistrationDetail item in details)
+			{
+				int certificationId = item.ExamScheduleLocation.ExamSchedule.Course.CertificationId;
+				string memberid = item.ExamScheduleRegistration.MemberId;
+				CertificationMember i = (from x in certificationRepository.GetMembers((CertificationMember x) => x.CertificationId == certificationId && x.MemberId == memberid)
+										 where item.ExamScheduleRegistration.Date >= x.Date && item.ExamScheduleRegistration.Date <= x.Date.AddYears(x.Certification.Duration)
+										 select x).LastOrDefault();
+				string kode = ((i == null) ? "" : i.ExamMemberId);
+				string[] codes = kode.Split('/');
+				string noTrans = codes[0] + "-" + item.ExamScheduleRegistration.Date.Date.Month + "/" + item.ExamScheduleRegistration.Date.Date.Year + "/" + item.ExamScheduleRegistration.Id;
+				ids.Add(noTrans);
+			}
+			IndexViewModel indexViewModel = this;
+			_ = indexViewModel.paymentStatuses;
+			indexViewModel.paymentStatuses = await paymentWebService.GetPaymentStatus(Request, ids);
+		}
 
-            return noTrans;
-        }
+		public string GetPaymentStatusById(ExamScheduleRegistrationDetail esrd)
+		{
+			int certificationId = esrd.ExamScheduleLocation.ExamSchedule.Course.CertificationId;
+			string memberid = esrd.ExamScheduleRegistration.MemberId;
+			CertificationMember i = (from x in certificationRepository.GetMembers((CertificationMember x) => x.CertificationId == certificationId && x.MemberId == memberid)
+									 where esrd.ExamScheduleRegistration.Date >= x.Date && esrd.ExamScheduleRegistration.Date <= x.Date.AddYears(x.Certification.Duration)
+									 select x).LastOrDefault();
+			string kode = ((i == null) ? "" : i.ExamMemberId);
+			string[] codes = kode.Split('/');
+			string noTrans = codes[0] + "-" + esrd.ExamScheduleRegistration.Date.Date.Month + "/" + esrd.ExamScheduleRegistration.Date.Date.Year + "/" + esrd.ExamScheduleRegistration.Id;
+			try
+			{
+				return paymentStatuses.Where((PaymentStatus x) => x.Code == noTrans).FirstOrDefault().Status;
+			}
+			catch (Exception)
+			{
+				return "-";
+			}
+		}
 
-        public string GetMembershipStatus(int count)
-        {
-            return membershipStatusRepository.Get(x => x.Count == count).FirstOrDefault().Name;
-        }
+		public string GetPaymentCode(ExamScheduleRegistrationDetail esrd)
+		{
+			int certificationId = esrd.ExamScheduleLocation.ExamSchedule.Course.CertificationId;
+			string memberid = esrd.ExamScheduleRegistration.MemberId;
+			CertificationMember i = (from x in certificationRepository.GetMembers((CertificationMember x) => x.CertificationId == certificationId && x.MemberId == memberid)
+									 where esrd.ExamScheduleRegistration.Date >= x.Date && esrd.ExamScheduleRegistration.Date <= x.Date.AddYears(x.Certification.Duration)
+									 select x).LastOrDefault();
+			string kode = ((i == null) ? "" : i.ExamMemberId);
+			string[] codes = kode.Split('/');
+			return codes[0] + "-" + esrd.ExamScheduleRegistration.Date.Date.Month + "/" + esrd.ExamScheduleRegistration.Date.Date.Year + "/" + esrd.ExamScheduleRegistration.Id;
+		}
 
-        public string GetStatus(int course, string member, Models.ExamScheduleRegistrationDetail examScheduleRegistrationDetail)
-        {
-            int count = GetTried(course, member, examScheduleRegistrationDetail);
+		public string GetMembershipStatus(int count)
+		{
+			return membershipStatusRepository.Get((MembershipStatu x) => x.Count == count).FirstOrDefault().Name;
+		}
 
-            return membershipStatusRepository.FirstOrDefault(x => x.Count == count).Name;
-        }
+		public string GetStatus(int course, string member, ExamScheduleRegistrationDetail examScheduleRegistrationDetail)
+		{
+			int count = GetTried(course, member, examScheduleRegistrationDetail);
+			return membershipStatusRepository.FirstOrDefault((MembershipStatu x) => x.Count == count).Name;
+		}
 
-        public int GetVerified(int id)
-        {
-            List<ExamScheduleVerification> verif = examScheduleRegistrationRepository.GetVerifications(x => x.ExamScheduleRegistrationDetails
-                                .Where(y => y.Id == id).Count() > 0).OrderByDescending(x => x.Date).ToList();
+		public int GetVerified(int id)
+		{
+			List<ExamScheduleVerification> verif = (from x in examScheduleRegistrationRepository.GetVerifications((ExamScheduleVerification x) => x.ExamScheduleRegistrationDetails.Where((ExamScheduleRegistrationDetail y) => y.Id == id).Count() > 0)
+													orderby x.Date descending
+													select x).ToList();
+			if (verif.Count() != 0)
+			{
+				return verif.FirstOrDefault().Approved;
+			}
+			return 0;
+		}
 
-            return verif.Count() == 0 ? 0 : verif.FirstOrDefault().Approved;
-        }
+		public string GetRegion(int region)
+		{
+			return Regions.Where((WebServiceRegion x) => x.Id == region).FirstOrDefault().Name;
+		}
 
-        public string GetRegion(int region)
-        {
-            return this.Regions.Where(x => x.Id == region).FirstOrDefault().Name;
-        }
-        public ExamScheduleLocation GetExamScheduleLocation(int id)
-        {
-            return examScheduleRepository.GetLocations(x => x.Id == id).FirstOrDefault();
-        }
-
-        public HttpRequestBase Request { get; set; }
-
-        public Models.Member Member { get; set; }
-
-        public string ExamMemberId { get; set; }
-
-        public List<Models.Certification> Certifications { get; set; }
-
-        public List<Models.Period> Periods { get; set; }
-
-        public Dictionary<string, string> Dates { get; set; }
-
-        public Dictionary<string, string> Times { get; set; }
-
-        public List<WebServiceRegion> Regions { get; set; }
-
-        public List<Location> Locations { get; set; }
-
-        public Dictionary<int, string> Statuses { get; set; }
-
-        public List<ExamScheduleRegistrationDetail> ExamScheduleRegistrations { get; set; }
-    }
+		public ExamScheduleLocation GetExamScheduleLocation(int id)
+		{
+			return examScheduleRepository.GetLocations((ExamScheduleLocation x) => x.Id == id).FirstOrDefault();
+		}
+	}
 }

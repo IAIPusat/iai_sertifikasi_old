@@ -14,139 +14,155 @@
             </div>
             <div class="panel-body">
                 @using (Html.BeginForm("CorrectionDetail", "Corrector", FormMethod.Post, new { @class = "form-horizontal", @id = "form-correction" }))
-    {
-            @Html.AntiForgeryToken();
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="form-group">
-                        @Html.Label("ExamScheduleRegistrationId", "No. Peserta Ujian", new { @class = "col-lg-2 u-control-label" })
-                        <div class="col-lg-8">
-                            @Html.TextBox("ExamScheduleRegistrationId", Model.ExamScheduleRegistrationId, new { @class = "form-control", @disabled = "disabled" })
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        @Html.Label("MemberId", "No. Anggota", new { @class = "col-lg-2 u-control-label" })
-                        <div class="col-lg-8">
-                            @Html.TextBox("CourseId", Model.MemberId, new { @class = "form-control", @disabled = "disabled" })
-                        </div>
-                    </div>
-                    @if (Model.EssayCases.Count() > 0)
-        {
-            <div class="form-group">
-                <div class="col-lg-12">
-                    <h4>Essay</h4>
-                    <hr />
-                    @{ int i = 1; }
-                    @foreach (var essayCase in Model.EssayCases)
-        {
-            <div class="row" style="padding-bottom: 20px">
-                <div class="col-md-1">@i</div>
-                <div class="col-md-9">
+                {
+                    @Html.AntiForgeryToken();
                     <div class="row">
-                        <div class="col-xs-12">
-                            <div contenteditable="false" class="" style="padding: 10px; border: 1px solid lightgray; border-radius: 5px">
-                                @Html.Raw(HttpUtility.HtmlDecode(essayCase.Case.Question))
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-xs-4">
-                            Jawaban Siswa:
-                        </div>
-                        <div class="col-xs-12">
-                            <div contenteditable="false" class="" style="padding: 10px; border: 1px solid lightgray; border-radius: 5px; min-height: 50px;">
-                                @(Model.EssayAnswers.Where(x => x.ExamCaseId == essayCase.Id).FirstOrDefault() != null ?
-                                                        Html.Raw(HttpUtility.HtmlDecode(Model.EssayAnswers.Where(x => x.ExamCaseId == essayCase.Id).FirstOrDefault().Answer)) : Html.Raw(""))
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-xs-4">
-                            Nilai:
-                        </div>
-                        <div class="col-xs-12">
-                            @Html.TextBox(
-                                     "EssayScores",
-                                     (Model.EssayScores.Where(x => x.Key == essayCase.Id).Count() <= 0 ? 0 : Model.EssayScores.Where(x => x.Key == essayCase.Id).FirstOrDefault().Value),
-                                     new { @class = "form-control", @type = "number", @min = "0", @max = 100, @caseid = essayCase.Id }
-                                 )
-                            <span type="error-msg" class="red-text"></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-2">
-                    <button class="btn btn-primary btnRef" exam_case_id="@essayCase.Id">Referensi</button>
-                </div>
-            </div>
-i++;
-}
-                </div>
-            </div>
-}
-                    @if (Model.CasesCases.Count() > 0)
-        {
-            <div class="form-group">
-                <div class="col-lg-12">
-                    <h4>Kasus</h4>
-                    <hr />
-                    @{ int j = 1; }
-                    @foreach (var casesCase in Model.CasesCases)
-        {
-            <div class="row" style="padding-bottom: 20px">
-                <div class="col-md-1">@j</div>
-                <div class="col-md-9">
-                    <div class="row">
-                        <div class="col-xs-12">
-                            <div contenteditable="false" class="" style="padding: 10px; border: 1px solid lightgray; border-radius: 5px; min-height: 50px;">
-                                @Html.Raw(HttpUtility.HtmlDecode(casesCase.Case.Question))
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-xs-4">
-                            Jawaban Siswa:
-                        </div>
-                        <div class="col-xs-12">
-                            <div contenteditable="false" class="" style="padding: 10px; border: 1px solid lightgray; border-radius: 5px; min-height: 50px;">
-                                @(Model.CasesAnswers.Where(x => x.ExamCaseId == casesCase.Id).FirstOrDefault() != null ?
-                                                        Html.Raw(HttpUtility.HtmlDecode(Model.CasesAnswers.Where(x => x.ExamCaseId == casesCase.Id).FirstOrDefault().Answer)) : Html.Raw(""))
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-xs-4">
-                            Nilai:
-                        </div>
-                        <div class="col-xs-12">
-                            @Html.TextBox(
-                                "CasesScores",
-                                (Model.CasesScores.Where(x => x.Key == casesCase.Id).Count() <= 0 ? 0 : Model.CasesScores.Where(x => x.Key == casesCase.Id).FirstOrDefault().Value),
-                                new { @class = "form-control", @type = "number", @min = "0", @max = 100, @caseid = casesCase.Id }
-                                )
-                            <span type="error-msg" class="red-text"></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-2">
-                    <button class="btn btn-primary btnRef" exam_case_id="@casesCase.Id">Referensi</button>
-                </div>
-            </div>
-j++;
-}
-                </div>
-            </div>
-}
-                    <div class="form-group">
                         <div class="col-lg-12">
-                            <center>
-                                <button type="button" class="btn btn-primary btnSave">Simpan</button>
-                                <button type="button" class="btn btn-default btnCancel">Kembali</button>
-                            </center>
+                            <div class="form-group">
+                                @Html.Label("ExamScheduleRegistrationId", "No. Peserta Ujian", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-8">
+                                    @Html.TextBox("ExamScheduleRegistrationId", Model.ExamScheduleRegistrationId, new { @class = "form-control", @disabled = "disabled" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.Label("MemberId", "No. Anggota", new { @class = "col-lg-2 u-control-label" })
+                                <div class="col-lg-8">
+                                    @Html.TextBox("CourseId", Model.MemberId, new { @class = "form-control", @disabled = "disabled" })
+                                </div>
+                            </div>
+                            @if (Model.EssayCases.Count() > 0)
+                            {
+                                <div class="form-group">
+                                    <div class="col-lg-12">
+                                        <h4>Isian</h4>
+                                        <hr />
+                                        @{ int i = 1; }
+                                        @foreach (var essayCase in Model.EssayCases)
+                                        {
+                                            <div class="row essay-score-notes" style="padding-bottom: 20px" caseid="@essayCase.Id">
+                                                <div class="col-md-1">@i</div>
+                                                <div class="col-md-9">
+                                                    <div class="row">
+                                                        <div class="col-xs-12">
+                                                            <div contenteditable="false" class="" style="padding: 10px; border: 1px solid lightgray; border-radius: 5px; overflow: auto">
+                                                                @Html.Raw(HttpUtility.HtmlDecode(essayCase.Case.Question))
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-xs-4">
+                                                            Jawaban Siswa:
+                                                        </div>
+                                                        <div class="col-xs-12">
+                                                            <div contenteditable="false" class="" style="padding: 10px; word-break: break-word; border: 1px solid lightgray; border-radius: 5px; min-height: 50px; overflow: auto">
+                                                                @(Model.EssayAnswers.Where(x => x.ExamCaseId == essayCase.Id).FirstOrDefault() != null ?
+                                                                                                Html.Raw(HttpUtility.HtmlDecode(Model.EssayAnswers.Where(x => x.ExamCaseId == essayCase.Id).FirstOrDefault().Answer)) : Html.Raw(""))
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-xs-4">
+                                                            Nilai:
+                                                        </div>
+                                                        <div class="col-xs-12">
+                                                            @Html.TextBox(
+                                                                          "EssayScores",
+                                                                          (Model.EssayScores.Where(x => x.Key == essayCase.Id).Count() <= 0 ? 0 : Model.EssayScores.Where(x => x.Key == essayCase.Id).FirstOrDefault().Value.Score),
+                                                                          new { @class = "form-control", @type = "number", @min = "0", @max = 100, @caseid = essayCase.Id }
+                                                                      )
+                                                            <span type="error-msg" class="red-text"></span>
+                                                        </div>
+                                                    </div>	
+                                                    <div class="row">	
+                                                        <div class="col-xs-4">	
+                                                            Catatan:	
+                                                        </div>	
+                                                        <div class="col-xs-12">	
+                                                            <textarea class="essay-notes" style="padding: 10px; word-break: break-word; border: 1px solid lightgray; border-radius: 5px; min-height: 50px; overflow: auto; width: 100%;">@(Model.EssayScores.Where(x => x.Key == essayCase.Id).Count() <= 0 ? "" : Model.EssayScores.Where(x => x.Key == essayCase.Id).FirstOrDefault().Value.Notes)</textarea>	
+                                                        </div>	
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <button class="btn btn-primary btnRef" exam_case_id="@essayCase.Id">Referensi</button>
+                                                </div>
+                                            </div>
+                                            i++;
+                                        }
+                                    </div>
+                                </div>
+                            }
+                            @if (Model.CasesCases.Count() > 0)
+                            {
+                                <div class="form-group">
+                                    <div class="col-lg-12">
+                                        <h4>Studi Kasus</h4>
+                                        <hr />
+                                        @{ int j = 1; }
+                                        @foreach (var casesCase in Model.CasesCases)
+                                        {
+                                            <div class="row cases-score-notes" style="padding-bottom: 20px" caseid="@casesCase.Id">
+                                                <div class="col-md-1">@j</div>
+                                                <div class="col-md-9">
+                                                    <div class="row">
+                                                        <div class="col-xs-12">
+                                                            <div contenteditable="false" class="" style="padding: 10px; border: 1px solid lightgray; border-radius: 5px; min-height: 50px; overflow: auto">
+                                                                @Html.Raw(HttpUtility.HtmlDecode(casesCase.Case.Question))
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-xs-4">
+                                                            Jawaban Siswa:
+                                                        </div>
+                                                        <div class="col-xs-12">
+                                                            <div contenteditable="false" class="" style="padding: 10px; word-break: break-word; border: 1px solid lightgray; border-radius: 5px; min-height: 50px; overflow: auto">
+                                                                @(Model.CasesAnswers.Where(x => x.ExamCaseId == casesCase.Id).FirstOrDefault() != null ?
+                                                                                                Html.Raw(HttpUtility.HtmlDecode(Model.CasesAnswers.Where(x => x.ExamCaseId == casesCase.Id).FirstOrDefault().Answer)) : Html.Raw(""))
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-xs-4">
+                                                            Nilai:
+                                                        </div>
+                                                        <div class="col-xs-12">
+                                                            @Html.TextBox(
+                                                                     "CasesScores",
+                                                                     (Model.CasesScores.Where(x => x.Key == casesCase.Id).Count() <= 0 ? 0 : Model.CasesScores.Where(x => x.Key == casesCase.Id).FirstOrDefault().Value.Score),
+                                                                     new { @class = "form-control", @type = "number", @min = "0", @max = 100, @caseid = casesCase.Id }
+                                                                     )
+                                                            <span type="error-msg" class="red-text"></span>
+                                                        </div>
+                                                    </div>	
+                                                    <div class="row">	
+                                                        <div class="col-xs-4">	
+                                                            Catatan:	
+                                                        </div>	
+                                                        <div class="col-xs-12">	
+                                                            <textarea class="cases-notes" style="padding: 10px; word-break: break-word; border: 1px solid lightgray; border-radius: 5px; min-height: 50px; overflow: auto; width: 100%;">@(Model.CasesScores.Where(x => x.Key == casesCase.Id).Count() <= 0 ? "" : Model.CasesScores.Where(x => x.Key == casesCase.Id).FirstOrDefault().Value.Notes)</textarea>	
+                                                        </div>	
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <button class="btn btn-primary btnRef" exam_case_id="@casesCase.Id">Referensi</button>
+                                                </div>
+                                            </div>
+                                            j++;
+                                        }
+                                    </div>
+                                </div>
+                            }
+                            <div class="form-group">
+                                <div class="col-lg-12">
+                                    <center>
+                                        <button type="button" class="btn btn-primary btnSave">Simpan</button>
+                                        <button type="button" class="btn btn-default btnCancel">Kembali</button>
+                                    </center>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
-}
+                }
             </div>
         </div>
     </div>
@@ -196,7 +212,7 @@ j++;
                     <div class="form-group">
                         @Html.Label("Soal", "Soal", new { @class = "col-xs-12 col-md-12 u-control-label" })
                         <div class="col-lg-12" style="margin-bottom: 15px">
-                            <div class="" contenteditable="false" name="Soal"></div>
+                            <div class="" contenteditable="false" name="Soal" style="overflow: auto"></div>
                         </div>
                         @*<textarea name="Soal" class="form-control" disabled="disabled"></textarea>*@
                     </div>
@@ -209,7 +225,7 @@ j++;
                     <div class="form-group">
                         @Html.Label("Jawaban", "Jawaban", new { @class = "col-xs-12 col-md-12 u-control-label" })
                         <div class="col-lg-12" style="margin-bottom: 15px">
-                            <div name="Jawaban" contenteditable="false"></div>
+                            <div name="Jawaban" contenteditable="false" style="overflow: auto"></div>
                             @*<textarea name="Jawaban" class="form-control" disabled="disabled"></textarea>*@
                         </div>
                     </div>
@@ -222,7 +238,7 @@ j++;
                     <div class="form-group">
                         @Html.Label("Referensi", "Referensi", new { @class = "col-xs-12 col-md-12 u-control-label" })
                         <div class="col-lg-12" style="margin-bottom: 15px">
-                            <input type="text" name="Referensi" class="form-control" disabled="disabled">
+                            <textarea name="Referensi" class="form-control" disabled="disabled"></textarea>
                         </div>
                     </div>
                 </div>

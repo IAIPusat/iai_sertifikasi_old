@@ -25,6 +25,7 @@ namespace IAICertification.Models
             this.ExamResultVerifications = new HashSet<ExamResultVerification>();
             this.ExamSchedules = new HashSet<ExamSchedule>();
             this.ExamScheduleLocationInvigilators = new HashSet<ExamScheduleLocationInvigilator>();
+            this.ExamScheduleVerifications = new HashSet<ExamScheduleVerification>();
             this.ExamScores = new HashSet<ExamScore>();
             this.UserTypeDetails = new HashSet<UserTypeDetail>();
             this.UserCertifications = new HashSet<UserCertification>();
@@ -76,6 +77,8 @@ namespace IAICertification.Models
         public virtual ICollection<ExamSchedule> ExamSchedules { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ExamScheduleLocationInvigilator> ExamScheduleLocationInvigilators { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<ExamScheduleVerification> ExamScheduleVerifications { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ExamScore> ExamScores { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

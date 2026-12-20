@@ -34,12 +34,15 @@
     $.each(columns, function (index, value) {
         order.push([value, 'asc']);
     });
-
+	
+    console.log("test");
+	$('table').DataTable().destroy();
     $('table').DataTable({
-        stateSave: false,
+        stateSave: true,
+	stateDuration:-1,
         autoWidth: false,
         order: order,
-        destroy: true,
+        destroy: false,
         drawCallback: function (settings) {
             drawCallback(settings, this, columns);
         }

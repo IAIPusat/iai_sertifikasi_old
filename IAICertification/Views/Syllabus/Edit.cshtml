@@ -28,7 +28,7 @@
             @Html.AntiForgeryToken();
         <div class="row">
             <div class="col-lg-12">
-                <div class="form-group">
+                @*<div class="form-group">
                     <div class="row">
                         <div class="col-md-2">
                             @Html.Hidden("Syllabus.Id", item.Id)
@@ -39,11 +39,12 @@
                             <span class="red-text" type="error-msg" for="Syllabus.Name"></span>
                         </div>
                     </div>
-                </div>
+                </div>*@
 
                 <div class="form-group">
                     <div class="row">
                         <div class="col-md-2">
+                            @Html.Hidden("Syllabus.Id", item.Id)
                             @Html.Label("CertificationId", "Sertifikasi")
                         </div>
                         <div class="col-md-10">
@@ -84,7 +85,7 @@
                         </div>
                         <div class="col-md-10">
                             <div class="input-group date">
-                                <input id="Syllabus.ValidFrom" name="Syllabus.ValidFrom" value="@item.ValidFrom.ToShortDateString()" type="datetime" class="form-control" compare="Syllabus.ValidTo" validationName="Tanggal mulai efektif" />
+                                <input id="Syllabus.ValidFrom" name="Syllabus.ValidFrom" value="@item.ValidFrom.ToString("dd MMMM yyyy")" type="datetime" class="form-control" compare="Syllabus.ValidTo" validationName="Tanggal mulai efektif" />
                                 <span class="input-group-addon">
                                     <span class="glyphicon glyphicon-calendar"></span>
                                 </span>
@@ -101,7 +102,7 @@
                         </div>
                         <div class="col-md-10">
                             <div class="input-group date">
-                                <input id="Syllabus.ValidTo" name="Syllabus.ValidTo" value="@(item.ValidTo.HasValue ? item.ValidTo.Value.ToShortDateString() : "")" type="datetime" class="form-control" compare="Syllabus.ValidFrom" validationName="Tanggal akhir efektif" />
+                                <input id="Syllabus.ValidTo" name="Syllabus.ValidTo" value="@(item.ValidTo.HasValue ? item.ValidTo.Value.ToString("dd MMMM yyyy") : "")" type="datetime" class="form-control" compare="Syllabus.ValidFrom" validationName="Tanggal akhir efektif" />
                                 <span class="input-group-addon">
                                     <span class="glyphicon glyphicon-calendar"></span>
                                 </span>

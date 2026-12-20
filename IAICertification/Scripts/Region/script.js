@@ -10,8 +10,7 @@
         if (table.find('.red-text').length > 0) return;
 
         var errors = validate(container[0], {
-            locationTxt: 'required|table_exists',
-            ipTxt: 'required'
+            locationTxt: 'required|table_exists'
         });
 
         setErrorMsg(container[0], errors);
@@ -43,8 +42,7 @@
         var form = $(this).parents('.u-panel');
 
         var errors = validate(form[0], {
-            nameSubTable: 'required|table_exists',
-            ipSubTable: 'required'
+            nameSubTable: 'required|table_exists'
         });
 
         setErrorMsg(form[0], errors);

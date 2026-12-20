@@ -1,27 +1,31 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-
-namespace IAICertification.Helpers
+﻿namespace IAICertification.Helpers
 {
-    public class ValueHelper
-    {
-        private static ValueHelper instance;
 
-        public static ValueHelper GetInstance()
-        {
-            return instance ?? (instance = new ValueHelper());
-        }
+	public class ValueHelper
+	{
+		private static ValueHelper instance;
 
-        public string StringOrDefault(object obj)
-        {
-            return obj == null ? "" : obj.ToString();
-        }
+		public static ValueHelper GetInstance()
+		{
+			return instance ?? (instance = new ValueHelper());
+		}
 
-        public int IntOrDefault(object obj)
-        {
-            return obj == null ? -1 : Int32.Parse(obj.ToString());
-        }
-    }
+		public string StringOrDefault(object obj)
+		{
+			if (obj != null)
+			{
+				return obj.ToString();
+			}
+			return "";
+		}
+
+		public int IntOrDefault(object obj)
+		{
+			if (obj != null)
+			{
+				return int.Parse(obj.ToString());
+			}
+			return -1;
+		}
+	}
 }

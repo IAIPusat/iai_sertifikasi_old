@@ -1,23 +1,21 @@
-﻿using IAICertification.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System.Linq;
+using IAICertification.Models;
 
 namespace IAICertification.Repositories
 {
-    public class CourseRepository : BaseRepository<Course>
-    {
-        private static CourseRepository instance;
 
-        public static CourseRepository GetInstance()
-        {
-            return instance ?? (instance = new CourseRepository());
-        }
+	public class CourseRepository : BaseRepository<Course>
+	{
+		private static CourseRepository instance;
 
-        public void RemoveHistory(Course c)
-        {
-            Db().CourseHistories.RemoveRange(c.CourseHistories.ToList());
-        }
-    }
+		public static CourseRepository GetInstance()
+		{
+			return instance ?? (instance = new CourseRepository());
+		}
+
+		public void RemoveHistory(Course c)
+		{
+			Db().CourseHistories.RemoveRange(c.CourseHistories.ToList());
+		}
+	}
 }

@@ -11,7 +11,7 @@
         formData.set('id', $(this).val());
 
         refreshDropDown({
-            url: '/Certification/GetCourses',
+            url: '/Certification/GetCoursesAdmin',
             data: formData,
             type: 'post'
         }, $('#CourseId')[0], 'Semua');

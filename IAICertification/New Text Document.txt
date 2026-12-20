@@ -1,0 +1,281 @@
+
+$ErrorActionPreference = "Stop"
+
+# ==========================================
+# KONFIGURASI DEPLOYMENT
+# ==========================================
+
+$Server = "10.184.0.9"
+$Website = "FrontEnd"
+$AppPool = "FrontEnd"
+
+$RemoteApp = "C:\inetpub\wwwroot\sertifikasi\Application"
+$RemoteBackupRoot = "C:\inetpub\wwwroot\_deploy_backups\FrontEnd"
+
+$HealthUrl = "https://sertifikasi.iaiglobal.or.id"
+
+$PublishPath = Join-Path $PSScriptRoot "bin\Release\PublishOutput"
+
+$Timestamp = Get-Date -Format "yyyyMMdd-HHmmss"
+
+$RemoteStage = "C:\Windows\Temp\IAICertification-Deploy-$Timestamp"
+$RemoteBackup = "$RemoteBackupRoot\$Timestamp"
+
+$Session = $null
+$BackupReady = $false
+
+# ==========================================
+# VALIDASI PUBLISH
+# ==========================================
+
+Write-Host "`n=== VALIDASI PUBLISH ===" -ForegroundColor Cyan
+
+if (!(Test-Path $PublishPath)) {
+    throw "Folder PublishOutput tidak ditemukan. Jalankan Build & Publish dahulu."
+}
+
+if (!(Test-Path "$PublishPath\Web.config")) {
+    throw "Web.config hasil publish tidak ditemukan."
+}
+
+Write-Host "PublishOutput ditemukan: $PublishPath" -ForegroundColor Green
+
+# ==========================================
+# KONEKSI SERVER
+# ==========================================
+
+try {
+
+    Write-Host "`n=== KONEKSI SERVER ===" -ForegroundColor Cyan
+
+    $Credential = Get-Credential -UserName "iai-sertifikasi\helpdesk" `
+        -Message "Masukkan kredensial server production"
+
+    $Session = New-PSSession `
+        -ComputerName $Server `
+        -Credential $Credential `
+        -Authentication Negotiate
+
+    Write-Host "Koneksi server berhasil." -ForegroundColor Green
+
+    # ==========================================
+    # PERSIAPAN FOLDER STAGING
+    # ==========================================
+
+    Invoke-Command -Session $Session -ArgumentList $RemoteStage, $RemoteBackupRoot -ScriptBlock {
+        param($Stage, $BackupRoot)
+
+        New-Item -ItemType Directory -Path $Stage -Force | Out-Null
+        New-Item -ItemType Directory -Path $BackupRoot -Force | Out-Null
+    }
+
+    # ==========================================
+    # TRANSFER FILE KE SERVER
+    # ==========================================
+
+    Write-Host "`n=== TRANSFER FILE ===" -ForegroundColor Cyan
+
+    Copy-Item `
+        -Path "$PublishPath\*" `
+        -Destination $RemoteStage `
+        -ToSession $Session `
+        -Recurse `
+        -Force
+
+    Write-Host "Transfer selesai." -ForegroundColor Green
+
+    # ==========================================
+    # BACKUP PRODUCTION
+    # ==========================================
+
+    Write-Host "`n=== BACKUP PRODUCTION ===" -ForegroundColor Cyan
+
+    Invoke-Command -Session $Session -ArgumentList $RemoteApp, $RemoteBackup, $AppPool -ScriptBlock {
+        param($App, $Backup, $Pool)
+
+        $ErrorActionPreference = "Stop"
+
+        if (!(Test-Path $App)) {
+            throw "Folder aplikasi production tidak ditemukan."
+        }
+
+        Import-Module WebAdministration
+
+        New-Item -ItemType Directory -Path $Backup -Force | Out-Null
+
+        robocopy $App $Backup /E /COPY:DAT /DCOPY:DAT /R:2 /W:2 /XJ /NFL /NDL /NP
+
+        if ($LASTEXITCODE -ge 8) {
+            throw "Backup gagal. Robocopy exit code: $LASTEXITCODE"
+        }
+
+        if (!(Test-Path "$Backup\Web.config")) {
+            throw "Web.config production tidak ditemukan dalam backup."
+        }
+
+        Write-Output "Backup berhasil: $Backup"
+    }
+
+    $BackupReady = $true
+
+    Write-Host "Backup production berhasil." -ForegroundColor Green
+    Write-Host "Lokasi backup: $RemoteBackup"
+
+    # ==========================================
+    # DEPLOYMENT
+    # ==========================================
+
+    Write-Host "`n=== DEPLOYMENT ===" -ForegroundColor Cyan
+
+    Invoke-Command -Session $Session -ArgumentList $RemoteStage, $RemoteApp, $AppPool, $RemoteBackup -ScriptBlock {
+        param($Stage, $App, $Pool, $Backup)
+
+        $ErrorActionPreference = "Stop"
+
+        Import-Module WebAdministration
+
+        if (!(Test-Path "$Stage\Web.config")) {
+            throw "Web.config staging tidak ditemukan."
+        }
+
+        # Stop App Pool
+        Stop-WebAppPool -Name $Pool
+
+        # Tunggu App Pool berhenti
+        $timeout = 30
+        while ((Get-WebAppPoolState -Name $Pool).Value -ne "Stopped" -and $timeout -gt 0) {
+            Start-Sleep -Seconds 1
+            $timeout--
+        }
+
+        if ((Get-WebAppPoolState -Name $Pool).Value -ne "Stopped") {
+            throw "App Pool gagal dihentikan."
+        }
+
+        # Copy hasil publish tanpa menghapus file tambahan production
+        robocopy $Stage $App /E /COPY:DAT /DCOPY:DAT /R:2 /W:2 /XJ /NFL /NDL /NP
+
+        if ($LASTEXITCODE -ge 8) {
+            throw "Copy deployment gagal. Robocopy exit code: $LASTEXITCODE"
+        }
+
+        # Kembalikan Web.config production
+        Copy-Item "$Backup\Web.config" "$App\Web.config" -Force
+
+        # Start App Pool
+        Start-WebAppPool -Name $Pool
+
+        $timeout = 30
+        while ((Get-WebAppPoolState -Name $Pool).Value -ne "Started" -and $timeout -gt 0) {
+            Start-Sleep -Seconds 1
+            $timeout--
+        }
+
+        if ((Get-WebAppPoolState -Name $Pool).Value -ne "Started") {
+            throw "App Pool gagal dijalankan."
+        }
+
+        Write-Output "Deployment selesai."
+    }
+
+    # ==========================================
+    # HEALTH CHECK
+    # ==========================================
+
+    Write-Host "`n=== HEALTH CHECK ===" -ForegroundColor Cyan
+
+    $Healthy = $false
+
+    for ($i = 1; $i -le 6; $i++) {
+
+        try {
+            $Response = Invoke-WebRequest `
+                -Uri $HealthUrl `
+                -UseBasicParsing `
+                -TimeoutSec 20
+
+            if ($Response.StatusCode -eq 200) {
+                $Healthy = $true
+                break
+            }
+        }
+        catch {
+            Write-Host "Percobaan $i gagal: $($_.Exception.Message)" -ForegroundColor Yellow
+        }
+
+        Start-Sleep -Seconds 5
+    }
+
+    if (!$Healthy) {
+        throw "Health check gagal. Memulai rollback."
+    }
+
+    Write-Host "`nDEPLOYMENT BERHASIL!" -ForegroundColor Green
+    Write-Host "Website: $HealthUrl"
+    Write-Host "HTTP Status: 200"
+    Write-Host "Backup: $RemoteBackup"
+
+    # Bersihkan staging, pertahankan backup
+    Invoke-Command -Session $Session -ArgumentList $RemoteStage -ScriptBlock {
+        param($Stage)
+        Remove-Item $Stage -Recurse -Force
+    }
+
+}
+catch {
+
+    Write-Host "`nDEPLOYMENT GAGAL!" -ForegroundColor Red
+    Write-Host $_.Exception.Message -ForegroundColor Red
+
+    # ==========================================
+    # ROLLBACK OTOMATIS
+    # ==========================================
+
+    if ($BackupReady -and $Session) {
+
+        Write-Host "`n=== ROLLBACK ===" -ForegroundColor Yellow
+
+        try {
+
+            Invoke-Command -Session $Session -ArgumentList $RemoteBackup, $RemoteApp, $AppPool -ScriptBlock {
+                param($Backup, $App, $Pool)
+
+                $ErrorActionPreference = "Stop"
+
+                Import-Module WebAdministration
+
+                Stop-WebAppPool -Name $Pool
+
+                robocopy $Backup $App /MIR /COPY:DAT /DCOPY:DAT /R:2 /W:2 /XJ /NFL /NDL /NP
+
+                if ($LASTEXITCODE -ge 8) {
+                    throw "Rollback copy gagal. Exit code: $LASTEXITCODE"
+                }
+
+                Start-WebAppPool -Name $Pool
+
+                if ((Get-WebAppPoolState -Name $Pool).Value -ne "Started") {
+                    throw "App Pool gagal dijalankan setelah rollback."
+                }
+
+                Write-Output "Rollback berhasil."
+            }
+
+            Write-Host "Rollback berhasil." -ForegroundColor Green
+
+        }
+        catch {
+            Write-Host "ROLLBACK GAGAL: $($_.Exception.Message)" -ForegroundColor Red
+            Write-Host "Perlu pemeriksaan manual pada server." -ForegroundColor Red
+        }
+    }
+
+    throw
+}
+finally {
+
+    if ($Session) {
+        Remove-PSSession $Session -ErrorAction SilentlyContinue
+    }
+
+}

@@ -1,112 +1,154 @@
-﻿using ClosedXML.Excel;
-using CrystalDecisions.CrystalReports.Engine;
-using IAICertification.ActionFilters;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.IO;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
-using System.Web.UI;
-using System.Web.UI.WebControls;
+using ClosedXML.Excel;
+using IAICertification.ActionFilters;
 
 namespace IAICertification.Controllers
 {
-    public class FileController : BaseController
-    {
-        [AuthorizeUser (Type = "Admin|Tutor|Reviewer|Member")]
-        public DataTable TextToDataTable(string data)
-        {
-            DataTable result = new DataTable();
-            List<string> title = new List<string>();
 
-            string[] rows = data.Split(new string[] { "\"\n\"" }, StringSplitOptions.None);
-            for (int i = 0; i < rows.Length; i++)
-            {
-                DataRow temp = result.NewRow();
+	public class FileController : BaseController
+	{
+		[AuthorizeUser(Type = "Admin")]
+		public DataTable TextToDataTableAdmin(string data)
+		{
+			return TextToDataTableAdminTutorReviewerMember(data);
+		}
 
-                string[] columns = rows[i].Split(new string[] { "\",\"" }, StringSplitOptions.None);
-                for (int j = 0; j < columns.Length; j++)
-                {
-                    string text = columns[j];
+		[AuthorizeUser(Type = "Tutor")]
+		public DataTable TextToDataTableTutor(string data)
+		{
+			return TextToDataTableAdminTutorReviewerMember(data);
+		}
 
-                    if (i == 0 && j == 0)
-                    {
-                        text = text.Remove(0, 1);
-                    }
-                    else if (i == rows.Length - 1 && j == columns.Length - 1)
-                    {
-                        text = text.Remove(text.Length - 1, 1);
-                    }
-                    text = text.Trim();
+		[AuthorizeUser(Type = "Reviewer")]
+		public DataTable TextToDataTableReviewer(string data)
+		{
+			return TextToDataTableAdminTutorReviewerMember(data);
+		}
 
-                    if (i == 0)
-                        result.Columns.Add(text);
-                    else
-                        temp[j] = text;
-                }
+		[AuthorizeUser(Type = "Member")]
+		public DataTable TextToDataTableMember(string data)
+		{
+			return TextToDataTableAdminTutorReviewerMember(data);
+		}
 
-                if (i > 0)
-                    result.Rows.Add(temp);
-            }
+		[AuthorizeUser(Type = "Admin|Tutor|Reviewer|Member")]
+		public DataTable TextToDataTableAdminTutorReviewerMember(string data)
+		{
+			DataTable result = new DataTable();
+			List<string> title = new List<string>();
+			string[] rows = data.Split(new string[1] { "\"\n\"" }, StringSplitOptions.None);
+			for (int i = 0; i < rows.Length; i++)
+			{
+				DataRow temp = result.NewRow();
+				string[] columns = rows[i].Split(new string[1] { "\",\"" }, StringSplitOptions.None);
+				for (int j = 0; j < columns.Length; j++)
+				{
+					string text = columns[j];
+					if (i == 0 && j == 0)
+					{
+						text = text.Remove(0, 1);
+					}
+					else if (i == rows.Length - 1 && j == columns.Length - 1)
+					{
+						text = text.Remove(text.Length - 1, 1);
+					}
+					text = text.Trim();
+					if (i == 0)
+					{
+						result.Columns.Add(text);
+					}
+					else
+					{
+						temp[j] = text;
+					}
+				}
+				if (i > 0)
+				{
+					result.Rows.Add(temp);
+				}
+			}
+			return result;
+		}
 
-            return result;
-        }
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Admin")]
+		public ActionResult ExportToExcelAdmin(string data, string title)
+		{
+			return ExportToExcelAdmintTutorReviewerMember(data, title, "Admin");
+		}
 
-        // GET: File
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [AuthorizeUser(Type = "Admin|Tutor|Reviewer|Member")]
-        public ActionResult ExportToExcel(string data, string title)
-        {
-            DataTable dataTable = new DataTable();
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Tutor")]
+		public ActionResult ExportToExcelTutor(string data, string title)
+		{
+			return ExportToExcelAdmintTutorReviewerMember(data, title, "Tutor");
+		}
 
-            XLWorkbook workbook = new XLWorkbook();
-            workbook.Worksheets.Add(TextToDataTable(data), "Data");
-            
-            //Response.Clear();
-            //Response.Buffer = true;
-            //Response.AddHeader("content-disposition", "attachment; filename=DemoExcel.xlsx");
-            //Response.ContentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-            //Response.Charset = "";
-            
-            //ms.WriteTo(Response.OutputStream);
-            //Response.Flush();
-            //Response.End();
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Reviewer")]
+		public ActionResult ExportToExcelReviewer(string data, string title)
+		{
+			return ExportToExcelAdmintTutorReviewerMember(data, title, "Reviewer");
+		}
 
-            FileStream file = new FileStream(AppDomain.CurrentDomain.BaseDirectory + "..\\Files\\" + title + ".xlsx", FileMode.Create, FileAccess.Write);
-            workbook.SaveAs(file);
-            file.Flush();
-            file.Close();
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Member")]
+		public ActionResult ExportToExcelMember(string data, string title)
+		{
+			return ExportToExcelAdmintTutorReviewerMember(data, title, "Member");
+		}
 
-            return ResponseJson("success", "/File/Download?title=" + title);
-        }
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Admin|Tutor|Reviewer|Member")]
+		public ActionResult ExportToExcelAdmintTutorReviewerMember(string data, string title, string type)
+		{
+			DataTable dataTable = new DataTable();
+			XLWorkbook workbook = new XLWorkbook();
+			workbook.Worksheets.Add(TextToDataTableAdminTutorReviewerMember(data), "Data");
+			FileStream file = new FileStream(AppDomain.CurrentDomain.BaseDirectory + "..\\Files\\" + title + ".xlsx", FileMode.Create, FileAccess.Write);
+			workbook.SaveAs(file);
+			file.Flush();
+			file.Close();
+			return ResponseJson("success", "/File/Download" + type + "?title=" + title);
+		}
 
-        [AuthorizeUser(Type = "Admin|Tutor|Reviewer|Member")]
-        public FileResult Download(string title)
-        {
-            return File(AppDomain.CurrentDomain.BaseDirectory + "..\\Files\\" + title + ".xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-        }
+		[AuthorizeUser(Type = "Admin")]
+		public FileResult DownloadAdmin(string title)
+		{
+			return DownloadAdminTutorReviewerMember(title);
+		}
 
-        //[AuthorizeUser(Type = "Admin|Tutor|Reviewer|Member")]
-        //public FileResult DownloadCertificate(int cId)
-        //{
-        //    string reportName = "CrystalReport1.rpt";
+		[AuthorizeUser(Type = "Tutor")]
+		public FileResult DownloadTutor(string title)
+		{
+			return DownloadAdminTutorReviewerMember(title);
+		}
 
-        //    ReportDocument reportDocument = new ReportDocument();
-        //    reportDocument.Load(Path.Combine(Server.MapPath("~/Certificates"), reportName));
+		[AuthorizeUser(Type = "Reviewer")]
+		public FileResult DownloadReviewer(string title)
+		{
+			return DownloadAdminTutorReviewerMember(title);
+		}
 
-        //    //reportDocument.SetDataSource();
+		[AuthorizeUser(Type = "Member")]
+		public FileResult DownloadMember(string title)
+		{
+			return DownloadAdminTutorReviewerMember(title);
+		}
 
-        //    Response.Buffer = false;
-        //    Response.ClearContent();
-        //    Response.ClearHeaders();
-
-        //    Stream stream = reportDocument.ExportToStream(CrystalDecisions.Shared.ExportFormatType.PortableDocFormat);
-        //    stream.Seek(0, SeekOrigin.Begin);
-            
-        //    return File(stream, "application/pdf", reportName.Replace(".rpt", ""));
-        //}
-    }
+		[AuthorizeUser(Type = "Admin|Tutor|Reviewer|Member")]
+		public FileResult DownloadAdminTutorReviewerMember(string title)
+		{
+			return File(AppDomain.CurrentDomain.BaseDirectory + "..\\Files\\" + title + ".xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+		}
+	}
 }

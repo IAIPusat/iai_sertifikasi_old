@@ -52,7 +52,7 @@
         formData.set("id", provinceId);
 
         refreshDropDown({
-            url: '/Region/GetCity',
+            url: '/Region/GetCityAdmin',
             data: formData,
         }, $('select[name="User.City"]')[0], "Pilih Kota/Kabupaten");
     });

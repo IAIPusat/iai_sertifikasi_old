@@ -315,7 +315,7 @@ function sendRequest(request) {
     }
 
     if (request["type"] != null && request["type"].toLowerCase() == "post") {
-        var formData = request["data"];
+        var formData = request["data"] || new FormData();
         formData.set('__RequestVerificationToken', document.getElementsByName('__RequestVerificationToken')[0].value);
         request["data"] = formData;
     }

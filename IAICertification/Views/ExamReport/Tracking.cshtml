@@ -106,7 +106,7 @@
                     <tr>
                         <td>@item.Course.Certification.Name</td>
                         <td>@item.Course.Name</td>
-                        <td>@item.ExamDate.ToShortDateString()</td>
+                        <td>@item.ExamDate.ToString("dd MMMM yyyy")</td>
                         <td>@item.StartTime.ToTime() - @item.EndTime.ToTime()</td>
                         <td>@item.ExamScheduleLocations.Sum(x => x.ExamScheduleRegistrationDetails.Where(y => y.ExamLogs != null && y.ExamLogs.Count() > 0).Count())</td>
                         <td>@(item.ExamScheduleLocations.Sum(x => x.ExamScheduleRegistrationDetails.Count()) - item.ExamScheduleLocations.Sum(x => x.ExamScheduleRegistrationDetails.Where(y => y.ExamLogs != null && y.ExamLogs.Count() > 0).Count()))</td>

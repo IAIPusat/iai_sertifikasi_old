@@ -1,22 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System.Collections.Generic;
+using IAICertification.Models;
 
 namespace IAICertification.ViewModels.Certification
 {
-    public class EditViewModel
-    {
-        public List<Models.Certification> SelectedCertifications { get; set; }
 
-        public List<Models.DocumentType> AllDocumentTypes { get; set; }
+	public class EditViewModel
+	{
+		public List<IAICertification.Models.Certification> SelectedCertifications { get; set; }
 
-        public List<Models.MembershipType> AllMembershipTypes { get; set; }
+		public List<IAICertification.Models.DocumentType> AllDocumentTypes { get; set; }
 
-        public Models.Certification Certification { get; set; }
+		public List<IAICertification.Models.MembershipType> AllMembershipTypes { get; set; }
 
-        public List<Models.DocumentType> DocumentTypes { get; set; }
+		public IAICertification.Models.Certification Certification { get; set; }
 
-        public Dictionary<int, bool> IsPackets { get; set; }
-    }
+		public List<IAICertification.Models.DocumentType> DocumentTypes { get; set; }
+
+		public Dictionary<int, bool> IsPackets { get; set; }
+	}
 }

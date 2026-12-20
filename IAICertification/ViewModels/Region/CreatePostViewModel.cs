@@ -1,13 +1,10 @@
 ﻿using IAICertification.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 
 namespace IAICertification.ViewModels.Region
 {
-    public class CreatePostViewModel
-    {
-        public WebServiceRegion Region { get; set; }
-    }
+
+	public class CreatePostViewModel
+	{
+		public WebServiceRegion Region { get; set; }
+	}
 }

@@ -49,7 +49,7 @@
     {
             @Html.AntiForgeryToken();
             <div class="col-xs-12">
-                <table class="table">
+                <table id="case-making-table" class="table server-side-table">
                     <thead>
                         <tr>
                             <th>@Html.CheckBox("select-all")</th>
@@ -62,38 +62,7 @@
                             <th>Reviewer</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        @{int i = 0;}
-                        @foreach (var item in Model.CaseMakings)
-            {
-                <tr>
-                    <td>
-                        @Html.Hidden("Ids[" + @i + "].Key", item.Id)
-                        @Html.CheckBox("Ids[" + @i + "].Value")
-                    </td>
-                    <td>@item.Course.Certification.Name</td>
-                    <td>@item.Course.Name</td>
-                    <td>@item.CaseRole.Name</td>
-                    <td>@item.CaseType.Name</td>
-                    <td>@item.CaseMakerDetails.Sum(x => x.Count)</td>
-                    <td>
-                        @{ var list = item.CaseMakerDetails.Select(x => x.User).Distinct().ToList(); }
-                        @foreach (var it in list)
-            {
-                <span>@it.Username@(it == list.Last() ? "" : ", ")</span>
-}
-                    </td>
-                    <td>
-                        @{ list = item.CaseReviewerDetails.Select(x => x.User).Distinct().ToList(); }
-                        @foreach (var it in list)
-            {
-                <span>@it.Username@(it == list.Last() ? "" : ", ")</span>
-}
-                    </td>
-                </tr>
-    i++;
-}
-                    </tbody>
+                    <tbody></tbody>
                 </table>
             </div>
 }

@@ -1,55 +1,53 @@
-﻿using IAICertification.Repositories;
-using IAICertification.WebServices;
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using System.Web;
+using IAICertification.Models;
+using IAICertification.Repositories;
 
 namespace IAICertification.ViewModels.ExamSchedule
 {
-    public class DetailViewModel
-    {
-        private MemberWebService memberWebService;
-        private CertificationRepository certificationRepository;
-        private MembershipStatusRepository membershipStatusRepository;
+	public class MemberDirectoryEntry
+	{
+		public string Id { get; set; }
+		public string EmailIAI { get; set; }
+		public string MemberId { get; set; }
+		public string Name { get; set; }
+	}
 
-        public Models.ExamSchedule ExamSchedule { get; set; }
+	public class DetailViewModel
+	{
+		private CertificationRepository certificationRepository;
 
-        public HttpRequestBase Request { get; set; }
+		private MembershipStatusRepository membershipStatusRepository;
 
-        public DetailViewModel()
-        {
-            memberWebService = MemberWebService.GetInstance();
-            certificationRepository = CertificationRepository.GetInstance();
-            membershipStatusRepository = MembershipStatusRepository.GetInstance();
-        }
+		public IAICertification.Models.ExamSchedule ExamSchedule { get; set; }
 
-        public string GetExamMemberId(string memberId, int certificationId, Models.ExamScheduleRegistration examScheduleRegistration)
-        {
-            return certificationRepository.GetMembers(x => x.MemberId == memberId &&
-                x.CertificationId == certificationId)
-                .Where(x => examScheduleRegistration.Date >= x.Date
-                    && examScheduleRegistration.Date <= x.Date.AddYears(x.Certification.Duration)
-                )
-                .LastOrDefault().ExamMemberId;
-        }
+		public HttpRequestBase Request { get; set; }
 
-        public string GetMembershipStatus(int count)
-        {
-            return membershipStatusRepository.Get(x => x.Count == count).FirstOrDefault().Name;
-        }
+		public List<MemberDirectoryEntry> Members { get; set; }
 
-        public List<Models.Member> Members { get; set; }
+		public DetailViewModel()
+		{
+			certificationRepository = CertificationRepository.GetInstance();
+			membershipStatusRepository = MembershipStatusRepository.GetInstance();
+		}
 
-        public Models.Member GetMember(string email)
-        {
-            return Members.Where(x => x.EmailIAI.ToLower() == email.ToLower()).FirstOrDefault();
-        }
+		public string GetExamMemberId(string memberId, int certificationId, IAICertification.Models.ExamScheduleRegistration examScheduleRegistration)
+		{
+			return (from x in certificationRepository.GetMembers((CertificationMember x) => x.MemberId == memberId && x.CertificationId == certificationId)
+					where examScheduleRegistration.Date >= x.Date && examScheduleRegistration.Date <= x.Date.AddYears(x.Certification.Duration)
+					select x).LastOrDefault().ExamMemberId;
+		}
 
-        public async Task<Models.Member> GetMemberIn(string email)
-        {
-            return await memberWebService.GetMember(this.Request, email);
-        }
-    }
+		public string GetMembershipStatus(int count)
+		{
+			return membershipStatusRepository.Get((MembershipStatu x) => x.Count == count).FirstOrDefault().Name;
+		}
+
+		public MemberDirectoryEntry GetMember(string email)
+		{
+			return Members.FirstOrDefault(x => System.String.Equals(x.EmailIAI, email, System.StringComparison.OrdinalIgnoreCase));
+		}
+
+	}
 }

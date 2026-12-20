@@ -51,7 +51,7 @@
                     </div>
                 </div>
                 <div class="col-lg-12 hidden case-input">
-                    <div class="form-group">
+                    <div class="form-group hidden">
                         @Html.Label("CaseFile", "Upload Soal", new { @class = "col-lg-12 u-control-label" })
                         <div class="col-lg-12">
                             <div class="input-group">
@@ -216,7 +216,7 @@
                     <div class="form-group">
                         @Html.Label("Case.Reference", "Referensi", new { @class = "col-lg-12 u-control-label" })
                         <div class="col-lg-12">
-                            @Html.TextBox("Case.Reference", "", new { @class = "form-control", @validationName = "Referensi" })
+                            @Html.TextArea("Case.Reference", "", new { @class = "form-control", @validationName = "Referensi" })
                             <span class="red-text" type="error-msg" for="Case.Reference"></span>
                         </div>
                     </div>
@@ -336,7 +336,7 @@
                         <div class="form-group">
                             @Html.Label("Region", "Referensi", new { @class = "col-lg-12 u-control-label" })
                             <div class="col-lg-12">
-                                @Html.TextBox("Referensi", "", new { @class = "form-control", @disabled = "disabled" })
+                                @Html.TextArea("Referensi", "", new { @class = "form-control", @disabled = "disabled" })
                             </div>
                         </div>
                     </div>

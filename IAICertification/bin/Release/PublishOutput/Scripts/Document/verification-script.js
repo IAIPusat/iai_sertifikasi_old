@@ -1,4 +1,14 @@
 ﻿$(document).ready(function (e) {
+
+    $('table').DataTable({
+        stateSave: false,
+        autoWidth: false,
+        destroy: true,
+        paging: false,
+        searching: false,
+        info: false
+    });
+	
     $('.u-next-toggle-btn').click(function (e) {
         var div = $(this).parents('.u-next-toggle');
         if (div.length > 0) {
@@ -50,6 +60,11 @@
         if (Object.keys(errors).length > 0) return;
 
         var table = $('table');
+		
+	table.DataTable({
+            stateSave: true
+        });
+		
         var formData = new FormData(this);
         table.DataTable().rows().every(function (index) {
             var node = $(this.node());

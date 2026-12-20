@@ -10,5 +10,6 @@ namespace IAICertification.ViewModels.Exam
         public int examId { get; set; }
 
         public string rules { get; set; }
+        public int ExamScheduleId { get; set; }
     }
 }

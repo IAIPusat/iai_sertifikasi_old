@@ -115,7 +115,7 @@
         formData.set('id', $(this).attr('data').trim());
 
         submit({}, {
-            url: '/Case/GetCase',
+            url: '/Case/GetCaseTutor',
             data: formData,
             type: 'post',
             success: function (response) {
@@ -379,7 +379,7 @@
                 data.append("url", file.files[0]);
                 data.set('__RequestVerificationToken', document.getElementsByName('__RequestVerificationToken')[0].value);
                 $.ajax({
-                    url: '/Image/Save',
+                    url: '/Image/SaveTutor',
                     data: data,
                     type: 'POST',
                     processData: false,
@@ -578,7 +578,7 @@
             formData.set("id", "-1");
 
             submit({}, {
-                url: '/Case/DeleteImage',
+                url: '/Case/DeleteImageTutor',
                 type: 'post',
                 data: formData
             });

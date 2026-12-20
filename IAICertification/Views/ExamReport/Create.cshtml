@@ -2,7 +2,7 @@
 @{
     ViewBag.Title = "Exam Report";
     Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
-    var member = (IAICertification.Models.User)Session[IAICertification.Constants.Key.USER];
+    var member = (IAICertification.Models.User)Session[IAICertification.Constants.Key.TUTOR];
 }
 
 <div>
@@ -28,7 +28,7 @@ using (Html.BeginForm("Create", "ExamReport", FormMethod.Post, new { @class = "f
                         @Html.Label("Tanggal", new { @class = "col-lg-2 u-control-label" })
                         <div class="col-lg-10">
                             <div class="input-group date">
-                                <input id="date" name="date" type="datetime" class="form-control" disabled value="@DateTime.Now.ToShortDateString()" />
+                                <input id="date" name="date" type="datetime" class="form-control" disabled value="@DateTime.Now.ToString("dd MMMM yyyy")" />
                                 <span class="input-group-addon">
                                     <span class="glyphicon glyphicon-calendar"></span>
                                 </span>

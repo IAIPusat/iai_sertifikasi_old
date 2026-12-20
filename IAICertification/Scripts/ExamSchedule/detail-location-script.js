@@ -41,7 +41,7 @@
         });
 
         submit(errors, {
-            url: '/ExamSchedule/Detail',
+            url: '/ExamSchedule/DetailTutor',
             data: formData,
             type: 'post',
             confirm: true

@@ -1,18 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System.Collections.Generic;
+using IAICertification.Models;
 
 namespace IAICertification.ViewModels.Syllabus
 {
-    public class EditViewModel
-    {
-        public List<Models.Certification> Certifications { get; set; }
 
-        public List<Models.Course> Courses { get; set; }
+	public class EditViewModel
+	{
+		public List<IAICertification.Models.Certification> Certifications { get; set; }
 
-        public List<Models.UnderstandingLevel> Levels { get; set; }
+		public List<Course> Courses { get; set; }
 
-        public List<Models.Syllabu> SelectedSyllabuses { get; set; }
-    }
+		public List<UnderstandingLevel> Levels { get; set; }
+
+		public List<Syllabu> SelectedSyllabuses { get; set; }
+	}
 }

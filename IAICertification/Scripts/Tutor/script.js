@@ -1,6 +1,6 @@
 ﻿function formSubmit(type) {
-    $('.date').datepicker({
-        format: 'mm/dd/yyyy'
+    $('.date input').datepicker({
+        format: 'dd MM yyyy'
     });
 
     $('.btnSaveToTable').on('click', function () {
@@ -38,7 +38,7 @@
                     data.append("url", input.files[0]);
                     data.set('__RequestVerificationToken', document.getElementsByName('__RequestVerificationToken')[0].value);
                     $.ajax({
-                        url: '/Image/Save',
+                        url: '/Image/SaveAdmin',
                         data: data,
                         type: 'POST',
                         processData: false,
@@ -110,7 +110,7 @@
 
     $('#btnResetPassword').on('click', function (e) {
         submit({}, {
-            url: '/User/GetDefaultPassword',
+            url: '/User/GetDefaultPasswordAdmin',
             type: 'post',
             success: function (response) {
                 $('#Password').val(response);

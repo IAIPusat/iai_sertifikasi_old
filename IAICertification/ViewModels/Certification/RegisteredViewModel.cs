@@ -1,12 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System.Collections.Generic;
+using IAICertification.Models;
 
 namespace IAICertification.ViewModels.Certification
 {
-    public class RegisteredViewModel
-    {
-        public List<Models.Course> Courses { get; set; }
-    }
+
+	public class RegisteredViewModel
+	{
+		public List<Course> Courses { get; set; }
+	}
 }

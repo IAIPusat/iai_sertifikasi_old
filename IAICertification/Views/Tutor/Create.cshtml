@@ -551,7 +551,7 @@
                     data.append("url", input.files[0]);
                     data.set('__RequestVerificationToken', document.getElementsByName('__RequestVerificationToken')[0].value);
                     $.ajax({
-                        url: '/Image/Save',
+                        url: '/Image/SaveAdmin',
                         data: data,
                         type: 'POST',
                         processData: false,

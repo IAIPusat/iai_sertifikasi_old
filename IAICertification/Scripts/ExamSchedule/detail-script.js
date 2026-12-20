@@ -20,7 +20,7 @@
         container.find('[name="' + $(this).attr('to') + '"]').removeClass('hidden');
     });
 
-    $('button[name="btnContinue"]').on('click', function () {
+    $('body').on('click', 'button[name="btnContinue"]', function () {
         var formData = new FormData();
         formData.set('detailId', $(this).attr('data-id').trim());
 
@@ -33,7 +33,7 @@
         $(this).remove();
     });
 
-    $('button[name="btnCancelRegistration"]').on('click', function () {
+    $('body').on('click', 'button[name="btnCancelRegistration"]', function () {
         var form = $(this);
 
         var formData = new FormData();
@@ -47,7 +47,7 @@
         });
     });
 
-    $('button[name="btnResetLogin"]').on('click', function () {
+    $('body').on('click', 'button[name="btnResetLogin"]', function () {
         var formData = new FormData();
         formData.set('memberId', $(this).attr('data-id').trim());
 
@@ -85,7 +85,7 @@
         });
 
         submit(errors, {
-            url: '/ExamSchedule/Detail',
+            url: '/ExamSchedule/DetailAdmin',
             data: formData,
             type: 'post',
             confirm: true

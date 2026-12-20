@@ -1,26 +1,38 @@
-﻿using IAICertification.Models;
-using IAICertification.Repositories;
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Web;
+using IAICertification.Models;
+using IAICertification.Repositories;
 
 namespace IAICertification.ViewModels.ExamReport
 {
-    public class IndexViewModel
-    {
-        private ExamScheduleRepository examScheduleRepository;
 
-        public IndexViewModel()
-        {
-            examScheduleRepository = new ExamScheduleRepository();
-        }
+	public class IndexViewModel
+	{
+		private ExamScheduleRepository examScheduleRepository;
 
-        public List<ExamScheduleLocationInvigilator> Invigilators { get; set; }
+		public List<ExamScheduleLocationInvigilator> Invigilators { get; set; }
 
-        public ExamScheduleLocation GetExamScheduleLocation(int id)
-        {
-            return examScheduleRepository.GetLocations(x => x.Id == id).FirstOrDefault();
-        }
-    }
+		public List<ExamReportFilterOption> Certifications { get; set; }
+
+		public List<ExamReportFilterOption> Courses { get; set; }
+
+		public List<ExamReportFilterOption> Locations { get; set; }
+
+		public IndexViewModel()
+		{
+			examScheduleRepository = new ExamScheduleRepository();
+		}
+
+		public ExamScheduleLocation GetExamScheduleLocation(int id)
+		{
+			return examScheduleRepository.GetLocations((ExamScheduleLocation x) => x.Id == id).FirstOrDefault();
+		}
+	}
+
+	public class ExamReportFilterOption
+	{
+		public int Id { get; set; }
+
+		public string Name { get; set; }
+	}
 }

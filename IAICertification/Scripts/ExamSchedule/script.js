@@ -269,7 +269,7 @@
         formData.set('id', $(this).val().trim());
 
         refreshDropDown({
-            url: '/Certification/GetCourses',
+            url: '/Certification/GetCoursesAdmin',
             data: formData
         }, $(this).parents('form').find('select[name="CourseId"]')[0], "Pilih Subjek Ujian");
 
@@ -483,7 +483,12 @@
 
             if (!is_exists) {
                 formData.set('ExamScheduleLocations[' + i + '].LocationId', id);
-                formData.set('ExamScheduleLocations[' + i + '].IsIpAddressActive', form.find('div[name="location"] table input[type="checkbox"][data-id="'+id+'"]').is(':checked') ? 1 : 0);
+				//console.log(form.find('div[name="location"] table input[type="checkbox"][data-id="'+id+'"]').parent().attr('class'));
+                var ipCheckbox = form.find('div[name="location"] table input[type="checkbox"][data-id="' + id + '"]');
+                // DataTables may leave a row outside the current DOM page, and
+                // the checkbox may not have an iCheck wrapper. Read the native
+                // checkbox state instead of relying on the wrapper class.
+                formData.set('ExamScheduleLocations[' + i + '].IsIpAddressActive', ipCheckbox.length && ipCheckbox.prop('checked') ? 1 : 0);
 
                 var rows = form.find('div[name="location"] table input[type="hidden"][name="id"][value="' + id + '"]');
                 $.each(rows, function (idx, val) {

@@ -130,7 +130,7 @@
                             </td>
                             <td>@sch.Period.Certification.Name</td>
                             <td>@sch.Course.Name</td>
-                            <td>@sch.ExamDate.ToShortDateString()</td>
+                            <td>@sch.ExamDate.ToString("dd MMMM yyyy")</td>
                             <td>@sch.StartTime.ToTime()</td>
                             <td>@Model.NumberOfExaminee[i]</td>
                             <td>

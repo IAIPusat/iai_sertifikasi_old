@@ -1,0 +1,800 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="IAISertifikasiModelStoreContainer" CdmEntityContainer="IAISertifikasiEntities">
+    <EntitySetMapping Name="Accesses">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.Access">
+        <MappingFragment StoreEntitySet="Access">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ActivityLogs">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.ActivityLog">
+        <MappingFragment StoreEntitySet="ActivityLog">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="ApplicationId" ColumnName="ApplicationId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Applications">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.Application">
+        <MappingFragment StoreEntitySet="Application">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BackUpDatas">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.BackUpData">
+        <MappingFragment StoreEntitySet="BackUpData">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Data" ColumnName="Data" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Cases">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.Case">
+        <MappingFragment StoreEntitySet="Case">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="CaseMakerDetailId" ColumnName="CaseMakerDetailId" />
+          <ScalarProperty Name="SyllabusSubMaterialId" ColumnName="SyllabusSubMaterialId" />
+          <ScalarProperty Name="Question" ColumnName="Question" />
+          <ScalarProperty Name="Answer" ColumnName="Answer" />
+          <ScalarProperty Name="CaseChoiceId" ColumnName="CaseChoiceId" />
+          <ScalarProperty Name="ExpiredDate" ColumnName="ExpiredDate" />
+          <ScalarProperty Name="Duration" ColumnName="Duration" />
+          <ScalarProperty Name="Reference" ColumnName="Reference" />
+          <ScalarProperty Name="CaseDifficultyId" ColumnName="CaseDifficultyId" />
+          <ScalarProperty Name="EfectiveStartDate" ColumnName="EfectiveStartDate" />
+          <ScalarProperty Name="EfectiveEndDate" ColumnName="EfectiveEndDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Image" ColumnName="Image" />
+          <ScalarProperty Name="GroupId" ColumnName="GroupId" />
+          <ScalarProperty Name="AnswerImage" ColumnName="AnswerImage" />
+          <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CaseChoices">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.CaseChoice">
+        <MappingFragment StoreEntitySet="CaseChoice">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="CaseId" ColumnName="CaseId" />
+          <ScalarProperty Name="Answer" ColumnName="Answer" />
+          <ScalarProperty Name="AnswerImage" ColumnName="AnswerImage" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CaseDifficulties">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.CaseDifficulty">
+        <MappingFragment StoreEntitySet="CaseDifficulty">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CaseHistories">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.CaseHistory">
+        <MappingFragment StoreEntitySet="CaseHistory">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="CaseId" ColumnName="CaseId" />
+          <ScalarProperty Name="Changes" ColumnName="Changes" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CaseMakerDetails">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.CaseMakerDetail">
+        <MappingFragment StoreEntitySet="CaseMakerDetail">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="CaseMakingId" ColumnName="CaseMakingId" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="Count" ColumnName="Count" />
+          <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+          <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CaseMakings">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.CaseMaking">
+        <MappingFragment StoreEntitySet="CaseMaking">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="CourseId" ColumnName="CourseId" />
+          <ScalarProperty Name="CaseRoleId" ColumnName="CaseRoleId" />
+          <ScalarProperty Name="CaseTypeId" ColumnName="CaseTypeId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CaseReviews">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.CaseReview">
+        <MappingFragment StoreEntitySet="CaseReview">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="CaseReviewerDetailId" ColumnName="CaseReviewerDetailId" />
+          <ScalarProperty Name="CaseId" ColumnName="CaseId" />
+          <ScalarProperty Name="Review" ColumnName="Review" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="ReviewDate" ColumnName="ReviewDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CaseReviewerDetails">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.CaseReviewerDetail">
+        <MappingFragment StoreEntitySet="CaseReviewerDetail">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="CaseMakingId" ColumnName="CaseMakingId" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="Count" ColumnName="Count" />
+          <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+          <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CaseRoles">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.CaseRole">
+        <MappingFragment StoreEntitySet="CaseRole">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CaseSettings">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.CaseSetting">
+        <MappingFragment StoreEntitySet="CaseSetting">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="CourseId" ColumnName="CourseId" />
+          <ScalarProperty Name="PassingGrade" ColumnName="PassingGrade" />
+          <ScalarProperty Name="ValidTo" ColumnName="ValidTo" />
+          <ScalarProperty Name="UsedUntil" ColumnName="UsedUntil" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CaseSettingDetails">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.CaseSettingDetail">
+        <MappingFragment StoreEntitySet="CaseSettingDetail">
+          <ScalarProperty Name="CaseSettingId" ColumnName="CaseSettingId" />
+          <ScalarProperty Name="CaseTypeId" ColumnName="CaseTypeId" />
+          <ScalarProperty Name="Duration" ColumnName="Duration" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CaseSettingDetailDifficulties">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.CaseSettingDetailDifficulty">
+        <MappingFragment StoreEntitySet="CaseSettingDetailDifficulty">
+          <ScalarProperty Name="CaseSettingId" ColumnName="CaseSettingId" />
+          <ScalarProperty Name="CaseTypeId" ColumnName="CaseTypeId" />
+          <ScalarProperty Name="CaseDifficultyId" ColumnName="CaseDifficultyId" />
+          <ScalarProperty Name="CaseCount" ColumnName="CaseCount" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CaseTypes">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.CaseType">
+        <MappingFragment StoreEntitySet="CaseType">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Certifications">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.Certification">
+        <MappingFragment StoreEntitySet="Certification">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Code" ColumnName="Code" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Duration" ColumnName="Duration" />
+          <ScalarProperty Name="Requirement" ColumnName="Requirement" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="Rule" ColumnName="Rule" />
+          <ScalarProperty Name="Agreement" ColumnName="Agreement" />
+          <ScalarProperty Name="ValidFrom" ColumnName="ValidFrom" />
+          <ScalarProperty Name="ValidTo" ColumnName="ValidTo" />
+          <ScalarProperty Name="Image" ColumnName="Image" />
+          <ScalarProperty Name="CertificateTemplate" ColumnName="CertificateTemplate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CertificationMembers">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.CertificationMember">
+        <MappingFragment StoreEntitySet="CertificationMember">
+          <ScalarProperty Name="CertificationId" ColumnName="CertificationId" />
+          <ScalarProperty Name="MemberId" ColumnName="MemberId" />
+          <ScalarProperty Name="ExamMemberId" ColumnName="ExamMemberId" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CertificationMembershipTypes">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.CertificationMembershipType">
+        <MappingFragment StoreEntitySet="CertificationMembershipType">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="CertificationId" ColumnName="CertificationId" />
+          <ScalarProperty Name="MembershipTypeId" ColumnName="MembershipTypeId" />
+          <ScalarProperty Name="Packet" ColumnName="Packet" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Costs">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.Cost">
+        <MappingFragment StoreEntitySet="Cost">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="PacketCostId" ColumnName="PacketCostId" />
+          <ScalarProperty Name="CourseId" ColumnName="CourseId" />
+          <ScalarProperty Name="MembershipTypeId" ColumnName="MembershipTypeId" />
+          <ScalarProperty Name="MembershipStatusId" ColumnName="MembershipStatusId" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Courses">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.Course">
+        <MappingFragment StoreEntitySet="Course">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="CertificationId" ColumnName="CertificationId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CourseHistories">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.CourseHistory">
+        <MappingFragment StoreEntitySet="CourseHistory">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="CourseId" ColumnName="CourseId" />
+          <ScalarProperty Name="CorrectorCount" ColumnName="CorrectorCount" />
+          <ScalarProperty Name="ValidTo" ColumnName="ValidTo" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Documents">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.Document">
+        <MappingFragment StoreEntitySet="Document">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="DocumentTypeId" ColumnName="DocumentTypeId" />
+          <ScalarProperty Name="MemberId" ColumnName="MemberId" />
+          <ScalarProperty Name="CertificationId" ColumnName="CertificationId" />
+          <ScalarProperty Name="Path" ColumnName="Path" />
+          <ScalarProperty Name="UploadedDate" ColumnName="UploadedDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DocumentTypes">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.DocumentType">
+        <MappingFragment StoreEntitySet="DocumentType">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DocumentVerifications">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.DocumentVerification">
+        <MappingFragment StoreEntitySet="DocumentVerification">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="Approved" ColumnName="Approved" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Emails">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.Email">
+        <MappingFragment StoreEntitySet="Email">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Content" ColumnName="Content" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ExamAnswers">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.ExamAnswer">
+        <MappingFragment StoreEntitySet="ExamAnswer">
+          <ScalarProperty Name="ExamCaseId" ColumnName="ExamCaseId" />
+          <ScalarProperty Name="MemberId" ColumnName="MemberId" />
+          <ScalarProperty Name="Answer" ColumnName="Answer" />
+          <ScalarProperty Name="AnswerChoiceId" ColumnName="AnswerChoiceId" />
+          <ScalarProperty Name="Time" ColumnName="Time" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ExamCases">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.ExamCase">
+        <MappingFragment StoreEntitySet="ExamCase">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="CaseId" ColumnName="CaseId" />
+          <ScalarProperty Name="ExamScheduleRegistrationDetailId" ColumnName="ExamScheduleRegistrationDetailId" />
+          <ScalarProperty Name="GeneratedAt" ColumnName="GeneratedAt" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ExamCorrectors">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.ExamCorrector">
+        <MappingFragment StoreEntitySet="ExamCorrector">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="ExamScheduleRegistrationDetailId" ColumnName="ExamScheduleRegistrationDetailId" />
+          <ScalarProperty Name="CorrectorId" ColumnName="CorrectorId" />
+          <ScalarProperty Name="Deadline" ColumnName="Deadline" />
+          <ScalarProperty Name="GeneratedAt" ColumnName="GeneratedAt" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ExamLogs">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.ExamLog">
+        <MappingFragment StoreEntitySet="ExamLog">
+          <ScalarProperty Name="ExamScheduleRegistrationDetailId" ColumnName="ExamScheduleRegistrationDetailId" />
+          <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+          <ScalarProperty Name="Time" ColumnName="Time" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ExamReports">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.ExamReport">
+        <MappingFragment StoreEntitySet="ExamReport">
+          <ScalarProperty Name="ExamScheduleLocationId" ColumnName="ExamScheduleLocationId" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="Details" ColumnName="Details" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ExamResults">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.ExamResult">
+        <MappingFragment StoreEntitySet="ExamResult">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="ExamScheduleRegistrationDetailId" ColumnName="ExamScheduleRegistrationDetailId" />
+          <ScalarProperty Name="TotalScore" ColumnName="TotalScore" />
+          <ScalarProperty Name="IsPass" ColumnName="IsPass" />
+          <ScalarProperty Name="TransferDate" ColumnName="TransferDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ExamResultVerifications">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.ExamResultVerification">
+        <MappingFragment StoreEntitySet="ExamResultVerification">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="Approved" ColumnName="Approved" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ExamResultVerificationDetails">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.ExamResultVerificationDetail">
+        <MappingFragment StoreEntitySet="ExamResultVerificationDetail">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="ExamResultVerificationId" ColumnName="ExamResultVerificationId" />
+          <ScalarProperty Name="ExamScheduleRegistrationDetailId" ColumnName="ExamScheduleRegistrationDetailId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ExamSchedules">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.ExamSchedule">
+        <MappingFragment StoreEntitySet="ExamSchedule">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="CourseId" ColumnName="CourseId" />
+          <ScalarProperty Name="PeriodId" ColumnName="PeriodId" />
+          <ScalarProperty Name="ExamDate" ColumnName="ExamDate" />
+          <ScalarProperty Name="StartTime" ColumnName="StartTime" />
+          <ScalarProperty Name="EndTime" ColumnName="EndTime" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ExamScheduleLocations">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.ExamScheduleLocation">
+        <MappingFragment StoreEntitySet="ExamScheduleLocation">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="ExamScheduleId" ColumnName="ExamScheduleId" />
+          <ScalarProperty Name="LocationId" ColumnName="LocationId" />
+          <ScalarProperty Name="IsIpAddressActive" ColumnName="IsIpAddressActive" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ExamScheduleLocationInvigilators">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.ExamScheduleLocationInvigilator">
+        <MappingFragment StoreEntitySet="ExamScheduleLocationInvigilator">
+          <ScalarProperty Name="ExamScheduleLocationId" ColumnName="ExamScheduleLocationId" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ExamScheduleRegistrations">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.ExamScheduleRegistration">
+        <MappingFragment StoreEntitySet="ExamScheduleRegistration">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="MemberId" ColumnName="MemberId" />
+          <ScalarProperty Name="MembershipTypeId" ColumnName="MembershipTypeId" />
+          <ScalarProperty Name="Agreed" ColumnName="Agreed" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="PacketPayment" ColumnName="PacketPayment" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ExamScheduleRegistrationDetails">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.ExamScheduleRegistrationDetail">
+        <MappingFragment StoreEntitySet="ExamScheduleRegistrationDetail">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="ExamScheduleRegistrationId" ColumnName="ExamScheduleRegistrationId" />
+          <ScalarProperty Name="ExamScheduleLocationId" ColumnName="ExamScheduleLocationId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ExamScheduleVerifications">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.ExamScheduleVerification">
+        <MappingFragment StoreEntitySet="ExamScheduleVerification">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="Approved" ColumnName="Approved" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ExamScores">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.ExamScore">
+        <MappingFragment StoreEntitySet="ExamScore">
+          <ScalarProperty Name="ExamCaseId" ColumnName="ExamCaseId" />
+          <ScalarProperty Name="MemberId" ColumnName="MemberId" />
+          <ScalarProperty Name="CorrectorId" ColumnName="CorrectorId" />
+          <ScalarProperty Name="Score" ColumnName="Score" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Locations">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.Location">
+        <MappingFragment StoreEntitySet="Location">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="RegionId" ColumnName="RegionId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="IpAddress" ColumnName="IpAddress" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LoginExams">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.LoginExam">
+        <MappingFragment StoreEntitySet="LoginExam">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="MemberId" ColumnName="MemberId" />
+          <ScalarProperty Name="Token" ColumnName="Token" />
+          <ScalarProperty Name="Expire" ColumnName="Expire" />
+          <ScalarProperty Name="TransferReason" ColumnName="TransferReason" />
+          <ScalarProperty Name="TransferSessionToken" ColumnName="TransferSessionToken" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MembershipStatus">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.MembershipStatu">
+        <MappingFragment StoreEntitySet="MembershipStatus">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Count" ColumnName="Count" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="Removable" ColumnName="Removable" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MembershipTypes">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.MembershipType">
+        <MappingFragment StoreEntitySet="MembershipType">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="ParentId" ColumnName="ParentId" />
+          <ScalarProperty Name="Removable" ColumnName="Removable" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Menus">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.Menu">
+        <MappingFragment StoreEntitySet="Menu">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Url" ColumnName="Url" />
+          <ScalarProperty Name="ParentId" ColumnName="ParentId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Notifications">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.Notification">
+        <MappingFragment StoreEntitySet="Notification">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="To" ColumnName="To" />
+          <ScalarProperty Name="From" ColumnName="From" />
+          <ScalarProperty Name="Subject" ColumnName="Subject" />
+          <ScalarProperty Name="Content" ColumnName="Content" />
+          <ScalarProperty Name="SendOn" ColumnName="SendOn" />
+          <ScalarProperty Name="ReadOn" ColumnName="ReadOn" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PacketCosts">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.PacketCost">
+        <MappingFragment StoreEntitySet="PacketCost">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="CertificationId" ColumnName="CertificationId" />
+          <ScalarProperty Name="ValidFrom" ColumnName="ValidFrom" />
+          <ScalarProperty Name="ValidTo" ColumnName="ValidTo" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PacketCostDetails">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.PacketCostDetail">
+        <MappingFragment StoreEntitySet="PacketCostDetail">
+          <ScalarProperty Name="PacketCostId" ColumnName="PacketCostId" />
+          <ScalarProperty Name="MembershipTypeId" ColumnName="MembershipTypeId" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Periods">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.Period">
+        <MappingFragment StoreEntitySet="Period">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+          <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="CertificationId" ColumnName="CertificationId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Regions">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.Region">
+        <MappingFragment StoreEntitySet="Region">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="TimeDiff" ColumnName="TimeDiff" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Syllabus">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.Syllabu">
+        <MappingFragment StoreEntitySet="Syllabus">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="CourseId" ColumnName="CourseId" />
+          <ScalarProperty Name="UnderstandingLevelId" ColumnName="UnderstandingLevelId" />
+          <ScalarProperty Name="ValidFrom" ColumnName="ValidFrom" />
+          <ScalarProperty Name="ValidTo" ColumnName="ValidTo" />
+          <ScalarProperty Name="Material" ColumnName="Material" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SyllabusSubMaterials">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.SyllabusSubMaterial">
+        <MappingFragment StoreEntitySet="SyllabusSubMaterial">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="SyllabusId" ColumnName="SyllabusId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="sysdiagrams">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.sysdiagram">
+        <MappingFragment StoreEntitySet="sysdiagrams">
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+          <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+          <ScalarProperty Name="version" ColumnName="version" />
+          <ScalarProperty Name="definition" ColumnName="definition" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TimeExtensions">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.TimeExtension">
+        <MappingFragment StoreEntitySet="TimeExtension">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="ExamScheduleRegistrationDetailId" ColumnName="ExamScheduleRegistrationDetailId" />
+          <ScalarProperty Name="ExtendTime" ColumnName="ExtendTime" />
+          <ScalarProperty Name="LeftTime" ColumnName="LeftTime" />
+          <ScalarProperty Name="LastAccess" ColumnName="LastAccess" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UnderstandingLevels">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.UnderstandingLevel">
+        <MappingFragment StoreEntitySet="UnderstandingLevel">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Users">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.User">
+        <MappingFragment StoreEntitySet="User">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="UserRoleId" ColumnName="UserRoleId" />
+          <ScalarProperty Name="Username" ColumnName="Username" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="ProfilePhoto" ColumnName="ProfilePhoto" />
+          <ScalarProperty Name="HomeNumber" ColumnName="HomeNumber" />
+          <ScalarProperty Name="EmailIAI" ColumnName="EmailIAI" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Phonenumber" ColumnName="Phonenumber" />
+          <ScalarProperty Name="BirthPlace" ColumnName="BirthPlace" />
+          <ScalarProperty Name="BirthDate" ColumnName="BirthDate" />
+          <ScalarProperty Name="BankAccountNumber" ColumnName="BankAccountNumber" />
+          <ScalarProperty Name="BankName" ColumnName="BankName" />
+          <ScalarProperty Name="IdentityCardNumber" ColumnName="IdentityCardNumber" />
+          <ScalarProperty Name="TaxNumber" ColumnName="TaxNumber" />
+          <ScalarProperty Name="Gender" ColumnName="Gender" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="Province" ColumnName="Province" />
+          <ScalarProperty Name="City" ColumnName="City" />
+          <ScalarProperty Name="District" ColumnName="District" />
+          <ScalarProperty Name="Job" ColumnName="Job" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserCertifications">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.UserCertification">
+        <MappingFragment StoreEntitySet="UserCertification">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="Certification" ColumnName="Certification" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="SupportFilePath" ColumnName="SupportFilePath" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserEducations">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.UserEducation">
+        <MappingFragment StoreEntitySet="UserEducation">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Institute" ColumnName="Institute" />
+          <ScalarProperty Name="Period" ColumnName="Period" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserJobHistories">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.UserJobHistory">
+        <MappingFragment StoreEntitySet="UserJobHistory">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="Role" ColumnName="Role" />
+          <ScalarProperty Name="Company" ColumnName="Company" />
+          <ScalarProperty Name="Period" ColumnName="Period" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserMenuAccesses">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.UserMenuAccess">
+        <MappingFragment StoreEntitySet="UserMenuAccess">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="MenuId" ColumnName="MenuId" />
+          <ScalarProperty Name="AccessId" ColumnName="AccessId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserRoles">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.UserRole">
+        <MappingFragment StoreEntitySet="UserRole">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserTypes">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.UserType">
+        <MappingFragment StoreEntitySet="UserType">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="UserRoleId" ColumnName="UserRoleId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="Removable" ColumnName="Removable" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserTypeDetails">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.UserTypeDetail">
+        <MappingFragment StoreEntitySet="UserTypeDetail">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="UserTypeId" ColumnName="UserTypeId" />
+          <ScalarProperty Name="CertificationId" ColumnName="CertificationId" />
+          <ScalarProperty Name="CaseTypeId" ColumnName="CaseTypeId" />
+          <ScalarProperty Name="CaseRoleId" ColumnName="CaseRoleId" />
+          <ScalarProperty Name="Cost" ColumnName="Cost" />
+          <ScalarProperty Name="MaxReview" ColumnName="MaxReview" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Yudisiums">
+      <EntityTypeMapping TypeName="IAISertifikasiModel.Yudisium">
+        <MappingFragment StoreEntitySet="Yudisium">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="Approved" ColumnName="Approved" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <AssociationSetMapping Name="CertificationDocumentType" TypeName="IAISertifikasiModel.CertificationDocumentType" StoreEntitySet="CertificationDocumentType">
+      <EndProperty Name="Certification">
+        <ScalarProperty Name="Id" ColumnName="CertificationId" />
+      </EndProperty>
+      <EndProperty Name="DocumentType">
+        <ScalarProperty Name="Id" ColumnName="DocumentTypeId" />
+      </EndProperty>
+    </AssociationSetMapping>
+    <AssociationSetMapping Name="DocumentVerificationDetail" TypeName="IAISertifikasiModel.DocumentVerificationDetail" StoreEntitySet="DocumentVerificationDetail">
+      <EndProperty Name="Document">
+        <ScalarProperty Name="Id" ColumnName="DocumentId" />
+      </EndProperty>
+      <EndProperty Name="DocumentVerification">
+        <ScalarProperty Name="Id" ColumnName="DocumentVerificationId" />
+      </EndProperty>
+    </AssociationSetMapping>
+    <AssociationSetMapping Name="ExamScheduleCorrector" TypeName="IAISertifikasiModel.ExamScheduleCorrector" StoreEntitySet="ExamScheduleCorrector">
+      <EndProperty Name="ExamSchedule">
+        <ScalarProperty Name="Id" ColumnName="ExamScheduleId" />
+      </EndProperty>
+      <EndProperty Name="User">
+        <ScalarProperty Name="Id" ColumnName="UserId" />
+      </EndProperty>
+    </AssociationSetMapping>
+    <AssociationSetMapping Name="ExamScheduleVerificationDetail" TypeName="IAISertifikasiModel.ExamScheduleVerificationDetail" StoreEntitySet="ExamScheduleVerificationDetail">
+      <EndProperty Name="ExamScheduleRegistrationDetail">
+        <ScalarProperty Name="Id" ColumnName="ExamScheduleRegistrationDetailId" />
+      </EndProperty>
+      <EndProperty Name="ExamScheduleVerification">
+        <ScalarProperty Name="Id" ColumnName="ExamScheduleVerificationId" />
+      </EndProperty>
+    </AssociationSetMapping>
+    <AssociationSetMapping Name="ReviewerCertification" TypeName="IAISertifikasiModel.ReviewerCertification" StoreEntitySet="ReviewerCertification">
+      <EndProperty Name="Certification">
+        <ScalarProperty Name="Id" ColumnName="CertificationId" />
+      </EndProperty>
+      <EndProperty Name="User">
+        <ScalarProperty Name="Id" ColumnName="UserId" />
+      </EndProperty>
+    </AssociationSetMapping>
+    <AssociationSetMapping Name="UserCaseRole" TypeName="IAISertifikasiModel.UserCaseRole" StoreEntitySet="UserCaseRole">
+      <EndProperty Name="User">
+        <ScalarProperty Name="Id" ColumnName="UserId" />
+      </EndProperty>
+      <EndProperty Name="CaseRole">
+        <ScalarProperty Name="Id" ColumnName="CaseRoleId" />
+      </EndProperty>
+    </AssociationSetMapping>
+    <AssociationSetMapping Name="UserCaseType" TypeName="IAISertifikasiModel.UserCaseType" StoreEntitySet="UserCaseType">
+      <EndProperty Name="CaseType">
+        <ScalarProperty Name="Id" ColumnName="CaseTypeId" />
+      </EndProperty>
+      <EndProperty Name="User">
+        <ScalarProperty Name="Id" ColumnName="UserId" />
+      </EndProperty>
+    </AssociationSetMapping>
+    <AssociationSetMapping Name="UserTypeMenu" TypeName="IAISertifikasiModel.UserTypeMenu" StoreEntitySet="UserTypeMenu">
+      <EndProperty Name="Menu">
+        <ScalarProperty Name="Id" ColumnName="MenuId" />
+      </EndProperty>
+      <EndProperty Name="UserType">
+        <ScalarProperty Name="Id" ColumnName="UserTypeId" />
+      </EndProperty>
+    </AssociationSetMapping>
+    <AssociationSetMapping Name="YudisiumDetail" TypeName="IAISertifikasiModel.YudisiumDetail" StoreEntitySet="YudisiumDetail">
+      <EndProperty Name="ExamScheduleRegistrationDetail">
+        <ScalarProperty Name="Id" ColumnName="ExamScheduleRegistrationDetailId" />
+      </EndProperty>
+      <EndProperty Name="Yudisium">
+        <ScalarProperty Name="Id" ColumnName="YudisiumId" />
+      </EndProperty>
+    </AssociationSetMapping>
+  </EntityContainerMapping>
+</Mapping>

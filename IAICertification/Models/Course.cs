@@ -21,6 +21,8 @@ namespace IAICertification.Models
             this.CaseSettings = new HashSet<CaseSetting>();
             this.Costs = new HashSet<Cost>();
             this.CourseHistories = new HashSet<CourseHistory>();
+            this.CourseHistories1 = new HashSet<CourseHistory>();
+            this.CourseHistories2 = new HashSet<CourseHistory>();
             this.ExamSchedules = new HashSet<ExamSchedule>();
             this.Syllabus = new HashSet<Syllabu>();
         }
@@ -39,6 +41,10 @@ namespace IAICertification.Models
         public virtual ICollection<Cost> Costs { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CourseHistory> CourseHistories { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<CourseHistory> CourseHistories1 { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<CourseHistory> CourseHistories2 { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ExamSchedule> ExamSchedules { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

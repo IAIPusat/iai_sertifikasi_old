@@ -1,24 +1,24 @@
-﻿using IAICertification.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
-using System.Web;
+using IAICertification.Models;
 
 namespace IAICertification.Repositories
 {
-    public class UserRoleRepository : BaseRepository<UserRole>
-    {
-        private static UserRoleRepository instance;
 
-        public static UserRoleRepository GetInstance()
-        {
-            return instance ?? (instance = new UserRoleRepository());
-        }
+	public class UserRoleRepository : BaseRepository<UserRole>
+	{
+		private static UserRoleRepository instance;
 
-        public List<UserType> GetTypes(Expression<Func<UserType, bool>> where)
-        {
-            return Db().UserTypes.Where(where).ToList();
-        }
-    }
+		public static UserRoleRepository GetInstance()
+		{
+			return instance ?? (instance = new UserRoleRepository());
+		}
+
+		public List<UserType> GetTypes(Expression<Func<UserType, bool>> where)
+		{
+			return Db().UserTypes.Where(where).ToList();
+		}
+	}
 }

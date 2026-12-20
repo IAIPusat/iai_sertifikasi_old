@@ -1,182 +1,209 @@
-﻿using IAICertification.ActionFilters;
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Web.Mvc;
+using IAICertification.ActionFilters;
 using IAICertification.Constants;
 using IAICertification.Models;
 using IAICertification.Repositories;
 using IAICertification.ViewModels.Region;
 using IAICertification.WebServices;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Web;
-using System.Web.Mvc;
 
 namespace IAICertification.Controllers
 {
-    public class RegionController : BaseController
-    {
-        private RegionRepository regionRepository;
-        private ProvinceWebService provinceWebService;
-        private CityWebService cityWebService;
-        private RegionWebService regionWebService;
 
-        public RegionController()
-        {
-            regionRepository = RegionRepository.GetInstance();
-            provinceWebService = ProvinceWebService.GetInstance();
-            cityWebService = CityWebService.GetInstance();
-            regionWebService = RegionWebService.GetInstance();
-        }
+	public class RegionController : BaseController
+	{
+		private RegionRepository regionRepository;
 
-        [AuthorizeUser(Type = "Admin")]
-        public async Task<ActionResult> Index()
-        {
-            IndexViewModel data = new IndexViewModel
-            {
-                Regions = await regionRepository.Get(Request)
-            };
+		private ProvinceWebService provinceWebService;
 
-            return View(data);
-        }
+		private CityWebService cityWebService;
 
+		private RegionWebService regionWebService;
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [AuthorizeUser(Type = "Admin")]
-        public ActionResult Index(IndexViewModel data)
-        {
-            if (ModelState.IsValid)
-            {
-                if (data.Ids.Where(t => t.Value).Count() > 0)
-                {
-                    Session[Key.REGION_IDS] = data.Ids.Where(t => t.Value)
-                                        .ToDictionary(t => t.Key, t => t.Value);
-                    return ResponseJson("redirect", Url.Action("Edit"));
-                }
-            };
+		public RegionController()
+		{
+			regionRepository = RegionRepository.GetInstance();
+			provinceWebService = ProvinceWebService.GetInstance();
+			cityWebService = CityWebService.GetInstance();
+			regionWebService = RegionWebService.GetInstance();
+		}
 
-            return ResponseJson("redirect", Url.Action("Index"));
-        }
+		[AuthorizeUser(Type = "Admin")]
+		public async Task<ActionResult> Index()
+		{
+			IndexViewModel indexViewModel = new IndexViewModel();
+			IndexViewModel indexViewModel2 = indexViewModel;
+			indexViewModel2.Regions = await regionRepository.Get(base.Request);
+			return View(indexViewModel);
+		}
 
-        [AuthorizeUser(Type = "Admin")]
-        public async Task<ActionResult> Create()
-        {
-            CreateViewModel data = new CreateViewModel
-            {
-                Regions = (await regionWebService.GetRegion(Request)).Where(x => regionRepository.Find(x.Id) == null).ToList()
-            };
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Admin")]
+		public ActionResult Index(IndexViewModel data)
+		{
+			if (base.ModelState.IsValid && data.Ids.Where((KeyValuePair<int, bool> t) => t.Value).Count() > 0)
+			{
+				base.Session[Key.REGION_IDS] = data.Ids.Where((KeyValuePair<int, bool> t) => t.Value).ToDictionary((KeyValuePair<int, bool> t) => t.Key, (KeyValuePair<int, bool> t) => t.Value);
+				return ResponseJson("redirect", base.Url.Action("Edit"));
+			}
+			return ResponseJson("redirect", base.Url.Action("Index"));
+		}
 
-            return View(data);
-        }
+		[AuthorizeUser(Type = "Admin")]
+		public async Task<ActionResult> Create()
+		{
+			CreateViewModel createViewModel = new CreateViewModel();
+			CreateViewModel createViewModel2 = createViewModel;
+			IEnumerable<WebServiceRegion> source = (await regionWebService.GetRegion(base.Request)).Where((WebServiceRegion x) => regionRepository.Find(x.Id) == null);
+			List<WebServiceRegion> regions = source.ToList();
+			createViewModel2.Regions = regions;
+			return View(createViewModel);
+		}
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [AuthorizeUser(Type = "Admin")]
-        public ActionResult Create(CreatePostViewModel data)
-        {
-            Region region = new Region
-            {
-                Id = data.Region.Id,
-                TimeDiff = data.Region.TimeDiff,
-                Locations = data.Region.Locations
-            };
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Admin")]
+		public ActionResult Create(CreatePostViewModel data)
+		{
+			Region region = new Region
+			{
+				Id = data.Region.Id,
+				TimeDiff = data.Region.TimeDiff,
+				Locations = data.Region.Locations
+			};
+			regionRepository.Add(region);
+			return ResponseJson("successAndRedirect", "Wilayah telah disimpan", base.Url.Action("Index"));
+		}
 
-            regionRepository.Add(region);
-            return ResponseJson("successAndRedirect", "Wilayah telah disimpan", Url.Action("Index"));
-        }
+		[AuthorizeUser(Type = "Admin")]
+		public async Task<ActionResult> Edit()
+		{
+			if (base.Session[Key.REGION_IDS] != null)
+			{
+				Dictionary<int, bool> ids = (Dictionary<int, bool>)base.Session[Key.REGION_IDS];
+				IndexViewModel indexViewModel = new IndexViewModel();
+				IndexViewModel indexViewModel2 = indexViewModel;
+				indexViewModel2.Regions = await regionRepository.Get(base.Request, ids);
+				return View(indexViewModel);
+			}
+			return RedirectToAction("Index");
+		}
 
-        [AuthorizeUser(Type = "Admin")]
-        public async Task<ActionResult> Edit()
-        {
-            if (Session[Key.REGION_IDS] != null)
-            {
-                Dictionary<int, bool> ids = (Dictionary<int, bool>)Session[Key.REGION_IDS];
-                IndexViewModel data = new IndexViewModel
-                {
-                    Regions = await regionRepository.Get(Request, ids)
-                };
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Admin")]
+		public ActionResult Edit(CreatePostViewModel data)
+		{
+			Region region = regionRepository.Find(data.Region.Id);
+			region.TimeDiff = data.Region.TimeDiff;
+			foreach (Location item in region.Locations.ToList())
+			{
+				if (data.Region.Locations.Where((Location x) => x.Id == item.Id).Count() <= 0)
+				{
+					regionRepository.RemoveLocation(item);
+					continue;
+				}
+				Location loc = data.Region.Locations.Where((Location x) => x.Id == item.Id).FirstOrDefault();
+				item.Name = loc.Name;
+				item.IpAddress = loc.IpAddress;
+				item.Description = loc.Description;
+			}
+			foreach (Location item2 in data.Region.Locations.ToList())
+			{
+				if (region.Locations.Where((Location x) => x.Id == item2.Id).Count() <= 0)
+				{
+					region.Locations.Add(item2);
+				}
+			}
+			regionRepository.Update(region);
+			return ResponseJson("successAndRedirect", "Wilayah telah diubah", base.Url.Action("Index"));
+		}
 
-                return View(data);
-            }
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Admin")]
+		public ActionResult Delete(IndexViewModel data)
+		{
+			if (base.ModelState.IsValid && data.Ids.Where((KeyValuePair<int, bool> t) => t.Value).Count() > 0)
+			{
+				Dictionary<int, bool> ids = data.Ids.Where((KeyValuePair<int, bool> t) => t.Value).ToDictionary((KeyValuePair<int, bool> t) => t.Key, (KeyValuePair<int, bool> t) => t.Value);
+				foreach (KeyValuePair<int, bool> item in ids)
+				{
+					Region region = regionRepository.Find(item.Key);
+					regionRepository.RemoveLocations(region.Locations);
+					regionRepository.Delete(region);
+				}
+			}
+			return ResponseJson("successAndRedirect", "Wilayah telah dihapus", base.Url.Action("Index"));
+		}
 
-            return RedirectToAction("Index");
-        }
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Admin")]
+		public async Task<ActionResult> GetProviceAdmin()
+		{
+			return await GetProviceAdminTutorReviewer();
+		}
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [AuthorizeUser(Type = "Admin")]
-        public ActionResult Edit(CreatePostViewModel data)
-        {
-            Region region = regionRepository.Find(data.Region.Id);
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Tutor")]
+		public async Task<ActionResult> GetProviceTutor()
+		{
+			return await GetProviceAdminTutorReviewer();
+		}
 
-            region.TimeDiff = data.Region.TimeDiff;
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Reviewer")]
+		public async Task<ActionResult> GetProviceReviewer()
+		{
+			return await GetProviceAdminTutorReviewer();
+		}
 
-            foreach (var item in region.Locations.ToList())
-            {
-                if (data.Region.Locations.Where(x => x.Id == item.Id).Count() <= 0)
-                {
-                    regionRepository.RemoveLocation(item);
-                }
-                else
-                {
-                    Location loc = data.Region.Locations.Where(x => x.Id == item.Id).FirstOrDefault();
-                    item.Name = loc.Name;
-                    item.IpAddress = loc.IpAddress;
-                    item.Description = loc.Description;
-                }
-            }
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Admin|Tutor|Reviewer")]
+		public async Task<ActionResult> GetProviceAdminTutorReviewer()
+		{
+			string message = JsonSerialize(await provinceWebService.GetProvince(base.Request));
+			return ResponseJson("select", message);
+		}
 
-            foreach (var item in data.Region.Locations.ToList())
-            {
-                if (region.Locations.Where(x => x.Id == item.Id).Count() <= 0)
-                {
-                    region.Locations.Add(item);
-                }
-            }
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Admin")]
+		public async Task<ActionResult> GetCityAdmin(int id)
+		{
+			return await GetCityAdminTutorReviewer(id);
+		}
 
-            regionRepository.Update(region);
-            return ResponseJson("successAndRedirect", "Wilayah telah diubah", Url.Action("Index"));
-        }
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Tutor")]
+		public async Task<ActionResult> GetCityTutor(int id)
+		{
+			return await GetCityAdminTutorReviewer(id);
+		}
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [AuthorizeUser(Type = "Admin")]
-        public ActionResult Delete(IndexViewModel data)
-        {
-            if (ModelState.IsValid)
-            {
-                if (data.Ids.Where(t => t.Value).Count() > 0)
-                {
-                    Dictionary<int, bool> ids =
-                        data.Ids.Where(t => t.Value)
-                            .ToDictionary(t => t.Key, t => t.Value);
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Reviewer")]
+		public async Task<ActionResult> GetCityReviewer(int id)
+		{
+			return await GetCityAdminTutorReviewer(id);
+		}
 
-                    foreach (var item in ids)
-                    {
-                        Region region = regionRepository.Find(item.Key);
-                        regionRepository.RemoveLocations(region.Locations);
-                        regionRepository.Delete(region);
-                    }
-                }
-            };
-
-            return ResponseJson("successAndRedirect", "Wilayah telah dihapus", Url.Action("Index"));
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [AuthorizeUser(Type = "Admin|Tutor|Reviewer")]
-        public async Task<ActionResult> GetProvice()
-        {
-            return ResponseJson("select", JsonSerialize(await provinceWebService.GetProvince(Request)));
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [AuthorizeUser(Type = "Admin|Tutor|Reviewer")]
-        public async Task<ActionResult> GetCity(int id)
-        {
-            return ResponseJson("select", JsonSerialize(await cityWebService.GetCity(Request, id)));
-        }
-    }
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Admin|Tutor|Reviewer")]
+		public async Task<ActionResult> GetCityAdminTutorReviewer(int id)
+		{
+			string message = JsonSerialize(await cityWebService.GetCity(base.Request, id));
+			return ResponseJson("select", message);
+		}
+	}
 }

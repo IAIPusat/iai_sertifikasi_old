@@ -1,10 +1,55 @@
 ﻿$(document).ready(function (e) {
-    $('.scheduleTable').DataTable({
+    var scheduleTable = $('#registration-schedule-table').DataTable({
+        processing: true,
+        serverSide: true,
         stateSave: false,
         autoWidth: false,
         scrollX: true,
-        destroy: true,
+        dom: '<"schedule-table-toolbar"lf>rt<"schedule-table-footer"ip>',
+        language: {
+            processing: 'Memuat jadwal...',
+            lengthMenu: 'Tampilkan _MENU_ jadwal',
+            search: 'Cari:',
+            info: 'Menampilkan _START_–_END_ dari _TOTAL_ jadwal',
+            infoEmpty: 'Belum ada jadwal tersedia',
+            zeroRecords: 'Jadwal tidak ditemukan',
+            paginate: { previous: '‹', next: '›' }
+        },
+        order: [[4, 'asc']],
+        ajax: {
+            url: '/ExamScheduleRegistration/Data',
+            type: 'POST',
+            data: function (data) {
+                data.MembershipTypeId = $('select[name="MembershipTypeId"]').val() || 0;
+                data.CertificationId = $('select[name="CertificationId"]').val() || 0;
+                data.PeriodId = $('select[name="PeriodId"]').val() || 0;
+                data.RegionId = $('select[name="RegionId"]').val() || -1;
+                data.LocationId = $('select[name="LocationId"]').val() || 0;
+                data.__RequestVerificationToken = $('input[name="__RequestVerificationToken"]').first().val();
+            }
+        },
+        columns: [
+            { data: 'certification', render: function (value, type, row) {
+                return '<input type="hidden" name="CertificationId" value="' + row.certificationId + '"/><span>' + escapeTableText(value) + '</span>';
+            } },
+            { data: 'course', render: function (value) { return '<span class="schedule-course">' + escapeTableText(value) + '</span>'; } },
+            { data: 'membershipType', render: function (value, type, row) {
+                return '<input type="hidden" name="MembershipTypeId" value="' + row.membershipTypeId + '"/><span>' + escapeTableText(value) + '</span>';
+            } },
+            { data: 'status', render: function (value) { return '<span class="label label-default">' + escapeTableText(value) + '</span>'; } },
+            { data: 'examDate', render: function (value) { return '<span class="schedule-date"><i class="fa fa-calendar-o" aria-hidden="true"></i> ' + escapeTableText(value) + '</span>'; } },
+            { data: 'time', orderable: false, render: function (value) { return '<span class="schedule-time">' + escapeTableText(value) + '</span>'; } },
+            { data: 'region', orderable: false, render: function (value) { return escapeTableText(value); } },
+            { data: 'location', render: function (value) { return escapeTableText(value); } },
+            { data: null, orderable: false, searchable: false, render: function (data, type, row) {
+                return '<button class="btn btn-link btnNextRegister schedule-register-btn" data-id="' + row.id + '"><i class="fa fa-pencil-square-o" aria-hidden="true"></i> Pilih jadwal</button>';
+            } }
+        ]
     });
+
+    function escapeTableText(value) {
+        return $('<div/>').text(value == null ? '' : value).html();
+    }
 
     $('select[name="RegionId"] option:first').val(-1);
 
@@ -120,19 +165,22 @@
         });
     });
 
-    $('.btnNextRegister').on('click', function () {
+    $('body').on('click', '.btnNextRegister', function () {
         var button = $(this);
 
         var attr = $(this).attr("data-id");
         var formData = new FormData();
         formData.set('Ids[0].Key', attr);
         formData.set('Ids[0].Value', true);
+        formData.set('MembershipType', button.closest('tr').find('input[name="MembershipTypeId"]').val() || 0);
 
         submit({}, {
             url: '/ExamScheduleRegistration/CreateValidation',
             type: 'post',
             data: formData,
+            loading: true,
             success: function (resp) {
+                var priceInfo = JSON.parse(resp);
                 var modal = $('#registerModal');
 
                 var columns = button.parents('tr').children();
@@ -142,7 +190,7 @@
                 modal.find('.membershipStatusDetail').html(columns[3].innerText);
                 modal.find('.timeDetail').html(columns[4].innerText + ', ' + columns[5].innerText);
                 modal.find('.locationDetail').html(columns[6].innerText + ', ' + columns[7].innerText);
-                modal.find('.costDetail').html(columns[8].innerText);
+                modal.find('.costDetail').text(priceInfo.priceText);
 
                 modal.find('[btn-type="save"]').attr('data-id', attr);
 
@@ -155,6 +203,7 @@
                     url: '/ExamScheduleRegistration/GetNeededDocuments',
                     data: formData,
                     type: 'post',
+                    loading: true,
                     success: function (resp) {
                         resp = JSON.parse(resp);
                         modal.find('table').DataTable().clear();
@@ -203,17 +252,12 @@
                         refreshSelect(data.Locations, $('select[name="LocationId"]'), "Semua");
                     //if (name != 'RegionId')
                         refreshSelect(data.Regions, $('select[name="RegionId"]'), "Semua");
+                    scheduleTable.ajax.reload();
                 }
             })
             
             //$('div[name="registration-data"]').hide();
         });
-
-    $('select[name="MembershipTypeId"], ' +
-        'select[name="CertificationId"], ' +
-        'select[name="PeriodId"], ' +
-        'select[name="LocationId"], ' +
-        'select[name="RegionId"]').change();
 
     //$('select[name="CertificationId"]').on('change', function () {
     //    var form = $(this).parents('form');

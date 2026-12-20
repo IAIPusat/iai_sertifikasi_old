@@ -10,11 +10,12 @@
         var count = 0;
         var error = 0;
 
-        $('[name="EssayScores"]').each(function (index, elem) {
+        $('.essay-score-notes').each(function (index, elem) {
             var caseid = $(elem).attr('caseid');
-            var score = $(elem).val();
+            var score = $(elem).find('[name="EssayScores"]').val();
+            var notes = $(elem).find('.essay-notes').val();
 
-            if (score == "") {
+            if (score === "") {
                 error++;
                 $(elem).parent().find('span').text('Nilai tidak boleh kosong');
             }
@@ -24,15 +25,17 @@
             }
             else {
                 data.append('EssayScores[' + index + '].Key', caseid);
-                data.append('EssayScores[' + index + '].Value', score);
+                data.append('EssayScores[' + index + '].Value.Score', score);
+                data.append('EssayScores[' + index + '].Value.Notes', notes);
             }
         });
 
-        $('[name="CasesScores"]').each(function (index, elem) {
+        $('.cases-score-notes').each(function (index, elem) {
             var caseid = $(elem).attr('caseid');
-            var score = $(elem).val();
+            var score = $(elem).find('[name="CasesScores"]').val();
+            var notes = $(elem).find('.cases-notes').val();
 
-            if (score == "") {
+            if (score === "") {
                 error++;
                 $(elem).parent().find('span').text('Nilai tidak boleh kosong');
             }
@@ -42,7 +45,8 @@
             }
             else {
                 data.append('CasesScores[' + index + '].Key', caseid);
-                data.append('CasesScores[' + index + '].Value', score);
+                data.append('CasesScores[' + index + '].Value.Score', score);
+                data.append('CasesScores[' + index + '].Value.Notes', notes);
             }
         });
 

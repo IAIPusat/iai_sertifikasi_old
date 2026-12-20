@@ -1,53 +1,57 @@
-﻿using IAICertification.Repositories;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
+using IAICertification.Models;
+using IAICertification.Repositories;
 
 namespace IAICertification.ViewModels.Marking
 {
-    public class GenerateViewModel
-    {
-        private CourseRepository courseRepository;
-        private ExamCorrectorRepository examCorrectorRepository;
 
-        public GenerateViewModel()
-        {
-            courseRepository = CourseRepository.GetInstance();
-            examCorrectorRepository = ExamCorrectorRepository.GetInstance();
-        }
+	public class GenerateViewModel
+	{
+		private CourseRepository courseRepository;
 
-        public List<Models.Certification> Certifications { get; set; }
+		private ExamCorrectorRepository examCorrectorRepository;
 
-        public List<Models.Period> Periods { get; set; }
+		public List<IAICertification.Models.Certification> Certifications { get; set; }
 
-        public List<Models.Course> Courses { get; set; }
+		public List<IAICertification.Models.Period> Periods { get; set; }
 
-        public List<DateTime> ExamDates { get; set; }
+		public List<Course> Courses { get; set; }
 
-        public List<Models.ExamSchedule> ExamSchedules { get; set; }
+		public List<DateTime> ExamDates { get; set; }
 
-        public List<int> NumberOfExaminee { get; set; }
+		public List<IAICertification.Models.ExamSchedule> ExamSchedules { get; set; }
 
-        public List<DateTime> CorrectorDeadline { get; set; }
+		public List<int> NumberOfExaminee { get; set; }
 
-        public int CertificationId { get; set; }
+		public List<DateTime> CorrectorDeadline { get; set; }
 
-        public int PeriodId { get; set; }
+		public int CertificationId { get; set; }
 
-        public int CourseId { get; set; }
+		public int PeriodId { get; set; }
 
-        public DateTime ExamDate { get; set; }
+		public int CourseId { get; set; }
 
-        public DateTime Deadline { get; set; }
+		public DateTime ExamDate { get; set; }
 
-        public List<DateTime> Deadlines { get; set; }
+		public DateTime Deadline { get; set; }
 
-        public int GetMemberCorrector(int examScheduleId, int courseId)
-        {
-            Models.ExamCorrector examCorrector = examCorrectorRepository.Get(x => x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamScheduleId == examScheduleId).LastOrDefault();
+		public List<DateTime> Deadlines { get; set; }
 
-            return (int)courseRepository.Find(courseId).CourseHistories.Where(x => (x.ValidTo != null && examCorrector != null && examCorrector.GeneratedAt < x.ValidTo) || x.ValidTo == null).OrderBy(x => x.Id).FirstOrDefault().CorrectorCount;
-        }
-    }
+		public GenerateViewModel()
+		{
+			courseRepository = CourseRepository.GetInstance();
+			examCorrectorRepository = ExamCorrectorRepository.GetInstance();
+		}
+
+		public int GetMemberCorrector(int examScheduleId, int courseId)
+		{
+			ExamCorrector examCorrector = examCorrectorRepository.Get((ExamCorrector x) => x.ExamScheduleRegistrationDetail.ExamScheduleLocation.ExamScheduleId == examScheduleId).LastOrDefault();
+			return (from x in courseRepository.Find(courseId).CourseHistories
+					where (x.ValidTo.HasValue && examCorrector != null && examCorrector.GeneratedAt < x.ValidTo) || !x.ValidTo.HasValue
+					orderby x.Id
+					select x).FirstOrDefault().CorrectorCount.Value;
+		}
+	}
 }

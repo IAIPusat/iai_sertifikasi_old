@@ -48,7 +48,7 @@
                         </div>
                         <div class="col-md-10">
                             <div class="input-group date">
-                                <input id="StartDate" name="StartDate" value="@item.StartDate.ToShortDateString()" type="datetime" class="form-control" validationName="Tanggal mulai efektif" compare="EndDate" />
+                                <input id="StartDate" name="StartDate" value="@item.StartDate.ToString("dd MMMM yyyy")" type="datetime" class="form-control" validationName="Tanggal mulai efektif" compare="EndDate" />
                                 <span class="input-group-addon">
                                     <span class="glyphicon glyphicon-calendar"></span>
                                 </span>
@@ -65,7 +65,7 @@
                         </div>
                         <div class="col-md-10">
                             <div class="input-group date">
-                                <input id="EndDate" name="EndDate" value="@item.EndDate.ToShortDateString()" type="datetime" class="form-control" validationName="Tanggal akhir efektif" compare="StartDate" />
+                                <input id="EndDate" name="EndDate" value="@item.EndDate.ToString("dd MMMM yyyy")" type="datetime" class="form-control" validationName="Tanggal akhir efektif" compare="StartDate" />
                                 <span class="input-group-addon">
                                     <span class="glyphicon glyphicon-calendar"></span>
                                 </span>

@@ -6,7 +6,7 @@
 
     $('input').css('position', 'relative');
 
-    var tabels = $('.table').DataTable({
+    var tabels = $('.table').not('.server-side-table').DataTable({
         stateSave: false,
         autoWidth: false,
         destroy: true

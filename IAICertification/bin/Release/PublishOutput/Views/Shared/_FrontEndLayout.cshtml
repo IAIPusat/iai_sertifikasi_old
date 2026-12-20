@@ -1,13 +1,27 @@
-﻿@using IAICertification.Models
+@using IAICertification.Models
 @using IAICertification.Constants
 @using IAICertification.Repositories
 @{
     int count = 0;
+    string currentPath = Request.Url.AbsolutePath;
+    bool isExamPage = string.Equals(currentPath, "/Exam", System.StringComparison.OrdinalIgnoreCase) ||
+        currentPath.StartsWith("/Exam/", System.StringComparison.OrdinalIgnoreCase);
+    bool isSebClient = Session["SEB_DETECTED"] as bool? == true ||
+        ((Request.UserAgent ?? string.Empty).IndexOf("SEB", System.StringComparison.OrdinalIgnoreCase) >= 0);
+    bool isDeviceTransferPending = string.Equals(Session["ALREADY EXAM"] as string, "TRANSFER_PENDING", System.StringComparison.Ordinal);
     List<Menu> menus = new List<Menu>();
     NotificationRepository notificationRepository = NotificationRepository.GetInstance();
-    if (Session[Key.LOGIN_TYPE].ToString() != Key.MEMBER)
+    if (Session[Key.MEMBER] == null)
     {
-        User u = (User)Session[Key.USER];
+        User u;
+        if (Session[Key.TUTOR] != null)
+        {
+            u = (User)Session[Key.TUTOR];
+        }
+        else
+        {
+            u = (User)Session[Key.REVIEWER];
+        }
 
         if (u.UserRole.Name.ToLower() == "reviewer")
         {
@@ -25,7 +39,7 @@
     {
         UserRoleRepository userRoleRepository = UserRoleRepository.GetInstance();
         menus = userRoleRepository.GetTypes(x => x.Name.ToLower() == "member").FirstOrDefault().Menus.Distinct().ToList();
-        string id = ((Member)Session[Key.USER]).EmailIAI.ToString();
+        string id = ((Member)Session[Key.MEMBER]).EmailIAI.ToString();
         count = notificationRepository.Get(x => x.To == id && x.ReadOn == null).Count();
     }
 
@@ -39,8 +53,8 @@
     <title>@ViewBag.Title - Ikatan Akuntan Indonesia</title>
     <link href="https://fonts.googleapis.com/css?family=Raleway:200,300,400" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet">
-    <link rel="stylesheet" href="http://cdnjs.cloudflare.com/ajax/libs/jasny-bootstrap/3.1.3/css/jasny-bootstrap.min.css">
-    <link rel="stylesheet" type="text/css" href="http://cdn.jsdelivr.net/jquery.slick/1.6.0/slick.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jasny-bootstrap/3.1.3/css/jasny-bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/jquery.slick/1.6.0/slick.css" />
     @Styles.Render("~/FrontEnd/Content/css")
     @Scripts.Render("~/bundles/modernizr")
     @RenderSection("styles", required: false)
@@ -58,7 +72,7 @@
     </script>
 </head>
 <body>
-    @Html.AntiForgeryToken();
+    @Html.AntiForgeryToken()
     <nav id="myNavmenu" class="navmenu navmenu-default navmenu-fixed-left" role="navigation">
         <a class="navmenu-brand" href="#" style="display: inline-block!important;">Selamat Datang</a>
         <span type="button" class="abc" style="margin-left:110px;">
@@ -66,23 +80,33 @@
         </span>
         <div id="Layoutmenu2">
             <ul class="nav navmenu-nav hidden-lg">
-                @foreach (var item in menus)
+                @if (Session[Key.TUTOR] != null)
                 {
-
-                    if (Session[Key.LOGIN_TYPE].ToString() == Key.MEMBER && Session["IN EXAM"] != null && item.Name.ToLower() == "ujian")
-                    {
-                        <li>
-                            <a href="@item.Url" style="display:inline-block;"><i class="glyphicon glyphicon-home"></i> @item.Name</a>
-                        </li>
-                    }
-                    else if (Session["IN EXAM"] == null)
-                    {
-                        <li>
-                            <a href="@item.Url" style="display:inline-block;"><i class="glyphicon glyphicon-home"></i> @item.Name</a>
-                        </li>
-                    }
-
+                    <li><a href="@Url.Action("DeviceTransfers", "Tutor")"><i class="fa fa-exchange"></i> Device Transfer</a></li>
                 }
+                @foreach (var item in menus)
+    {
+
+        if (Session[Key.MEMBER] != null && Session["IN EXAM"] != null && item.Name.ToLower() == "ujian")
+        {
+            <li>
+                <a href="@item.Url" style="display:inline-block;"><i class="glyphicon glyphicon-home"></i> @item.Name</a>
+            </li>
+}
+else if (Session["IN EXAM"] == null)
+{
+            <li>
+                <a href="@item.Url" style="display:inline-block;"><i class="glyphicon glyphicon-home"></i> @item.Name</a>
+            </li>
+}
+else if (Session[Key.MEMBER] == null)
+{
+            <li>
+                <a href="@item.Url" style="display:inline-block;"><i class="glyphicon glyphicon-home"></i> @item.Name</a>
+            </li>
+}
+
+}
             </ul>
         </div>
     </nav>
@@ -99,10 +123,13 @@
                 </button>
                 <div class="col-sm-10 hidden-sm hidden-xs" style="float: right">
                     <ul class="navbarHeader fright">
+                        @*<li class="fmMenuItem" id="navbarNotif">@DateTime.Now.TimeOfDay.ToString()</li>*@
                         @if (Session[Key.LOGIN_TYPE].ToString() != Key.MEMBER || Session["IN EXAM"] == null)
                         {
                             <li class="fmMenuItem" id="navbarNotif">
-                                <a href="@Url.Action("Index", "Notification")" class="fa fa-bell-o fa-2x notifBadge" style="vertical-align:middle;">
+                                <a href="@Url.Action(Session[Key.LOGIN_TYPE].ToString() == "Tutor" ? "IndexTutor" :
+                                        (Session[Key.LOGIN_TYPE].ToString() == "Reviewer" ? "IndexReviewer" : "IndexMember"), "Notification")"
+                                   class="fa fa-bell-o fa-2x notifBadge" style="vertical-align:middle;">
                                     <span id="NotifDot">@count</span>
                                 </a>
                             </li>
@@ -114,7 +141,39 @@
                             {
                                 <ul class="navbarProfpicDdn">
                                     <li><a href="@Url.Action("Profile", Session[Key.LOGIN_TYPE].ToString())">Profil</a></li>
-                                    <li><a href="@Url.Action("Logout", "Auth")">Logout</a></li>
+                                    <li><a href="@Url.Action((Session[Key.TUTOR] != null ? "TutorLogout" : (Session[Key.REVIEWER] != null ? "ReviewerLogout" : "MemberLogout")), "Auth")">Logout</a></li>
+                                    @if (Session[Key.LOGIN_TYPE].ToString() == Key.MEMBER && isSebClient)
+                                    {
+                                        <li>
+                                            @if (isDeviceTransferPending)
+                                            {
+                                                <span class="disabled" aria-disabled="true" title="Permintaan pindah device masih menunggu pengawas">Exit SEB (menunggu persetujuan)</span>
+                                            }
+                                            else
+                                            {
+                                                <a href="@Url.Action("ExitExam", "Exam")">Exit SEB</a>
+                                            }
+                                        </li>
+                                    }
+                                </ul>
+                            }
+                            else
+                            {
+                                <ul class="navbarProfpicDdn">
+                                    <li><a href="@Url.Action("MemberLogout", "Auth")">Logout</a></li>
+                                    @if (isSebClient)
+                                    {
+                                        <li>
+                                            @if (isDeviceTransferPending)
+                                            {
+                                                <span class="disabled" aria-disabled="true" title="Permintaan pindah device masih menunggu pengawas">Exit Ujian (menunggu persetujuan)</span>
+                                            }
+                                            else
+                                            {
+                                                <a href="@Url.Action("ExitExam", "Exam")">Exit Ujian</a>
+                                            }
+                                        </li>
+                                    }
                                 </ul>
                             }
                         </li>
@@ -135,17 +194,25 @@
                     <br />
                     <div id="Layoutmenu">
                         <ul>
-                            @foreach (var item in menus)
+                            @if (Session[Key.TUTOR] != null)
                             {
-                                if (Session[Key.LOGIN_TYPE].ToString() == Key.MEMBER && Session["IN EXAM"] != null && item.Name.ToLower() == "ujian")
-                                {
-                                    <li><a href="@item.Url">@item.Name</a></li>
-                                }
-                                else if (Session["IN EXAM"] == null)
-                                {
-                                    <li><a href="@item.Url">@item.Name</a></li>
-                                }
+                                <li><a href="@Url.Action("DeviceTransfers", "Tutor")"><i class="fa fa-exchange"></i> Device Transfer</a></li>
                             }
+                            @foreach (var item in menus)
+    {
+        if (Session[Key.MEMBER] != null && Session["IN EXAM"] != null && item.Name.ToLower() == "ujian")
+        {
+                        <li><a href="@item.Url">@item.Name</a></li>
+}
+else if (Session["IN EXAM"] == null)
+{
+                        <li><a href="@item.Url">@item.Name</a></li>
+}
+else if (Session[Key.MEMBER] == null)
+{
+                        <li><a href="@item.Url">@item.Name</a></li>
+}
+}
                         </ul>
                     </div>
                 </div>
@@ -180,6 +247,105 @@
     <script src="~/Content/Vendors/datatable/datatables.js"></script>
     <script src="~/Scripts/frontend-script.js"></script>
     <script src="~/Scripts/iai-lib.js"></script>
+    @if (Session[Key.TUTOR] != null)
+    {
+        <script>
+            (function () {
+                var container = document.createElement('div');
+                container.setAttribute('aria-live', 'polite');
+                container.style.cssText = 'position:fixed;top:18px;right:18px;z-index:100000;width:min(360px,calc(100vw - 36px));pointer-events:none';
+                document.body.appendChild(container);
+
+                var storageKey = 'double-login-alert-latest-' + '@Session.SessionID';
+                var latestId = 0;
+                try {
+                    latestId = parseInt(window.sessionStorage.getItem(storageKey) || '0', 10) || 0;
+                } catch (error) { }
+                var checking = false;
+
+                function showToast(alert) {
+                    var item = document.createElement('div');
+                    item.className = 'alert alert-danger';
+                    item.style.cssText = 'pointer-events:auto;box-shadow:0 4px 16px rgba(0,0,0,.3);border:2px solid #a94442;margin-bottom:10px;padding:14px 16px';
+                    var title = document.createElement('strong');
+                    title.textContent = 'Login ganda terdeteksi';
+                    var member = document.createElement('div');
+                    member.textContent = 'Peserta: ' + alert.MemberId;
+                    var time = document.createElement('small');
+                    time.textContent = 'Waktu: ' + alert.RequestedAt;
+                    time.style.display = 'block';
+                    item.appendChild(title);
+                    item.appendChild(member);
+                    item.appendChild(time);
+                    container.appendChild(item);
+                    window.setTimeout(function () {
+                        if (item.parentNode) item.parentNode.removeChild(item);
+                    }, 12000);
+                }
+
+                function checkAlerts() {
+                    if (checking) return;
+                    checking = true;
+                    var token = document.querySelector('input[name="__RequestVerificationToken"]');
+                    var body = 'afterId=' + encodeURIComponent(latestId);
+                    if (token) body += '&__RequestVerificationToken=' + encodeURIComponent(token.value);
+                    var request = new XMLHttpRequest();
+                    request.open('POST', '@Url.Action("GetDoubleLoginAlerts", "Tutor")', true);
+                    request.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
+                    request.timeout = 10000;
+                    request.onload = function () {
+                        try {
+                            if (request.status < 200 || request.status >= 300) throw new Error('Request failed');
+                            var envelope = JSON.parse(request.responseText);
+                            var result = JSON.parse(envelope.message);
+                            (result.alerts || []).forEach(function (alert) {
+                                if (alert.Id > latestId) showToast(alert);
+                            });
+                            latestId = Math.max(latestId, result.latestId || latestId);
+                            try { window.sessionStorage.setItem(storageKey, String(latestId)); } catch (error) { }
+                        } catch (error) {
+                            // Retry on the next heartbeat.
+                        }
+                        checking = false;
+                    };
+                    request.onerror = request.ontimeout = function () { checking = false; };
+                    request.send(body);
+                }
+
+                window.setTimeout(function heartbeat() {
+                    checkAlerts();
+                    window.setTimeout(heartbeat, 5000);
+                }, 5000);
+            }());
+        </script>
+    }
+    @if (Session[Key.MEMBER] != null && isExamPage && Session["IN EXAM"] != null)
+    {
+        <script src="~/Scripts/Exam/double-login-warning.js"></script>
+        <script>window.startDoubleLoginWarning('@Session.SessionID');</script>
+    }
+    @if (Session[Key.MEMBER] != null && isExamPage && (Session["SEB_API_VERIFIED"] as bool?) != true)
+    {
+        <script>
+            (function () {
+                var seb = window.SafeExamBrowser;
+                var security = seb && seb.security;
+                var apiDetected = !!(seb && (typeof seb.version === "string" || (security && ("configKey" in security || "browserExamKey" in security || typeof security.updateKeys === "function"))));
+                if (!apiDetected) return;
+                var version = typeof seb.version === "string" ? seb.version : "";
+                var token = document.querySelector('input[name="__RequestVerificationToken"]');
+                var body = "apiDetected=true&version=" + encodeURIComponent(version) + "&__RequestVerificationToken=" + encodeURIComponent(token ? token.value : "");
+                fetch('@Url.Action("ConfirmSeb", "Exam")', { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" }, body: body, credentials: "same-origin" })
+                    .then(function (response) { return response.json(); })
+                    .then(function (result) {
+                        var status = document.getElementById("seb-detection-status");
+                        if (status) status.textContent = "SEB API terdeteksi" + (result.version ? " (" + result.version + ")" : "");
+                        if (window.location.pathname.toLowerCase().endsWith("/exam/sebrequired") && result.success) window.location.href = '@Url.Action("Intro", "Exam")';
+                    })
+                    .catch(function () { });
+            })();
+        </script>
+    }
     @RenderSection("scripts", required: false)
 </body>
 </html>

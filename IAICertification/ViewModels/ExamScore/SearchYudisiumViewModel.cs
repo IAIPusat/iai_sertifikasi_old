@@ -1,14 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-
-namespace IAICertification.ViewModels.ExamScore
+﻿namespace IAICertification.ViewModels.ExamScore
 {
-    public class SearchYudisiumViewModel
-    {
-        public int CertificationId { get; set; }
 
-        public int StatusId { get; set; }
-    }
+	public class SearchYudisiumViewModel
+	{
+		public int CertificationId { get; set; }
+
+		public int StatusId { get; set; }
+	}
 }

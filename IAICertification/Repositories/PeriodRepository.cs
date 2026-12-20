@@ -1,23 +1,22 @@
-﻿using IAICertification.Models;
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Web;
+using IAICertification.Models;
 
 namespace IAICertification.Repositories
 {
-    public class PeriodRepository : BaseRepository<Period>
-    {
-        private static PeriodRepository instance;
 
-        public static PeriodRepository GetInstance()
-        {
-            return instance ?? (instance = new PeriodRepository());
-        }
+	public class PeriodRepository : BaseRepository<Period>
+	{
+		private static PeriodRepository instance;
 
-        public List<Period> Get(List<int> ids)
-        {
-            return Get(x => ids.Contains(x.Id)).ToList();
-        }
-    }
+		public static PeriodRepository GetInstance()
+		{
+			return instance ?? (instance = new PeriodRepository());
+		}
+
+		public List<Period> Get(List<int> ids)
+		{
+			return Get((Period x) => ids.Contains(x.Id)).ToList();
+		}
+	}
 }

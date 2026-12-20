@@ -39,13 +39,13 @@
                                             <td>@item.ExamSchedule.Period.Certification.Name</td>
                                             <td>@item.ExamSchedule.Period.Name</td>
                                             <td>@item.ExamSchedule.Course.Name</td>
-                                            <td>@item.ExamSchedule.ExamDate.ToShortDateString()</td>
+                                            <td>@item.ExamSchedule.ExamDate.ToString("dd MMMM yyyy")</td>
                                             <td>@item.ExamSchedule.StartTime.ToTime()</td>
-                                            <td>@item.Deadline.ToShortDateString()</td>
+                                            <td>@item.Deadline.ToString("dd MMMM yyyy")</td>
                                             <td>@((float)item.NumberOfCorrectionDone) / @((float)item.NumberOfExaminee)</td>
                                             <td>@item.Status</td>
                                             <td>
-                                                @if (item.Status == "Selesai")
+                                                @if (item.Status == "Selesai" || item.Deadline < DateTime.Now.Date)
                                                 {
                                                     <button class="btn btn-primary btnSee" exam_schedule_id="@item.ExamSchedule.Id">Lihat</button>
                                                 }
@@ -70,10 +70,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Lihat Hasil Koreksi</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                <h4 class="modal-title">Lihat Hasil Koreksi</h4>
             </div>
             <div class="modal-body">
                 <div class="panel">
@@ -85,7 +82,7 @@
                                         <th>No</th>
                                         <th>No. Registrasi</th>
                                         <th>No. Anggota</th>
-                                        <th>Nama Anggota</th>
+                                        @*<th>Nama Anggota</th>*@
                                         <th>Komponen</th>
                                         <th>Nilai</th>
                                     </tr>

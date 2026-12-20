@@ -96,7 +96,7 @@ if (item.CaseMakerDetail.CaseMaking.CaseType.Name.ToLower() == "pilihan ganda")
                     <span class="input-group-addon" id="basic-addon1">
                         <input type="radio" class="form-check-input" name="CaseChoiceId" id="CaseChoiceId" @(item.CaseChoiceId == item.CaseChoices.ElementAt(i).Id ? "checked" : "") value="@item.CaseChoices.ElementAt(i).Id">
                     </span>
-                    <textarea name="CaseChoices[@i].Answer" class="form-control ckeditor" case-type="choice" validationName="Jawaban">@Html.Raw(HttpUtility.HtmlDecode(item.CaseChoices.ElementAt(i).Answer))</textarea>
+                    <textarea name="CaseChoices[@i].Answer@(item.Id)" class="form-control ckeditor" case-type="choice" validationName="Jawaban">@Html.Raw(HttpUtility.HtmlDecode(item.CaseChoices.ElementAt(i).Answer))</textarea>
                     @*<input type="text" name="CaseChoices[@i].Answer" class="form-control" case-type="choice" placeholder="" value="@item.CaseChoices.ElementAt(i).Answer" aria-describedby="basic-addon1" validationName="Jawaban">*@
                     <div class="col-lg-12@(item.CaseChoices.ElementAt(i).AnswerImage != null && item.CaseChoices.ElementAt(i).AnswerImage != "" ? "" : " hidden")">
                         <img id="fotoJawaban" src="@(item.CaseChoices.ElementAt(i).AnswerImage != null && item.CaseChoices.ElementAt(i).AnswerImage != "" ? "/Files/" + item.CaseChoices.ElementAt(i).AnswerImage : "#")" style="max-width: 100%; max-height: 200px" alt="Alternate Text" />
@@ -111,7 +111,7 @@ if (item.CaseMakerDetail.CaseMaking.CaseType.Name.ToLower() == "pilihan ganda")
                         </div>
                     </div>
                 </div>
-                <span class="red-text" type="error-msg" for="CaseChoices[@i].Answer"></span>
+                <span class="red-text" type="error-msg" for="CaseChoices[@i].Answer@(item.Id)"></span>
             </div>
 
     if (i < item.CaseChoices.Count - 1)

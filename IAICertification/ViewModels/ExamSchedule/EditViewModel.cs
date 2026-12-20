@@ -1,18 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System.Collections.Generic;
+using IAICertification.Models;
 
 namespace IAICertification.ViewModels.ExamSchedule
 {
-    public class EditViewModel : CreateViewModel
-    {
-        public int Certification { get; set; }
 
-        public int Period { get; set; }
+	public class EditViewModel : CreateViewModel
+	{
+		public int Certification { get; set; }
 
-        public int Course { get; set; }
+		public int Period { get; set; }
 
-        public List<Models.ExamSchedule> ExamSchedules { get; set; }
-    }
+		public int Course { get; set; }
+
+		public List<IAICertification.Models.ExamSchedule> ExamSchedules { get; set; }
+	}
 }

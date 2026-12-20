@@ -106,19 +106,30 @@
                             <tbody>
                                 @foreach (var item in Model.ExamSchedules)
                 {
+                    var caseSettings = item.Course.CaseSettings.OrderBy(x => x.Id).LastOrDefault();
+                    var isMultipleChoiceOnly = caseSettings != null && caseSettings.CaseSettingDetails.All(x => x.CaseType.Name.ToLower() == "pilihan ganda");
+                    var markingStatus = isMultipleChoiceOnly ? "Soal Pilihan Ganda" : Model.GetMarkingStatus(item.Id);
+                    var memberCorrectorCount = Model.GetMemberCorrector(item.Id, item.CourseId);
                     <tr>
                         <td>@item.Course.Certification.Name</td>
                         <td>@item.Course.Name</td>
-                        <td>@item.ExamDate.ToShortDateString()</td>
+                        <td>@item.ExamDate.ToString("dd MMMM yyyy")</td>
                         <td>@item.StartTime.ToTime() - @item.EndTime.ToTime()</td>
                         <td>@item.ExamScheduleLocations.Sum(x => x.ExamScheduleRegistrationDetails.Count())</td>
                         <td>@item.ExamScheduleLocations.Sum(x => x.ExamScheduleRegistrationDetails.Where(y => y.ExamLogs != null && y.ExamLogs.Count() > 0).Count())</td>
                         <td>@item.Users.Count()</td>
-                        <td>@Model.GetMemberCorrector(item.Id, item.CourseId)</td>
-                        <td>-</td>
-                        <td>
-                            <a href="@Url.Action("TrackingDetail", "Marking")?id=@item.Id" class="btn-report btn btn-primary">Lihat</a>
-                        </td>
+						<td>@memberCorrectorCount</td>
+						<td><span>@markingStatus</span></td>
+						<td>
+							@if (markingStatus != "Belum Generate Korektor" && !isMultipleChoiceOnly)
+							{
+								<a href="@Url.Action("TrackingDetail", "Marking")?id=@item.Id" class="btn-report btn btn-primary">Lihat</a>
+							}
+							else if (!isMultipleChoiceOnly)
+							{
+								<span>Belum Generate Korektor</span>
+							}
+						</td>
                     </tr>
 }
                             </tbody>

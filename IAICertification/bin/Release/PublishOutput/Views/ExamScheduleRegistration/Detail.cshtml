@@ -51,7 +51,7 @@
         {
                 <tr>
                     <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.Course.Name</td>
-                    <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.ExamDate.ToShortDateString()</td>
+                    <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.ExamDate.ToString("dd MMMM yyyy")</td>
                     <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.StartTime.ToTime() - @Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.EndTime.ToTime()</td>
                     <td>
                         @Model.GetStatus(Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.CourseId, Model.Member.Id, Model.Registration.Id)

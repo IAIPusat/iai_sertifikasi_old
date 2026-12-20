@@ -23,19 +23,11 @@ foreach (var caseIn in Model.Cases)
                     @Html.Hidden("answers[" + @i + "].Key", caseIn.Id)
                     @(i + 1). @Html.Raw(Server.HtmlDecode(caseIn.Question))
                 </div>
-                @if (caseIn.Image != null && caseIn.Image != "")
-        {
-            <img src="@("/Files/" + caseIn.Image)" style="max-height: 200px; margin-bottom: 20px" alt="Alternate Text" />
-}
             </div>
 
             @if (caseIn.CaseChoices.Count == 0)
     {
         <textarea name="answers[@i].Value" id="editor-@caseIn.Id" identifier="@caseIn.Id" class="ck-editor editor-answer form-control" rows="10" cols="80">@(Model.Answers != null ? Model.Answers.Where(x => x.Key == caseIn.Id).FirstOrDefault().Value : "")</textarea>
-if (caseIn.AnswerImage != null && caseIn.AnswerImage != "")
-{
-        <img src="@("/Files/" + caseIn.AnswerImage)" style="padding: 5px; max-height: 200px" />
-}
 }
 else
 {
@@ -47,11 +39,8 @@ foreach (var choice in caseIn.CaseChoices)
             <span class="input-group-addon" id="basic-addon1">
                 <input type="radio" class="form-check-input" name="answers[@i].Value" id="answers-@caseIn.Id" value="@choice.Id" @(Model.Answers != null && choice.Id.ToString() == Model.Answers.Where(x => x.Key == caseIn.Id).FirstOrDefault().Value ? "checked" : "")>
             </span>
-            <input type="text" class="form-control" placeholder="" aria-describedby="basic-addon1" value="@Html.Raw(Server.HtmlDecode(choice.Answer))" disabled>
-            @if (choice.AnswerImage != null && choice.AnswerImage != "")
-    {
-        <img src="@("/Files/" + choice.AnswerImage)" style="padding: 5px; max-height: 200px" />
-}
+			<div contenteditable="false" class="" style="padding: 10px; word-break: break-word; border: 1px solid lightgray; border-radius: 5px; min-height: 50px;">@Html.Raw(Server.HtmlDecode(choice.Answer))</div>
+            
         </div>
         <br />
 j++;
@@ -62,7 +51,8 @@ j++;
     {
         <div class="form-check" style="margin-top: 10px;">
             <div class="form-check-label">
-                Jawaban Benar: @(caseIn.CaseMakerDetail.CaseMaking.CaseType.Name.ToLower() == "pilihan ganda" ? caseIn.CaseChoice.Answer : caseIn.Answer)
+                Jawaban Benar: 
+				<div contenteditable="false" class="" style="padding: 10px; word-break: break-word; border: 1px solid lightgray; border-radius: 5px; min-height: 50px;">@(caseIn.CaseMakerDetail.CaseMaking.CaseType.Name.ToLower() == "pilihan ganda" ? Html.Raw(Server.HtmlDecode(caseIn.CaseChoice.Answer)) : Html.Raw(Server.HtmlDecode(caseIn.Answer)))</div>
             </div>
         </div>
 }

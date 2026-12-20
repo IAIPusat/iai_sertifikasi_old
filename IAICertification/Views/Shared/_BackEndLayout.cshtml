@@ -260,6 +260,14 @@
                                     <span class="sidebarHitamTexts"> Hasil Ujian <i class="fa fa-caret-down"></i></span>
                                 </a>
                                 <ul id="collapse-3" class="collapse collapseable">
+                                    @if (user.UserMenuAccesses.Where(x => x.MenuId == 1075).Count() > 0)
+                                    {
+                                        <li class="link">
+                                            <a href="@Url.Action("Index", "ExamResult")">
+                                                <span class="sidebarHitamTexts"> Transfer Nilai dan Kelulusan </span>
+                                            </a>
+                                        </li>
+                                    }
                                     @if (user.UserMenuAccesses.Where(x => x.MenuId == 1063).Count() > 0)
                                     {
                                         <li class="link">
@@ -374,8 +382,8 @@
     @Scripts.Render("~/bundles/growljs")
     @Scripts.Render("~/BackEnd/bundles/afterscript")
     @Scripts.Render("~/bundles/afterscriptDataTable")
-    @RenderSection("scripts", required: false)
     <script src="~/Scripts/backend-script.js"></script>
     <script src="~/Scripts/iai-lib.js"></script>
+    @RenderSection("scripts", required: false)
 </body>
 </html>

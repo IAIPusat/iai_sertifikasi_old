@@ -137,7 +137,8 @@
 
         var formData = new FormData(this);
 
-        formData.append('Case.Id', $('#CaseDetail').val());
+        //formData.append('Case.Id', $('#CaseDetail').val());
+        formData.set('Case.CaseChoiceId', $('input[name="Case.CaseChoiceId"]:checked').val());
         formData.delete('Case');
         formData.set('Case.Question', $('<div />').text(CKEDITOR.instances['Case'].getData()).html());
         formData.set('Case.Image', $('img#foto').attr('url') || '');
@@ -173,7 +174,7 @@
         formData.set('id', $(this).attr('data'));
 
         submit({}, {
-            url: '/Case/GetCase',
+            url: '/Case/GetCaseTutor',
             data: formData,
             type: 'post',
             success: function (response) {
@@ -321,7 +322,7 @@
                 data.append("url", file.files[0]);
                 data.set('__RequestVerificationToken', document.getElementsByName('__RequestVerificationToken')[0].value);
                 $.ajax({
-                    url: '/Image/Save',
+                    url: '/Image/SaveTutor',
                     data: data,
                     type: 'POST',
                     processData: false,
@@ -497,7 +498,7 @@
             formData.set("id", $('select[name="Case.Id"]').val());
 
             submit({}, {
-                url: '/Case/DeleteImage',
+                url: '/Case/DeleteImageTutor',
                 type: 'post',
                 data: formData
             });
@@ -547,6 +548,7 @@
                 modal.find('select[name="Case.SyllabusSubMaterialId"]').attr('selectedValue', obj.Case.SubMateri);
                 modal.find('img#foto').attr('src', obj.Case.Image == null ? "" : "/Files/" + obj.Case.Image);
                 modal.find('input[type="hidden"][name="CaseType"]').val(obj.Case.CaseType);
+				modal.find('textarea[name="Notes"]').val(obj.Case.Notes == null ? "" : obj.Case.Notes);
 
                 if (obj.Case.Image != null) {
                     modal.find('img#foto').parent().removeClass('hidden');

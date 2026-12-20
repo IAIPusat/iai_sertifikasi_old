@@ -22,7 +22,7 @@
         formData.set('id', $(this).val());
 
         refreshDropDown({
-            url: '/Certification/GetCourses',
+            url: '/Certification/GetCoursesAdmin',
             data: formData
         }, $(this).parents('form').find('select[name="Syllabus.CourseId"]')[0], 'Pilih Subjek Ujian');
     });
@@ -56,7 +56,6 @@
         e.preventDefault();
 
         var errors = validate(this, {
-            'Syllabus.Name': 'required',
             'CertificationId': 'selected',
             'Syllabus.CourseId': 'selected',
             'Syllabus.UnderstandingLevelId': 'selected',

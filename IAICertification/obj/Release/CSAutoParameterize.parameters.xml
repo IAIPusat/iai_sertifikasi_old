@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<parameters>
+  <parameter name="IAISertifikasiEntities-Web.config Connection String" description="IAISertifikasiEntities Connection String used in web.config by the application to access the database." defaultValue="metadata=res://*/Models.Model1.csdl|res://*/Models.Model1.ssdl|res://*/Models.Model1.msl;provider=System.Data.SqlClient;provider connection string=&quot;data source=122.102.41.53;initial catalog=SertifikasiNew;persist security info=True;user id=iai_prod;password=t9mela6hR37u;MultipleActiveResultSets=True;App=EntityFramework&quot;" tags="SqlConnectionString">
+    <parameterEntry kind="XmlFile" scope="C:\\Project\\binus\\IAI-Sertifikasi\\IAICertification\\obj\\Release\\Package\\PackageTmp\\Web\.config$" match="/configuration/connectionStrings/add[@name='IAISertifikasiEntities']/@connectionString" />
+  </parameter>
+</parameters>

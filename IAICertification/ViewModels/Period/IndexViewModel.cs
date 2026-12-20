@@ -1,16 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System.Collections.Generic;
+using IAICertification.Models;
 
 namespace IAICertification.ViewModels.Period
 {
-    public class IndexViewModel
-    {
-        public List<Models.Period> Periods { get; set; }
 
-        public List<Models.Certification> Certifications { get; set; }
+	public class IndexViewModel
+	{
+		public List<IAICertification.Models.Period> Periods { get; set; }
 
-        public Dictionary<int, bool> Ids { get; set; }
-    }
+		public List<IAICertification.Models.Certification> Certifications { get; set; }
+
+		public Dictionary<int, bool> Ids { get; set; }
+	}
 }

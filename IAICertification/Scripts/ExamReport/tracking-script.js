@@ -10,7 +10,7 @@
         formData.set('id', $(this).val());
 
         refreshDropDown({
-            url: '/Certification/GetCourses',
+            url: '/Certification/GetCoursesAdmin',
             data: formData,
             type: 'post'
         }, $('#CourseId')[0], 'Semua');
@@ -51,7 +51,7 @@
                 formData.set("title", filename);
 
                 submit({}, {
-                    url: '/File/ExportToExcel',
+                    url: '/File/ExportToExcelAdmin',
                     data: formData,
                     type: 'post',
                     success: function (response) {

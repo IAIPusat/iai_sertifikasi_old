@@ -85,7 +85,7 @@
                                                         @Html.CheckBox("select")
                                                     </td>
                                                     <td>@Model.GetExamMemberId(j.ExamScheduleRegistration.MemberId, j.ExamScheduleLocation.ExamSchedule.Course.CertificationId, j.ExamScheduleRegistration)</td>
-                                                    <td>@Model.GetMember(j.ExamScheduleRegistration.MemberId).Name</td>
+                                                    <td>@(Model.Members.Where(x => (x.EmailIAI == null ? "" : x.EmailIAI.ToLower()) == j.ExamScheduleRegistration.MemberId.ToLower()).FirstOrDefault()?.Name ?? "")</td>
                                                     <td>@j.ExamScheduleRegistration.MemberId</td>
                                                     <td>@(j.TimeExtensions.Count > 0 ? j.TimeExtensions.FirstOrDefault().ExtendTime : 0) Menit</td>
                                                     <td>
@@ -109,7 +109,7 @@
             </div>
             <hr />
             <div>
-                @using (Html.BeginForm("Detail", "ExamSchedule", FormMethod.Post, new { @class = "form-horizontal col-lg-6 col-lg-offset-3" }))
+                @using (Html.BeginForm("DetailAdmin", "ExamSchedule", FormMethod.Post, new { @class = "form-horizontal col-lg-6 col-lg-offset-3" }))
     {
             @Html.AntiForgeryToken();
             <div class="form-group">

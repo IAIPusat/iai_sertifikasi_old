@@ -47,10 +47,28 @@
         <div class="panel-body">
             <div class="row">
                 @using (Html.BeginForm("", "", FormMethod.Post, new { id = "form" }))
-    {
+                {
             @Html.AntiForgeryToken();
-            <div class="col-xs-12">
-                <table class="table">
+            <div class="col-sm-4">
+                <label for="filter-certification">Sertifikasi</label>
+                <select id="filter-certification" class="form-control">
+                    <option value="">Semua sertifikasi</option>
+                    @foreach (var certification in Model.Certifications)
+                    {
+                        <option value="@certification.Id">@certification.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-4">
+                <label for="filter-exam-date">Tanggal ujian</label>
+                <input id="filter-exam-date" type="date" class="form-control" />
+            </div>
+            <div class="col-sm-4" style="padding-top:25px">
+                <button type="button" id="btnFilter" class="btn btn-danger">Terapkan</button>
+                <button type="button" id="btnResetFilter" class="btn btn-default">Reset</button>
+            </div>
+            <div class="col-xs-12" style="margin-top:20px">
+                <table id="exam-schedule-table" class="table server-side-table">
                     <thead>
                         <tr>
                             <th>@Html.CheckBox("select-all")</th>
@@ -62,31 +80,7 @@
                             <th>Action</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        @{int i = 0;}
-                        @foreach (var item in Model.ExamSchedules)
-            {
-                <tr>
-                    <td>
-                        @Html.Hidden("Ids[" + @i + "].Key", item.Id)
-                        @Html.CheckBox("Ids[" + @i + "].Value")
-                    </td>
-                    <td>@item.Course.Certification.Name</td>
-                    <td>@item.Period.Name</td>
-                    <td>@item.Course.Name</td>
-                    <td>@item.ExamDate.ToString("dd MMMM yyyy")</td>
-                    <td>@item.StartTime.ToTime() - @item.EndTime.ToTime()</td>
-                    <td>
-                        @if (item.ExamDate.Date.Add(item.StartTime) > DateTime.Now && Model.IsNeedSynchronize(item.Id))
-            {
-                <button type="button" name="btn-synchronize" data-id="@item.Id" class="btn btn-primary"> Sinkronisasi </button>
-}
-                        <a href="@Url.Action("Detail", "ExamSchedule")?id=@item.Id" class="btn btn-warning" style="color: white">Lihat Peserta</a>
-                    </td>
-                </tr>
-    i++;
-}
-                    </tbody>
+                    <tbody></tbody>
                 </table>
             </div>
 }
@@ -96,6 +90,5 @@
 </div>
 
 @section scripts {
-    <script src="~/Scripts/General/index-script.js"></script>
-    <script src="~/Scripts/ExamSchedule/index-script.js"></script>
+    <script src="~/Scripts/ExamSchedule/server-side-index-script.js"></script>
 }

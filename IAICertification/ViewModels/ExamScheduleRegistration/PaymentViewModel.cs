@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System.Collections.Generic;
 
 namespace IAICertification.ViewModels.ExamScheduleRegistration
 {
-    public class PaymentViewModel
-    {
-        public Dictionary<string, string> Data { get; set; }
-    }
+
+	public class PaymentViewModel
+	{
+		public Dictionary<string, string> Data { get; set; }
+	}
 }

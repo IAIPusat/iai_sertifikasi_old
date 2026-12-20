@@ -34,3 +34,19 @@
 div.datepicker {
     z-index: 10000;
 }
+
+a.custom-page {
+    padding-top: 9px;
+    border: 1px solid gray;
+    border-radius: 100%;
+    width: 40px;
+    height: 40px;
+    display: inline-block;
+    text-align: center;
+    color: gray;
+}
+
+a.custom-page-active {
+    background-color: #e54a4e;
+    color: white;
+}

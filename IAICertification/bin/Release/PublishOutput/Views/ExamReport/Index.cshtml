@@ -16,9 +16,33 @@
                 <div class="form-horizontal">
                     <hr class="navbar-inverse" />
 
+                    <div class="row" style="margin-bottom: 15px;">
+                        <div class="col-md-3 col-sm-6 form-group">
+                            <label for="filter-certification" class="control-label">Sertifikasi</label>
+                            @Html.DropDownList("CertificationId", new SelectList(Model.Certifications, "Id", "Name"), "Semua sertifikasi", new { @class = "form-control", id = "filter-certification" })
+                        </div>
+                        <div class="col-md-3 col-sm-6 form-group">
+                            <label for="filter-location" class="control-label">Lokasi</label>
+                            @Html.DropDownList("LocationId", new SelectList(Model.Locations, "Id", "Name"), "Semua lokasi", new { @class = "form-control", id = "filter-location" })
+                        </div>
+                        <div class="col-md-3 col-sm-6 form-group">
+                            <label for="filter-course" class="control-label">Subjek ujian</label>
+                            @Html.DropDownList("CourseId", new SelectList(Model.Courses, "Id", "Name"), "Semua subjek", new { @class = "form-control", id = "filter-course" })
+                        </div>
+                        <div class="col-md-3 col-sm-6 form-group">
+                            <label for="filter-exam-date" class="control-label">Tanggal ujian</label>
+                            <input id="filter-exam-date" type="date" class="form-control" />
+                        </div>
+                        <div class="col-xs-12">
+                            <button type="button" id="apply-exam-report-filters" class="btn btn-primary">Cari</button>
+                            <button type="button" id="reset-exam-report-filters" class="btn btn-default">Reset</button>
+                        </div>
+                    </div>
+
                     <div class="row u-next-toggle">
                         <div class="col-lg-12">
-                            <table class="table table-bordered u-ble-center">
+                            @Html.AntiForgeryToken()
+                            <table id="tutor-exam-report-table" data-ajax-url="@Url.Action("Data", "ExamReport")" class="table table-bordered u-ble-center server-side-table">
                                 <thead>
                                     <tr>
                                         <th>Sertifikasi</th>
@@ -39,7 +63,7 @@
                                     <tr>
                                         <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.Course.Certification.Name</td>
                                         <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.Course.Name</td>
-                                        <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).GetStartDateTime().ToShortDateString()</td>
+                                        <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).GetStartDateTime().ToString("dd MMMM yyyy")</td>
                                         <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).GetStartDateTime().TimeOfDay.ToTime() - @item.ExamScheduleLocation.GetEndDateTime().TimeOfDay.ToTime()</td>
                                         <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).Location.Name</td>
                                         <td>

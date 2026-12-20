@@ -1,6 +1,6 @@
 ﻿$(document).ready(function () {
-    $('.date').datepicker({
-        format: 'mm/dd/yyyy'
+    $('.date input').datepicker({
+        format: 'dd MM yyyy'
     });
 
     function submitForm(form, type) {
@@ -45,7 +45,7 @@
 
     }
 
-    $('.btnScore').on('click', function (e) {
+    $('body').on('click', '.btnScore', function (e) {
         var td = $(this).parents('tr').children();
         var modal = $('#scoreModal');
 

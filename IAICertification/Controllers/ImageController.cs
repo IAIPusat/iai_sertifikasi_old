@@ -1,99 +1,151 @@
-﻿using IAICertification.ActionFilters;
+﻿using System;
+using System.IO;
+using System.Web.Mvc;
+using IAICertification.ActionFilters;
 using IAICertification.Constants;
 using IAICertification.Models;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
 
 namespace IAICertification.Controllers
 {
-    public class ImageController : BaseController
-    {
-        [AuthorizeUser(Type = "Admin|Member|Tutor|Reviewer")]
-        public User CurrUser()
-        {
-            return (User)Session[Key.ADMIN] ?? (User)Session[Key.USER];
-        }
+	public class ImageController : BaseController
+	{
+		[AuthorizeUser(Type = "Admin")]
+		public User CurrUserAdmin()
+		{
+			return (User)base.Session[Key.ADMIN];
+		}
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [AuthorizeUser(Type = "Admin|Member|Tutor|Reviewer")]
-        public ActionResult Save(FormCollection data)
-        {
-            string filePath = "";
+		[AuthorizeUser(Type = "Member")]
+		public User CurrUserMember()
+		{
+			return (Member)base.Session[Key.MEMBER];
+		}
 
-            if (Request.Files["url"].FileName != "")
-            {
-                if (Request.Files["url"].ContentLength >= 4194304)
-                {
-                    return ResponseJson("error", "Ukuran file melebihi 4 MB");
-                }
+		[AuthorizeUser(Type = "Tutor")]
+		public User CurrUserTutor()
+		{
+			return (User)base.Session[Key.TUTOR];
+		}
 
-                string ext = (CurrUser().Id == 0 ? CurrUser().EmailIAI : CurrUser().Id.ToString()) + "\\" + DateTime.Now.Year + "\\";
-                string path = AppDomain.CurrentDomain.BaseDirectory + "..\\Files\\" + ext;
-                if (!Directory.Exists(path))
-                {
-                    Directory.CreateDirectory(path);
-                }
-                string filename = Guid.NewGuid().ToString() + Path.GetExtension(Request.Files["url"].FileName);
-                filePath = Path.Combine(path, filename);
-                Request.Files["url"].SaveAs(filePath);
+		[AuthorizeUser(Type = "Reviewer")]
+		public User CurrUserReviewer()
+		{
+			return (User)base.Session[Key.REVIEWER];
+		}
 
-                Session["TEMP_PHOTO"] = ext.Replace("\\", "/") + filename;
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Admin")]
+		public ActionResult SaveAdmin(FormCollection data)
+		{
+			return SaveAdminMemberTutorReviewer(data, "Admin");
+		}
 
-                return ResponseJson("success", ext.Replace("\\", "/") + filename);
-            }
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Member")]
+		public ActionResult SaveMember(FormCollection data)
+		{
+			return SaveAdminMemberTutorReviewer(data, "Member");
+		}
 
-            return ResponseJson("error", "");
-        }
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Tutor")]
+		public ActionResult SaveTutor(FormCollection data)
+		{
+			return SaveAdminMemberTutorReviewer(data, "Tutor");
+		}
 
-        [HttpPost]
-        [AuthorizeUser(Type = "Admin|Member|Tutor|Reviewer")]
-        public string CKEditorUpload(FormCollection data)
-        {
-            string filePath = "";
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Reviewer")]
+		public ActionResult SaveReviewer(FormCollection data)
+		{
+			return SaveAdminMemberTutorReviewer(data, "Reviewer");
+		}
 
-            if (Request.Files["upload"].FileName != "")
-            {
-                if (Request.Files["upload"].ContentLength >= 4194304)
-                {
-                    return JsonSerialize(new
-                    {
-                        fileName = "",
-                        uploaded = "",
-                        url = ""
-                    });
-                }
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Admin|Member|Tutor|Reviewer")]
+		public ActionResult SaveAdminMemberTutorReviewer(FormCollection data, string type)
+		{
+			string filePath = "";
+			if (base.Request.Files["url"].FileName != "")
+			{
+				if (base.Request.Files["url"].ContentLength >= 4194304)
+				{
+					return ResponseJson("error", "Ukuran file melebihi 4 MB");
+				}
+				string ext = "";
+				switch (type)
+				{
+					case "Admin":
+						ext = CurrUserAdmin().Id.ToString();
+						break;
+					case "Member":
+						ext = CurrUserAdmin().EmailIAI;
+						break;
+					case "Tutor":
+						ext = CurrUserTutor().Id.ToString();
+						break;
+					case "Reviewer":
+						ext = CurrUserReviewer().Id.ToString();
+						break;
+				}
+				ext = ext + "\\" + DateTime.Now.Year + "\\";
+				string path = AppDomain.CurrentDomain.BaseDirectory + "..\\Files\\" + ext;
+				if (!Directory.Exists(path))
+				{
+					Directory.CreateDirectory(path);
+				}
+				string filename = Guid.NewGuid().ToString() + Path.GetExtension(base.Request.Files["url"].FileName);
+				filePath = Path.Combine(path, filename);
+				base.Request.Files["url"].SaveAs(filePath);
+				base.Session["TEMP_PHOTO"] = ext.Replace("\\", "/") + filename;
+				return ResponseJson("success", ext.Replace("\\", "/") + filename);
+			}
+			return ResponseJson("error", "");
+		}
 
-                string path = AppDomain.CurrentDomain.BaseDirectory + "..\\Files\\";
-                if (!Directory.Exists(path))
-                {
-                    Directory.CreateDirectory(path);
-                }
-                string filename = Guid.NewGuid().ToString() + Path.GetExtension(Request.Files["upload"].FileName);
-                filePath = Path.Combine(path, filename);
-                Request.Files["upload"].SaveAs(filePath);
-
-                // UPDATE DULU
-                var obj = new
-                {
-                    fileName = filename,
-                    uploaded = 1,
-                    url =  Request.Url.ToString().Replace("/Image/CKEditorUpload", "") + "/Files/" + filename
-                };
-
-               return JsonSerialize(obj);
-            }
-
-            return JsonSerialize(new
-            {
-                fileName = "",
-                uploaded = "",
-                url = ""
-            });
-        }
-    }
+		[HttpPost]
+		[AuthorizeUser(Type = "Admin|Member|Tutor|Reviewer")]
+		public string CKEditorUpload(FormCollection data)
+		{
+			string filePath = "";
+			if (base.Request.Files["upload"].FileName != "")
+			{
+				if (base.Request.Files["upload"].ContentLength >= 4194304)
+				{
+					return JsonSerialize(new
+					{
+						fileName = "",
+						uploaded = "",
+						url = ""
+					});
+				}
+				string path = AppDomain.CurrentDomain.BaseDirectory + "..\\Files\\";
+				if (!Directory.Exists(path))
+				{
+					Directory.CreateDirectory(path);
+				}
+				string filename = Guid.NewGuid().ToString() + Path.GetExtension(base.Request.Files["upload"].FileName);
+				filePath = Path.Combine(path, filename);
+				base.Request.Files["upload"].SaveAs(filePath);
+				var obj = new
+				{
+					fileName = filename,
+					uploaded = 1,
+					url = base.Request.Url.ToString().Replace("/Image/CKEditorUpload", "") + "/Files/" + filename
+				};
+				return JsonSerialize(obj);
+			}
+			return JsonSerialize(new
+			{
+				fileName = "",
+				uploaded = "",
+				url = ""
+			});
+		}
+	}
 }

@@ -1,20 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-
-namespace IAICertification.Models
+﻿namespace IAICertification.Models
 {
-    public class Admin : User
-    {
-        public Admin()
-        {
-            Status = "";
-            Application = new Application();
-        }
 
-        public string Status { get; set; }
+	public class Admin : User
+	{
+		public string Status { get; set; }
 
-        public Application Application { get; set; }
-    }
+		public Application Application { get; set; }
+
+		public Admin()
+		{
+			Status = "";
+			Application = new Application();
+		}
+	}
 }

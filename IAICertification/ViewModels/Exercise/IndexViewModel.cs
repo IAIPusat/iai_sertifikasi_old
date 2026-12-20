@@ -1,14 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System.Collections.Generic;
+using IAICertification.Models;
 
 namespace IAICertification.ViewModels.Exercise
 {
-    public class IndexViewModel
-    {
-        public List<Models.Certification> Certifications { get; set; }
 
-        public List<Models.CaseType> CaseTypes { get; set; }
-    }
+	public class IndexViewModel
+	{
+		public List<IAICertification.Models.Certification> Certifications { get; set; }
+
+		public List<CaseType> CaseTypes { get; set; }
+	}
 }

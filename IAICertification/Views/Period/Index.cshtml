@@ -70,8 +70,8 @@
                         @Html.CheckBox("Ids[" + @i + "].Value")
                     </td>
                     <td>@item.Name</td>
-                    <td>@item.StartDate.ToShortDateString()</td>
-                    <td>@item.EndDate.ToShortDateString()</td>
+                    <td>@item.StartDate.ToString("dd MMMM yyyy")</td>
+                    <td>@item.EndDate.ToString("dd MMMM yyyy")</td>
                     <td>@item.Certification.Name</td>
                     <td>@item.Description</td>
                 </tr>

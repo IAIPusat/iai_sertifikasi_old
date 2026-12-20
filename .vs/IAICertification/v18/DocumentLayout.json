@@ -1,0 +1,154 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Project\\binus\\IAI-Sertifikasi\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9FB32599-29CA-4A41-9B29-2523ED09CA77}|IAICertification\\IAICertification.csproj|C:\\Project\\binus\\IAI-Sertifikasi\\iaicertification\\controllers\\casemakingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FB32599-29CA-4A41-9B29-2523ED09CA77}|IAICertification\\IAICertification.csproj|solutionrelative:iaicertification\\controllers\\casemakingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FB32599-29CA-4A41-9B29-2523ED09CA77}|IAICertification\\IAICertification.csproj|C:\\Project\\binus\\IAI-Sertifikasi\\iaicertification\\controllers\\tutorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FB32599-29CA-4A41-9B29-2523ED09CA77}|IAICertification\\IAICertification.csproj|solutionrelative:iaicertification\\controllers\\tutorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FB32599-29CA-4A41-9B29-2523ED09CA77}|IAICertification\\IAICertification.csproj|C:\\Project\\binus\\IAI-Sertifikasi\\iaicertification\\controllers\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FB32599-29CA-4A41-9B29-2523ED09CA77}|IAICertification\\IAICertification.csproj|solutionrelative:iaicertification\\controllers\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FB32599-29CA-4A41-9B29-2523ED09CA77}|IAICertification\\IAICertification.csproj|C:\\Project\\binus\\IAI-Sertifikasi\\iaicertification\\controllers\\examcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FB32599-29CA-4A41-9B29-2523ED09CA77}|IAICertification\\IAICertification.csproj|solutionrelative:iaicertification\\controllers\\examcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FB32599-29CA-4A41-9B29-2523ED09CA77}|IAICertification\\IAICertification.csproj|C:\\Project\\binus\\IAI-Sertifikasi\\iaicertification\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{9FB32599-29CA-4A41-9B29-2523ED09CA77}|IAICertification\\IAICertification.csproj|solutionrelative:iaicertification\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FB32599-29CA-4A41-9B29-2523ED09CA77}|IAICertification\\IAICertification.csproj|C:\\Project\\binus\\IAI-Sertifikasi\\iaicertification\\packages.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{9FB32599-29CA-4A41-9B29-2523ED09CA77}|IAICertification\\IAICertification.csproj|solutionrelative:iaicertification\\packages.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FB32599-29CA-4A41-9B29-2523ED09CA77}|IAICertification\\IAICertification.csproj|C:\\Project\\binus\\IAI-Sertifikasi\\iaicertification\\controllers\\examscheduleregistrationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FB32599-29CA-4A41-9B29-2523ED09CA77}|IAICertification\\IAICertification.csproj|solutionrelative:iaicertification\\controllers\\examscheduleregistrationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FB32599-29CA-4A41-9B29-2523ED09CA77}|IAICertification\\IAICertification.csproj|C:\\Project\\binus\\IAI-Sertifikasi\\iaicertification\\viewmodels\\marking\\trackingviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FB32599-29CA-4A41-9B29-2523ED09CA77}|IAICertification\\IAICertification.csproj|solutionrelative:iaicertification\\viewmodels\\marking\\trackingviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CaseMakingController.cs",
+              "DocumentMoniker": "C:\\Project\\binus\\IAI-Sertifikasi\\IAICertification\\Controllers\\CaseMakingController.cs",
+              "RelativeDocumentMoniker": "IAICertification\\Controllers\\CaseMakingController.cs",
+              "ToolTip": "C:\\Project\\binus\\IAI-Sertifikasi\\IAICertification\\Controllers\\CaseMakingController.cs",
+              "RelativeToolTip": "IAICertification\\Controllers\\CaseMakingController.cs",
+              "ViewState": "AgIAANsBAAAAAAAAAAAAwBIBAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T03:03:32.463Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "TutorController.cs",
+              "DocumentMoniker": "C:\\Project\\binus\\IAI-Sertifikasi\\IAICertification\\Controllers\\TutorController.cs",
+              "RelativeDocumentMoniker": "IAICertification\\Controllers\\TutorController.cs",
+              "ToolTip": "C:\\Project\\binus\\IAI-Sertifikasi\\IAICertification\\Controllers\\TutorController.cs",
+              "RelativeToolTip": "IAICertification\\Controllers\\TutorController.cs",
+              "ViewState": "AgIAADkAAAAAAAAAAAAjwFUAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T08:59:43.811Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "BaseController.cs",
+              "DocumentMoniker": "C:\\Project\\binus\\IAI-Sertifikasi\\IAICertification\\Controllers\\BaseController.cs",
+              "RelativeDocumentMoniker": "IAICertification\\Controllers\\BaseController.cs",
+              "ToolTip": "C:\\Project\\binus\\IAI-Sertifikasi\\IAICertification\\Controllers\\BaseController.cs",
+              "RelativeToolTip": "IAICertification\\Controllers\\BaseController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T08:59:42.837Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ExamController.cs",
+              "DocumentMoniker": "C:\\Project\\binus\\IAI-Sertifikasi\\IAICertification\\Controllers\\ExamController.cs",
+              "RelativeDocumentMoniker": "IAICertification\\Controllers\\ExamController.cs",
+              "ToolTip": "C:\\Project\\binus\\IAI-Sertifikasi\\IAICertification\\Controllers\\ExamController.cs",
+              "RelativeToolTip": "IAICertification\\Controllers\\ExamController.cs",
+              "ViewState": "AgIAAGIBAAAAAAAAAAAjwG8BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T07:43:16.592Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Web.config",
+              "DocumentMoniker": "C:\\Project\\binus\\IAI-Sertifikasi\\IAICertification\\Web.config",
+              "RelativeDocumentMoniker": "IAICertification\\Web.config",
+              "ToolTip": "C:\\Project\\binus\\IAI-Sertifikasi\\IAICertification\\Web.config",
+              "RelativeToolTip": "IAICertification\\Web.config",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAABAAAABRAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-12-09T05:10:42.543Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "packages.config",
+              "DocumentMoniker": "C:\\Project\\binus\\IAI-Sertifikasi\\IAICertification\\packages.config",
+              "RelativeDocumentMoniker": "IAICertification\\packages.config",
+              "ToolTip": "C:\\Project\\binus\\IAI-Sertifikasi\\IAICertification\\packages.config",
+              "RelativeToolTip": "IAICertification\\packages.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-12-09T05:10:43.27Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ExamScheduleRegistrationController.cs",
+              "DocumentMoniker": "C:\\Project\\binus\\IAI-Sertifikasi\\IAICertification\\Controllers\\ExamScheduleRegistrationController.cs",
+              "RelativeDocumentMoniker": "IAICertification\\Controllers\\ExamScheduleRegistrationController.cs",
+              "ToolTip": "C:\\Project\\binus\\IAI-Sertifikasi\\IAICertification\\Controllers\\ExamScheduleRegistrationController.cs",
+              "RelativeToolTip": "IAICertification\\Controllers\\ExamScheduleRegistrationController.cs",
+              "ViewState": "AgIAAMIBAAAAAAAAAAAAwMoBAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T01:37:03.544Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "TrackingViewModel.cs",
+              "DocumentMoniker": "C:\\Project\\binus\\IAI-Sertifikasi\\IAICertification\\ViewModels\\Marking\\TrackingViewModel.cs",
+              "RelativeDocumentMoniker": "IAICertification\\ViewModels\\Marking\\TrackingViewModel.cs",
+              "ToolTip": "C:\\Project\\binus\\IAI-Sertifikasi\\IAICertification\\ViewModels\\Marking\\TrackingViewModel.cs",
+              "RelativeToolTip": "IAICertification\\ViewModels\\Marking\\TrackingViewModel.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAWwDAAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T20:18:28.723Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

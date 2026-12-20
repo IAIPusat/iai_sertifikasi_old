@@ -1,6 +1,6 @@
 ﻿function formSubmit(type) {
-    $('.date').datepicker({
-        format: 'mm/dd/yyyy',
+    $('.date input').datepicker({
+        format: 'dd MM yyyy',
     });
 
     function checkTable(form, errors) {
@@ -195,7 +195,7 @@
         formData.set('id', $(this).val().trim());
 
         refreshDropDown({
-            url: '/Certification/GetCourses',
+            url: '/Certification/GetCoursesAdmin',
             data: formData
         }, form.find('select[name="Course"]')[0], "Pilih Subjek Ujian");
 

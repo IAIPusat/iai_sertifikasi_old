@@ -1,4 +1,5 @@
 ﻿@model IAICertification.ViewModels.ExamSchedule.DetailLocationViewModel
+@using IAICertification.Extensions
 @{
     ViewBag.Title = "DetailLocation";
     Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
@@ -10,6 +11,28 @@
     </div>
     <div class="panel-body">
         <div class="row">
+            <div class="col-lg-12 u-panel" style="margin-bottom: 20px">
+                <div class="row">
+                    <div class="col-lg-4">Sertifikasi</div>
+                    <div class="col-lg-8">: @Model.ExamScheduleLocation.ExamSchedule.Course.Certification.Name</div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-4">Subjek Ujian</div>
+                    <div class="col-lg-8">: @Model.ExamScheduleLocation.ExamSchedule.Course.Name</div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-4">Periode</div>
+                    <div class="col-lg-8">: @Model.ExamScheduleLocation.ExamSchedule.Period.Name</div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-4">Tanggal Ujian</div>
+                    <div class="col-lg-8">: @Model.ExamScheduleLocation.ExamSchedule.ExamDate.ToString("dd MMMM yyyy")</div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-4">Waktu Ujian</div>
+                    <div class="col-lg-8">: @Model.ExamScheduleLocation.ExamSchedule.StartTime.ToTime() - @Model.ExamScheduleLocation.ExamSchedule.EndTime.ToTime()</div>
+                </div>
+            </div>
             <div class="col-lg-12 u-panel" name="member">
                 <table class="table group" data-id="@Model.ExamScheduleLocation.Id">
                     <thead>
@@ -26,45 +49,48 @@
                     <tbody>
                         @foreach (var j in Model.ExamScheduleLocation.ExamScheduleRegistrationDetails)
                         {
-                            <tr>
-                                @*<td>
-                                        @Html.Hidden("DetailId", j.Id)
-                                        @Html.CheckBox("select")
-                                    </td>*@
-                                <td><img src="@(Model.GetMember(j.ExamScheduleRegistration.MemberId).Photo == null ? "" : Model.GetMember(j.ExamScheduleRegistration.MemberId).Photo.ToString())" alt="Foto Peserta" width="100" height="100" /></td>
-                                <td>@Model.GetExamMemberId(j.ExamScheduleRegistration.MemberId, j.ExamScheduleLocation.ExamSchedule.Course.CertificationId, j.ExamScheduleRegistration)</td>
-                                <td>@Model.GetMember(j.ExamScheduleRegistration.MemberId).Name</td>
-                                <td>@j.ExamScheduleRegistration.MemberId</td>
-                                <td data-id="@j.ExamScheduleRegistration.MemberId" class="absent-status"></td>
-                                @*<td>@(j.TimeExtensions.Count > 0 ? j.TimeExtensions.FirstOrDefault().ExtendTime : 0) Menit</td>*@
-                            </tr>
+                            if (j.ExamScheduleVerifications.Count() > 0 && j.ExamScheduleVerifications.Last().Approved == 1)
+                            {
+                                <tr>
+                                    @*<td>
+                                            @Html.Hidden("DetailId", j.Id)
+                                            @Html.CheckBox("select")
+                                        </td>*@
+                                    <td><img src="@((Model.GetMember(j.ExamScheduleRegistration.MemberId) == null || Model.GetMember(j.ExamScheduleRegistration.MemberId).Photo == null) ? "/Content/Images/ikatan-akuntansi-indonesia.png" : Model.GetMember(j.ExamScheduleRegistration.MemberId).Photo.ToString())" alt="Foto Peserta" width="100" height="100" /></td>
+                                    <td>@Model.GetExamMemberId(j.ExamScheduleRegistration.MemberId, j.ExamScheduleLocation.ExamSchedule.Course.CertificationId, j.ExamScheduleRegistration)</td>
+                                    <td>@(Model.GetMember(j.ExamScheduleRegistration.MemberId) == null ? "" : Model.GetMember(j.ExamScheduleRegistration.MemberId).Name)</td>
+                                    <td>@j.ExamScheduleRegistration.MemberId</td>
+                                    <td data-id="@j.ExamScheduleRegistration.MemberId" class="absent-status"></td>
+                                    @*<td>@(j.TimeExtensions.Count > 0 ? j.TimeExtensions.FirstOrDefault().ExtendTime : 0) Menit</td>*@
+                                </tr>
+                            }
                         }
-                    </tbody>
-                </table>
-                <span class="red-text" type="error-msg" for="locationTable"></span>
-            </div>
-
-            @*<hr />
-
-                <div>
-                    @using (Html.BeginForm("Detail", "ExamSchedule", FormMethod.Post, new { @class = "form-horizontal col-lg-6 col-lg-offset-3" }))
-                    {
-                        <div class="form-group">
-                            @Html.Label("ExtendTime", "Tambahan Waktu Ujian", new { @class = "col-lg-4 u-control-label" })
-                            <div class="col-lg-8">
-                                @Html.TextBox("ExtendTime", "", new { @type = "number", @min = 1, @compare = "1", @class = "form-control", @validationName = "Tambahan waktu ujian" })
-                                <span class="red-text" type="error-msg" for="ExtendTime"></span>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <div class="col-lg-8 col-lg-offset-4">
-                                <button type="submit" class="btn btn-primary">Simpan</button>
-                            </div>
-                        </div>
-                    }
-                </div>*@
+                </tbody>
+            </table>
+            <span class="red-text" type="error-msg" for="locationTable"></span>
         </div>
+
+        @*<hr />
+
+            <div>
+                @using (Html.BeginForm("DetailTutor", "ExamSchedule", FormMethod.Post, new { @class = "form-horizontal col-lg-6 col-lg-offset-3" }))
+                {
+                    <div class="form-group">
+                        @Html.Label("ExtendTime", "Tambahan Waktu Ujian", new { @class = "col-lg-4 u-control-label" })
+                        <div class="col-lg-8">
+                            @Html.TextBox("ExtendTime", "", new { @type = "number", @min = 1, @compare = "1", @class = "form-control", @validationName = "Tambahan waktu ujian" })
+                            <span class="red-text" type="error-msg" for="ExtendTime"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-lg-8 col-lg-offset-4">
+                            <button type="submit" class="btn btn-primary">Simpan</button>
+                        </div>
+                    </div>
+                }
+            </div>*@
     </div>
+</div>
 </div>
 
 @section scripts {
@@ -89,8 +115,18 @@
 
                     $.each(data, function (index, value) {
                         $('td.absent-status[data-id="' + value.email + '"]').text(value.status);
+
+                        var color = "#e86666";
+                        if (value.status == "Sudah ujian") {
+                            color = "#4dd668";
+                        } else if (value.status == "Sudah siap ujian") {
+                            color = "#ead05b";
+                        } else if (value.status == "Sudah selesai ujian") {
+                            color = "#3468a8";
+                        }
+
                         $('td.absent-status[data-id="' + value.email + '"]').css({
-                            'background-color': value.status == "Belum ujian" ? "#e86666" : (value.status == "Sudah ujian" ? "#4dd668" : "#ead05b"),
+                            'background-color': color,
                             'color': 'white'
                         });
                     });
@@ -106,7 +142,7 @@
         getAbsentStatus();
 
         if (needRefresh)
-            setInterval(getAbsentStatus, 1000);
+            setInterval(getAbsentStatus, 10000);
     </script>
 }
 

@@ -1,4 +1,4 @@
-﻿@model IAICertification.ViewModels.ExamScheduleRegistration.IndexViewModel
+@model IAICertification.ViewModels.ExamScheduleRegistration.IndexViewModel
 @using IAICertification.Extensions;
 
 @{ 
@@ -12,7 +12,7 @@
     <title>Kartu Ujian - Ikatan Akuntan Indonesia</title>
     <link href="https://fonts.googleapis.com/css?family=Raleway:200,300,400" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet">
-    <link rel="stylesheet" href="http://cdnjs.cloudflare.com/ajax/libs/jasny-bootstrap/3.1.3/css/jasny-bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jasny-bootstrap/3.1.3/css/jasny-bootstrap.min.css">
     <link rel="stylesheet" type="text/css" href="http://cdn.jsdelivr.net/jquery.slick/1.6.0/slick.css" />
     @Styles.Render("~/BackEnd/Content/css")
     @Scripts.Render("~/bundles/modernizr")
@@ -99,7 +99,7 @@
                     {
                         <tr>
                             @*<td>@item.ExamScheduleLocation.ExamSchedule.Course.Certification.CertificationMembers.Where(x => x.MemberId == item.ExamScheduleRegistration.MemberId).FirstOrDefault().ExamMemberId</td>*@
-                            <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).GetStartDateTime().ToShortDateString()</td>
+                            <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).GetStartDateTime().ToString("dd MMMM yyyy")</td>
                             <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).GetStartDateTime().TimeOfDay.ToTime() - @Model.GetExamScheduleLocation(item.ExamScheduleLocationId).GetEndDateTime().TimeOfDay.ToTime()</td>
                             <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.Course.Certification.Name</td>
                             <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.Course.Name</td>

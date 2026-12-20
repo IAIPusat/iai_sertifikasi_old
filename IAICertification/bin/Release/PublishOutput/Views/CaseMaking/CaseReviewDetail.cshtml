@@ -60,17 +60,17 @@
                                 .Where(x => x.CaseIndex() >= Model.Skip && x.CaseIndex() < (Model.Skip + Model.reviewerDetail.Count))
                                 .ToList())
                             {
-                                <tr>
-                                    <td>@item.Id</td>
-                                    <td>@item.CreatedDate.ToShortDateString()</td>
-                                    <td>@item.CaseStatus()</td>
-                                    <td>@(item.CaseStatus() == "-" ? "-" : item.CaseReviews.OrderBy(x => x.ReviewDate).LastOrDefault().ReviewDate.AddDays(14).ToShortDateString())</td>
-                                    <td>
-                                        <a href="/Case/Review/?id=@item.Id&reviewerId=@Model.reviewerDetail.Id" class="btn-edit">
-                                            <i class="fa @(item.CaseStatus() == Enums.CaseStatusDesc.Diterima.ToString() ? "fa-pencil": "fa-eye")"></i>
-                                        </a>
-                                    </td>
-                                </tr>
+                            <tr>
+                                <td>@item.Id</td>
+                                <td>@item.CreatedDate.ToString("dd MMMM yyyy")</td>
+                                <td>@item.CaseStatus()</td>
+                                <td>@(!Model.GetEndRevisionDate(item).HasValue ? "-" : Model.GetEndRevisionDate(item).Value.ToString("dd MMMM yyyy"))</td>
+                                <td>
+                                    <a href="/Case/Review/?id=@item.Id&reviewerId=@Model.reviewerDetail.Id" class="btn-edit" target="_blank">
+                                        <i class="fa @(item.CaseStatus() == Enums.CaseStatusDesc.Diterima.ToString() ? "fa-pencil": "fa-eye")"></i>
+                                    </a>
+                                </td>
+                            </tr>
                             }
                         </tbody>
                     </table>

@@ -1,16 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
+using IAICertification.Models;
 
 namespace IAICertification.ViewModels.CaseSetting
 {
-    public class IndexViewModel
-    {
-        public List<Models.CaseSetting> CaseSettings { get; set; }
+	public class IndexViewModel
+	{
+		public List<IAICertification.Models.CaseSetting> CaseSettings { get; set; }
 
-        [Required]
-        public Dictionary<int, bool> Ids { get; set; }
-    }
+		[Required]
+		public Dictionary<int, bool> Ids { get; set; }
+	}
 }

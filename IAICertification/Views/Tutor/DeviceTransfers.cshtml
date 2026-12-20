@@ -1,0 +1,281 @@
+@model IAICertification.ViewModels.Tutor.DeviceTransfersViewModel
+@{
+    ViewBag.Title = "Permintaan Pindah Perangkat";
+    Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+}
+
+<div class="container">
+    <h3>Permintaan Pindah Perangkat Ujian</h3>
+    @Html.AntiForgeryToken()
+    <table id="pending-device-transfer-table" class="table table-striped device-transfer-table server-side-table">
+        <thead><tr><th>ID Peserta</th><th>Waktu Permintaan</th><th>Alasan</th><th>Keputusan</th></tr></thead>
+        <tbody></tbody>
+    </table>
+
+    <h3>Riwayat Permintaan Pindah Perangkat</h3>
+    <div class="history-actions">
+        <label for="history-status-filter">Filter status:</label>
+        <select id="history-status-filter" class="form-control">
+            <option value="">Semua status</option>
+            <option value="Menunggu">Menunggu</option>
+            <option value="Login ganda terdeteksi">Login ganda terdeteksi</option>
+            <option value="Disetujui">Disetujui</option>
+            <option value="Ditolak">Ditolak</option>
+            <option value="Sudah ditangani">Sudah ditangani</option>
+        </select>
+        <button type="button" id="delete-selected-history" class="btn btn-danger" disabled>Hapus terpilih</button>
+    </div>
+    <table id="device-transfer-history" class="table table-striped device-transfer-table server-side-table">
+        <thead><tr><th><input type="checkbox" id="select-visible-history" aria-label="Pilih semua riwayat yang cocok dengan filter" /></th><th>ID Peserta</th><th>Waktu Permintaan</th><th>Alasan</th><th>Status</th><th>Waktu Keputusan</th><th>Pengawas</th><th>Aksi</th></tr></thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+@section scripts {
+    <script>
+        function safeCell(value, type) {
+            if (type !== 'display') return value;
+            return $('<div>').text(value == null ? '' : value).html();
+        }
+
+        var pendingTable = $('#pending-device-transfer-table').DataTable({
+            dom: 't',
+            paging: false,
+            searching: false,
+            info: false,
+            ordering: false,
+            ajax: {
+                url: '@Url.Action("GetPendingDeviceTransfers", "Tutor")',
+                type: 'GET',
+                dataSrc: 'requests'
+            },
+            language: {
+                emptyTable: 'Tidak ada permintaan yang menunggu persetujuan.',
+                loadingRecords: 'Memuat permintaan...'
+            },
+            columns: [
+                { data: 'memberId', render: safeCell },
+                { data: 'requestedAt', render: safeCell },
+                { data: 'reason', render: function (value, type) { return safeCell(value || '(tidak ada alasan)', type); } },
+                {
+                    data: null,
+                    orderable: false,
+                    render: function (data, type, row) {
+                        if (type !== 'display') return '';
+                        return '<form method="post" action="@Url.Action("DecideDeviceTransfer", "Tutor")" class="device-transfer-decision-form" style="display:inline-block">' +
+                            '<input type="hidden" name="loginExamId" value="' + row.loginExamId + '">' +
+                            '<input type="hidden" name="approve" value="true">' +
+                            '<button class="btn btn-success" type="submit">Setujui</button></form> ' +
+                            '<form method="post" action="@Url.Action("DecideDeviceTransfer", "Tutor")" class="device-transfer-decision-form" style="display:inline-block;margin-left:5px">' +
+                            '<input type="hidden" name="loginExamId" value="' + row.loginExamId + '">' +
+                            '<input type="hidden" name="approve" value="false">' +
+                            '<button class="btn btn-danger" type="submit">Tolak</button></form>';
+                    }
+                }
+            ]
+        });
+
+        function refreshPendingRequests() {
+            if (!document.hidden) pendingTable.ajax.reload(null, false);
+        }
+        window.setInterval(refreshPendingRequests, 5000);
+
+        var historyTable = $('#device-transfer-history').DataTable({
+            dom: '<"transfer-table-controls"lf>t<"transfer-table-footer"ip>',
+            order: [[2, 'desc']],
+            ajax: {
+                url: '@Url.Action("GetDeviceTransferHistory", "Tutor")',
+                type: 'GET',
+                dataSrc: 'data'
+            },
+            language: {
+                emptyTable: 'Belum ada riwayat permintaan.',
+                loadingRecords: 'Memuat riwayat...',
+                processing: 'Memuat...',
+                search: 'Cari:',
+                lengthMenu: 'Tampilkan _MENU_ baris',
+                info: 'Menampilkan _START_–_END_ dari _TOTAL_ data',
+                infoEmpty: 'Tidak ada data',
+                zeroRecords: 'Data tidak ditemukan.',
+                paginate: { previous: 'Sebelumnya', next: 'Berikutnya' }
+            },
+            columns: [
+                {
+                    data: 'id',
+                    orderable: false,
+                    searchable: false,
+                    render: function (id, type) {
+                        if (type !== 'display') return id;
+                        return '<input type="checkbox" class="history-row-select" value="' + id + '" aria-label="Pilih riwayat ' + id + '">';
+                    }
+                },
+                { data: 'memberId', render: safeCell },
+                { data: 'requestedAt', render: safeCell },
+                { data: 'reason', render: function (value, type) { return safeCell(value || '(tidak ada alasan)', type); } },
+                { data: 'status', render: safeCell },
+                { data: 'processedAt', render: safeCell },
+                { data: 'processedBy', render: safeCell },
+                {
+                    data: 'id',
+                    orderable: false,
+                    searchable: false,
+                    render: function (id, type) {
+                        if (type !== 'display') return id;
+                        return '<form method="post" action="@Url.Action("DeleteDeviceTransferHistory", "Tutor")" class="device-transfer-delete-form">' +
+                            '<input type="hidden" name="historyId" value="' + id + '">' +
+                            '<button type="submit" class="btn btn-xs btn-danger">Hapus</button></form>';
+                    }
+                }
+            ]
+        });
+        window.setInterval(function () {
+            if (!document.hidden) historyTable.ajax.reload(null, false);
+        }, 15000);
+        var selectedHistory = {};
+
+        function updateHistorySelection() {
+            $('#delete-selected-history').prop('disabled', Object.keys(selectedHistory).length === 0);
+            var matching = historyTable.rows({ search: 'applied' }).nodes().toArray();
+            var checked = matching.filter(function (row) { return $(row).find('.history-row-select').prop('checked'); }).length;
+            $('#select-visible-history').prop('checked', matching.length > 0 && checked === matching.length);
+        }
+
+        $('#history-status-filter').on('change', function () {
+            historyTable.column(4).search(this.value).draw();
+            selectedHistory = {};
+            $('.history-row-select').prop('checked', false);
+            updateHistorySelection();
+        });
+
+        historyTable.on('draw', function () {
+            $('.history-row-select').each(function () {
+                this.checked = !!selectedHistory[this.value];
+            });
+            updateHistorySelection();
+        });
+
+        $('#device-transfer-history').on('change', '.history-row-select', function () {
+            if (this.checked) selectedHistory[this.value] = true;
+            else delete selectedHistory[this.value];
+            updateHistorySelection();
+        });
+
+        $('#select-visible-history').on('change', function () {
+            historyTable.rows({ search: 'applied' }).nodes().toArray().forEach(function (row) {
+                var checkbox = $(row).find('.history-row-select')[0];
+                if (!checkbox) return;
+                checkbox.checked = this.checked;
+                if (this.checked) selectedHistory[checkbox.value] = true;
+                else delete selectedHistory[checkbox.value];
+            }, this);
+            updateHistorySelection();
+        });
+
+        $('#delete-selected-history').on('click', function () {
+            var ids = Object.keys(selectedHistory);
+            if (!ids.length) return;
+            var formData = new FormData();
+            ids.forEach(function (id) { formData.append('historyIds', id); });
+            formData.append('__RequestVerificationToken', document.querySelector('input[name="__RequestVerificationToken"]').value);
+            submit({}, {
+                url: '@Url.Action("DeleteDeviceTransferHistoryBulk", "Tutor")',
+                type: 'post',
+                data: formData,
+                confirm: true,
+                success: function (message) {
+                    swal('Berhasil', message, 'success').then(function () {
+                        selectedHistory = {};
+                        historyTable.ajax.reload(null, false);
+                    });
+                }
+            });
+        });
+
+        $('#device-transfer-history').on('submit', '.device-transfer-delete-form', function (e) {
+            e.preventDefault();
+            var form = this;
+            submit({}, {
+                url: form.action,
+                type: 'post',
+                data: new FormData(form),
+                confirm: true,
+                success: function (message) {
+                    swal('Berhasil', message, 'success').then(function () {
+                        delete selectedHistory[form.querySelector('input[name="historyId"]').value];
+                        historyTable.ajax.reload(null, false);
+                    });
+                }
+            });
+        });
+
+        $('#pending-device-transfer-table').on('submit', '.device-transfer-decision-form', function (e) {
+            e.preventDefault();
+            var form = this;
+            submit({}, {
+                url: form.action,
+                type: 'post',
+                data: new FormData(form),
+                successAndRedirect: function (response) {
+                    swal('Berhasil', response.message, 'success').then(function () {
+                        refreshPendingRequests();
+                    });
+                }
+            });
+        });
+    </script>
+}
+
+@section styles {
+    <style>
+        .transfer-table-controls,
+        .transfer-table-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .transfer-table-controls {
+            margin: 0 0 8px;
+        }
+
+        .history-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        #history-status-filter {
+            width: auto;
+            min-width: 190px;
+        }
+
+        .transfer-table-controls .dataTables_length,
+        .transfer-table-controls .dataTables_filter,
+        .transfer-table-footer .dataTables_info,
+        .transfer-table-footer .dataTables_paginate {
+            float: none !important;
+            margin: 0 !important;
+        }
+
+        .device-transfer-table.dataTable {
+            clear: none !important;
+            margin: 0 !important;
+            width: 100% !important;
+        }
+
+        .transfer-table-footer {
+            margin-top: 8px;
+        }
+
+        @@media (max-width: 600px) {
+            .transfer-table-controls,
+            .transfer-table-footer,
+            .history-actions {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+}

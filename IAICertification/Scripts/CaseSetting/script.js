@@ -68,7 +68,7 @@
         formData.set('id', $(this).val().trim());
 
         refreshDropDown({
-            url: '/Certification/GetCourses',
+            url: '/Certification/GetCoursesAdmin',
             data: formData
         }, $(this).parents('form').find('select[name="CourseId"]')[0], "Pilih Subjek Ujian");
     });

@@ -126,7 +126,7 @@
                                                 <div class="form-group">
                                                     @Html.Label("BirthDate", "Tanggal Lahir", new { @class = "control-label" })
                                                     <div class="input-group date">
-                                                        <input id="BirthDate" name="BirthDate" type="datetime" class="form-control" value="@(((DateTime)Model.User.BirthDate).ToShortDateString())" validationName="Tanggal lahir" />
+                                                        <input id="BirthDate" name="BirthDate" type="datetime" class="form-control" value="@(((DateTime)Model.User.BirthDate).ToString("dd MMMM yyyy"))" validationName="Tanggal lahir" />
                                                         <span class="input-group-addon">
                                                             <span class="glyphicon glyphicon-calendar"></span>
                                                         </span>
@@ -439,7 +439,7 @@
                                 {
                                     <tr id="@item.Id">
                                         <td>@item.Certification</td>
-                                        <td>@item.Date.ToShortDateString()</td>
+                                        <td>@item.Date.ToString("dd MMMM yyyy")</td>
                                         <td><a href="@("/Files/" + item.SupportFilePath)" download="@item.SupportFilePath.Split('/')[item.SupportFilePath.Split('/').Length - 1]"><i class="btn fa fa-download"></i></a></td>
                                         <td>
                                             <i class="btn fa fa-trash"></i>
@@ -604,7 +604,7 @@
                     data.append("url", input.files[0]);
                     data.set('__RequestVerificationToken', document.getElementsByName('__RequestVerificationToken')[0].value);
                     $.ajax({
-                        url: '/Image/Save',
+                        url: '/Image/SaveAdmin',
                         data: data,
                         type: 'POST',
                         processData: false,

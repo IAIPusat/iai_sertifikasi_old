@@ -27,7 +27,7 @@
                         <tr style="background-color: @(item.ReadOn == null ? "#dd6e6e; color: white" : "initial")" >
                             <td>@Model.GetContext(item.Subject)</td>
                             <td>@item.Subject</td>
-                            <td>@item.SendOn.ToShortDateString()</td>
+                            <td>@item.SendOn.ToString("dd MMMM yyyy")</td>
                             <td><i class="btn fa fa-eye" notif-id="@item.Id"></i></td>
                         </tr>
                         }
@@ -86,12 +86,6 @@
 
 @section scripts {
     <script>
-        $('table').DataTable({
-            stateSave: false,
-            autoWidth: false,
-            destroy: true,
-            ordering: false
-        });
 
         $('.fa-eye').on('click', function () {
             var formData = new FormData();
@@ -100,7 +94,7 @@
             var modal = $('#detailModal');
 
             submit({}, {
-                url: '/Notification/Detail',
+                url: '/Notification/Detail' + '@Session["Login Type"].ToString()',
                 data: formData,
                 type: 'post',
                 success: function (resp) {

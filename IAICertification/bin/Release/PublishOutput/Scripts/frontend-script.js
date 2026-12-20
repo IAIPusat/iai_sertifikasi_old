@@ -3,7 +3,7 @@
         $('.navbarProfpicDdn').fadeToggle("fast");
     });
 
-    var tabels = $('.table').DataTable();
+    var tabels = $('.table').not('.server-side-table').DataTable();
 
     $(window).scroll(function () {
         var aTop = 70;

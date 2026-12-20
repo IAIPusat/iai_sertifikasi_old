@@ -81,9 +81,10 @@
                                     <th>No. Peserta Ujian</th>
                                     <th>Sertifikasi & Subjek Ujian</th>
                                     <th>Tanggal & Wakti Ujian</th>
-                                    <th>Status Kepersertaan</th>
+                                    @*<th>Status Kepersertaan</th>*@
                                     <th>Jenis Kepesertaan</th>
                                     <th>Lokasi & Wilayah</th>
+                                    <th>Dokumen</th>
                                     <th>Status Registrasi</th>
                                     <th>Status Pembayaran</th>
                                     <th>Pembayaran</th>
@@ -98,11 +99,12 @@
                                     <tr>
                                         <td>@Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.Course.Certification.CertificationMembers.Where(x => item.ExamScheduleRegistration.Date >= x.Date && item.ExamScheduleRegistration.Date <= x.Date.AddYears(x.Certification.Duration) && x.MemberId == item.ExamScheduleRegistration.MemberId).LastOrDefault().ExamMemberId</td>
                                         <td>@(Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.Course.Certification.Name + ", " + Model.GetExamScheduleLocation(item.ExamScheduleLocationId).ExamSchedule.Course.Name)</td>
-                                        <td>@(Model.GetExamScheduleLocation(item.ExamScheduleLocationId).GetStartDateTime().ToShortDateString() + ", " + Model.GetExamScheduleLocation(item.ExamScheduleLocationId).GetStartDateTime().TimeOfDay.ToTime() + " - " + @Model.GetExamScheduleLocation(item.ExamScheduleLocationId).GetEndDateTime().TimeOfDay.ToTime())</td>
-                                        <td>@Model.GetStatus(item.ExamScheduleLocation.ExamSchedule.CourseId, item.ExamScheduleRegistration.MemberId, item)</td>
+                                        <td>@(Model.GetExamScheduleLocation(item.ExamScheduleLocationId).GetStartDateTime().ToString("dd MMMM yyyy") + ", " + Model.GetExamScheduleLocation(item.ExamScheduleLocationId).GetStartDateTime().TimeOfDay.ToTime() + " - " + @Model.GetExamScheduleLocation(item.ExamScheduleLocationId).GetEndDateTime().TimeOfDay.ToTime())</td>
+                                        @*<td>@Model.GetStatus(item.ExamScheduleLocation.ExamSchedule.CourseId, item.ExamScheduleRegistration.MemberId, item)</td>*@
                                         <td>@item.ExamScheduleRegistration.MembershipType.Name</td>
                                         <td>@(Model.GetExamScheduleLocation(item.ExamScheduleLocationId).Location.Name + ", " + Model.GetRegion(Model.GetExamScheduleLocation(item.ExamScheduleLocationId).Location.RegionId))</td>
-                                        <td>
+                                        <td><a href="/Document/Index?registrationDetailId=@item.Id" class="btn btn-link">Lihat Dokumen</a></td>
+										<td>
                                             @(Model.GetVerified(item.Id) == 0 ? "Belum Diverifikasi" :
                                     (Model.GetVerified(item.Id) == 1 ? "Diterima" : "Ditolak"))
                                         </td>

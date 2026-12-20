@@ -133,8 +133,8 @@
         });
     });
 
-    $('.date').datepicker({
-        format: 'mm/dd/yyyy',
+    $('.date input').datepicker({
+        format: 'dd MM yyyy',
         startDate: new Date()
     });
 });

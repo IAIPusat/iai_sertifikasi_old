@@ -20,7 +20,7 @@ namespace IAICertification.Repositories
         {
             return Db().ExamResultVerifications.Where(where).ToList();
         }
-        
+
         public List<ExamResultVerificationDetail> GetVerificationDetails(Expression<Func<ExamResultVerificationDetail, bool>> where)
         {
             return Db().ExamResultVerificationDetails.Where(where).ToList();

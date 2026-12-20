@@ -83,8 +83,8 @@
                     <td>@item.Code</td>
                     <td>@item.Name</td>
                     <td>@item.Duration</td>
-                    <td>@item.ValidFrom.ToShortDateString()</td>
-                    <td>@(item.ValidTo.HasValue ? item.ValidTo.Value.ToShortDateString() : "")</td>
+                    <td>@item.ValidFrom.ToString("dd MMMM yyyy")</td>
+                    <td>@(item.ValidTo.HasValue ? item.ValidTo.Value.ToString("dd MMMM yyyy") : "")</td>
                     <td>@((item.ValidFrom <= DateTime.Now && (item.ValidTo == null || item.ValidTo >= DateTime.Now)) ? "Aktif" : "Tidak Aktif")</td>
                     <td>@item.Description</td>
                 </tr>
