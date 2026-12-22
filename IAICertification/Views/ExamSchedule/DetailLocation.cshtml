@@ -3,6 +3,7 @@
 @{
     ViewBag.Title = "DetailLocation";
     Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+    var defaultPhoto = Url.Content("~/Content/Images/ikatan-akuntansi-indonesia.png");
 }
 
 <div class="panel">
@@ -50,18 +51,20 @@
                     <tbody>
                         @foreach (var j in Model.ExamScheduleLocation.ExamScheduleRegistrationDetails)
                         {
-                            if (j.ExamScheduleVerifications.Count() > 0 && j.ExamScheduleVerifications.Last().Approved == 1)
+                            if (j.ExamScheduleVerifications.OrderByDescending(v => v.Date).ThenByDescending(v => v.Id).FirstOrDefault()?.Approved == 1)
                             {
+                                var member = Model.GetMember(j.ExamScheduleRegistration.MemberId);
+                                var photo = IAICertification.ViewModels.ExamSchedule.DetailLocationViewModel.GetPhotoUrl(member?.Photo) ?? defaultPhoto;
                                 <tr>
                                     @*<td>
                                             @Html.Hidden("DetailId", j.Id)
                                             @Html.CheckBox("select")
                                         </td>*@
-                                    <td><img src="@((Model.GetMember(j.ExamScheduleRegistration.MemberId) == null || Model.GetMember(j.ExamScheduleRegistration.MemberId).Photo == null) ? "/Content/Images/ikatan-akuntansi-indonesia.png" : Model.GetMember(j.ExamScheduleRegistration.MemberId).Photo.ToString())" alt="Foto Peserta" width="100" height="100" /></td>
+                                    <td><img src="@photo" data-fallback="@defaultPhoto" onerror="this.onerror=null;this.src=this.getAttribute('data-fallback');" alt="Foto Peserta" width="100" height="100" style="object-fit:contain" /></td>
                                     <td>@Model.GetExamMemberId(j.ExamScheduleRegistration.MemberId, j.ExamScheduleLocation.ExamSchedule.Course.CertificationId, j.ExamScheduleRegistration)</td>
-                                    <td>@(Model.GetMember(j.ExamScheduleRegistration.MemberId) == null ? "" : Model.GetMember(j.ExamScheduleRegistration.MemberId).Name)</td>
+                                    <td>@(member?.Name)</td>
                                     <td>@j.ExamScheduleRegistration.MemberId</td>
-                                    <td data-id="@j.ExamScheduleRegistration.MemberId" class="absent-status"></td>
+                                    <td data-id="@j.Id" class="absent-status">Memuat status...</td>
                                     @*<td>@(j.TimeExtensions.Count > 0 ? j.TimeExtensions.FirstOrDefault().ExtendTime : 0) Menit</td>*@
                                 </tr>
                             }
@@ -110,17 +113,17 @@
                 dataType: 'json',
                 data: {
                     locationId: $('#attendance-table').attr('data-id'),
-                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').first().val()
+                    __RequestVerificationToken: $('#attendance-table').prev('input[name="__RequestVerificationToken"]').val()
                 }
             }).done(function (response) {
-                if (response.status !== 'select') return;
+                if (response.status !== 'success') { showStatusUnavailable(); return; }
                 var statuses = JSON.parse(response.message);
-                var byEmail = Object.create(null);
-                $.each(statuses, function (_, item) { byEmail[item.email] = item.status; });
+                var byDetail = Object.create(null);
+                $.each(statuses, function (_, item) { byDetail[item.detailId] = item.status; });
                 var changed = false;
                 attendanceTable.rows().every(function () {
                     var cell = $(this.node()).find('td.absent-status');
-                    var status = byEmail[cell.attr('data-id')];
+                    var status = byDetail[cell.attr('data-id')] || 'Status tidak tersedia';
                     if (!cell.length || status == null || cell.text() === status) return;
                     var color = status === 'Sudah ujian' ? '#4dd668'
                         : status === 'Sudah siap ujian' ? '#ead05b'
@@ -130,9 +133,20 @@
                     changed = true;
                 });
                 if (changed) attendanceTable.draw(false);
-            }).always(function () {
+            }).fail(showStatusUnavailable).always(function () {
                 statusRequestPending = false;
             });
+        }
+        function showStatusUnavailable() {
+            var changed = false;
+            attendanceTable.rows().every(function () {
+                var cell = $(this.node()).find('td.absent-status');
+                if (cell.text() !== 'Memuat status...') return;
+                cell.text('Status gagal dimuat');
+                attendanceTable.cell(cell[0]).invalidate('dom');
+                changed = true;
+            });
+            if (changed) attendanceTable.draw(false);
         }
         getAbsentStatus();
 

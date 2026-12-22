@@ -42,5 +42,21 @@ namespace IAICertification.ViewModels.ExamSchedule
 		{
 			return Members.FirstOrDefault(x => String.Equals(x.EmailIAI, email, StringComparison.OrdinalIgnoreCase));
 		}
+
+		public static string GetPhotoUrl(string photo)
+		{
+			if (String.IsNullOrWhiteSpace(photo)) return null;
+			const string uploadsUrl = "https://membership.iaiglobal.or.id/uploads/";
+			var path = photo.Trim().Replace('\\', '/');
+			Uri absolute;
+			if (Uri.TryCreate(path, UriKind.Absolute, out absolute) &&
+				(absolute.Scheme == Uri.UriSchemeHttp || absolute.Scheme == Uri.UriSchemeHttps))
+				return absolute.AbsoluteUri;
+
+			path = path.TrimStart('~', '/');
+			if (path.StartsWith("uploads/", StringComparison.OrdinalIgnoreCase))
+				path = path.Substring("uploads/".Length);
+			return String.IsNullOrWhiteSpace(path) ? null : uploadsUrl + path;
+		}
 	}
 }

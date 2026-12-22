@@ -1020,6 +1020,7 @@ namespace IAICertification.Controllers
 			var data = from x in examScheduleRegistrationRepository.GetRegistrationDetails((ExamScheduleRegistrationDetail x) => x.ExamScheduleLocationId == locationId)
 					   select new
 					   {
+						   detailId = x.Id,
 						   email = x.ExamScheduleRegistration.MemberId,
 						   status = ((x.ExamLogs.Count() <= 0) ? "Belum ujian" : ((x.ExamLogs.Where((ExamLog y) => y.StatusId == 3).Count() <= 0) ? "Sudah siap ujian" : ((x.ExamLogs.Where((ExamLog y) => y.StatusId == 4).Count() <= 0) ? "Sudah ujian" : "Sudah selesai ujian")))
 					   };
