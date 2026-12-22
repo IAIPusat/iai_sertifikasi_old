@@ -2530,3 +2530,8 @@ C:\Project\binus\IAI-Sertifikasi\IAICertification\obj\Release\Package\PackageTmp
 C:\Project\binus\IAI-Sertifikasi\IAICertification\obj\Release\Package\PackageTmp\bin\roslyn\VBCSCompiler.exe
 C:\Project\binus\IAI-Sertifikasi\IAICertification\obj\Release\Package\PackageTmp\bin\roslyn\VBCSCompiler.exe.config
 C:\Project\binus\IAI-Sertifikasi\IAICertification\obj\Release\Package\PackageTmp\Web.config
+C:\Project\binus\IAI-Sertifikasi\IAICertification\obj\Release\Package\PackageTmp\Scripts\ExamScheduleBooking\index.js
+C:\Project\binus\IAI-Sertifikasi\IAICertification\obj\Release\Package\PackageTmp\Database\AddExamScheduleBookingStatus.sql
+C:\Project\binus\IAI-Sertifikasi\IAICertification\obj\Release\Package\PackageTmp\Views\ExamScheduleBooking\Index.cshtml
+C:\Project\binus\IAI-Sertifikasi\IAICertification\obj\Release\Package\PackageTmp\Scripts\ExamScheduleBooking\review.js
+C:\Project\binus\IAI-Sertifikasi\IAICertification\obj\Release\Package\PackageTmp\Views\ExamScheduleBooking\Review.cshtml

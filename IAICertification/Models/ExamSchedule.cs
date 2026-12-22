@@ -29,6 +29,7 @@ namespace IAICertification.Models
         public System.TimeSpan StartTime { get; set; }
         public System.TimeSpan EndTime { get; set; }
         public System.DateTime Date { get; set; }
+        public bool IsBookingClosed { get; set; }
     
         public virtual Course Course { get; set; }
         public virtual Period Period { get; set; }

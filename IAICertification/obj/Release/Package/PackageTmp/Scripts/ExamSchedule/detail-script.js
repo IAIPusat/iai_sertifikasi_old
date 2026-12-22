@@ -59,7 +59,7 @@
     });
 
 
-    $('form').on('submit', function (e) {
+    $('#exam-time-extension-form').on('submit', function (e) {
         e.preventDefault();
 
         if (!validateMember()) return;

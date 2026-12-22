@@ -394,6 +394,20 @@ namespace IAICertification.Controllers
 			return ResponseJson("successAndRedirect", "Jadwal ujian telah diubah", base.Url.Action("Index"));
 		}
 
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		[AuthorizeUser(Type = "Admin")]
+		public async Task<ActionResult> SetBookingStatus(int id, bool isBookingClosed)
+		{
+			var db = DatabaseRepository.GetInstance();
+			var schedule = await db.ExamSchedules.FindAsync(id);
+			if (schedule == null)
+				return HttpNotFound();
+			schedule.IsBookingClosed = isBookingClosed;
+			await db.SaveChangesAsync();
+			return RedirectToAction("Detail", new { id });
+		}
+
 		[AuthorizeUser(Type = "Admin")]
 		public ActionResult Detail(int id)
 		{
@@ -428,20 +442,18 @@ namespace IAICertification.Controllers
 		public async Task<ActionResult> DetailLocation(int l)
 		{
 			ExamScheduleLocation examScheduleLocation = examScheduleRepository.GetLocations((ExamScheduleLocation x) => x.Id == l).FirstOrDefault();
+			if (examScheduleLocation == null)
+				return HttpNotFound();
 			DetailLocationViewModel data = new DetailLocationViewModel
 			{
 				ExamScheduleLocation = examScheduleLocation,
 				Request = base.Request
 			};
-			data.Members = new List<Member>();
-			foreach (ExamScheduleRegistrationDetail item in data.ExamScheduleLocation.ExamScheduleRegistrationDetails.ToList())
-			{
-				if (item.ExamScheduleVerifications.Count() > 0 && item.ExamScheduleVerifications.OrderByDescending((ExamScheduleVerification x) => x.Date).FirstOrDefault().Approved == 1)
-				{
-					List<Member> members = data.Members;
-					members.Add(await data.GetMemberIn(item.ExamScheduleRegistration.MemberId));
-				}
-			}
+			var emails = await DatabaseRepository.GetInstance().ExamScheduleRegistrationDetails.AsNoTracking()
+				.Where(x => x.ExamScheduleLocationId == l && x.ExamScheduleVerifications.OrderByDescending(v => v.Date).ThenByDescending(v => v.Id)
+					.Select(v => (int?)v.Approved).FirstOrDefault() == 1)
+				.Select(x => x.ExamScheduleRegistration.MemberId).Distinct().ToListAsync();
+			data.Members = await new MembershipDirectoryRepository().GetByEmailsAsync(emails);
 			return View(data);
 		}
 

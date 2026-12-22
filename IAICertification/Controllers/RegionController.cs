@@ -68,6 +68,10 @@ namespace IAICertification.Controllers
 		[AuthorizeUser(Type = "Admin")]
 		public ActionResult Create(CreatePostViewModel data)
 		{
+			if (!ModelState.IsValid || data?.Region?.Locations == null || data.Region.Locations.Any(x => x.Quota < 0))
+			{
+				return ResponseJson("error", "Kuota lokasi harus berupa bilangan bulat nol atau lebih");
+			}
 			Region region = new Region
 			{
 				Id = data.Region.Id,
@@ -97,6 +101,10 @@ namespace IAICertification.Controllers
 		[AuthorizeUser(Type = "Admin")]
 		public ActionResult Edit(CreatePostViewModel data)
 		{
+			if (!ModelState.IsValid || data?.Region?.Locations == null || data.Region.Locations.Any(x => x.Quota < 0))
+			{
+				return ResponseJson("error", "Kuota lokasi harus berupa bilangan bulat nol atau lebih");
+			}
 			Region region = regionRepository.Find(data.Region.Id);
 			region.TimeDiff = data.Region.TimeDiff;
 			foreach (Location item in region.Locations.ToList())
@@ -110,6 +118,8 @@ namespace IAICertification.Controllers
 				item.Name = loc.Name;
 				item.IpAddress = loc.IpAddress;
 				item.Description = loc.Description;
+				if (loc.Quota.HasValue)
+					item.Quota = loc.Quota;
 			}
 			foreach (Location item2 in data.Region.Locations.ToList())
 			{

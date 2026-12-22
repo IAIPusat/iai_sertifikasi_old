@@ -1,0 +1,151 @@
+﻿@{
+    ViewBag.Title = "Pilih Jadwal Ujian";
+    Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+    var today = DateTime.Today;
+    var currentMonth = new DateTime(today.Year, today.Month, 1);
+    var monthCulture = System.Globalization.CultureInfo.GetCultureInfo("id-ID");
+}
+<div class="booking-page" data-default-logo="@Url.Content("~/Content/Images/ikatan-akuntansi-indonesia.png")">
+    <header class="booking-hero">
+        <div class="booking-kicker">Pendaftaran ujian <span>Langkah 1 dari 2</span></div>
+        <h1>Pilih Jadwal Ujian</h1>
+        <p>Pilih jadwal, lalu tentukan jenis kepesertaan dan lokasi ujian.</p>
+    </header>
+    <div class="booking-content">
+        @if (TempData["BookingError"] != null)
+        {
+            <p class="text-danger" role="alert">@TempData["BookingError"]</p>
+        }
+        @Html.AntiForgeryToken()
+        <div class="booking-filters">
+            <div>
+                <label for="booking-certification-filter">Sertifikasi</label>
+                <select id="booking-certification-filter" class="form-control" disabled><option value="">Semua sertifikasi</option></select>
+            </div>
+            <div>
+                <label for="booking-course-filter">Subjek ujian</label>
+                <select id="booking-course-filter" class="form-control" disabled><option value="">Semua subjek ujian</option></select>
+            </div>
+            <div>
+                <label for="booking-month-filter">Bulan ujian</label>
+                <select id="booking-month-filter" class="form-control">
+                    <option value="">Semua bulan</option>
+                    @for (var i = 0; i < 12; i++)
+                    {
+                        var month = currentMonth.AddMonths(i);
+                        var monthValue = month.ToString("yyyy-MM", System.Globalization.CultureInfo.InvariantCulture);
+                        <option value="@monthValue">@month.ToString("MMMM yyyy", monthCulture)</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div id="booking-message" role="status" aria-live="polite"></div>
+        <div id="booking-cards" class="booking-cards"></div>
+        <div class="booking-pages">
+            <button id="booking-prev" type="button" class="btn btn-default">Sebelumnya</button>
+            <span id="booking-page-number"></span>
+            <button id="booking-next" type="button" class="btn btn-default">Berikutnya</button>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="booking-modal" tabindex="-1" role="dialog" aria-labelledby="booking-title">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">&times;</button>
+                <div class="booking-kicker">Detail pendaftaran</div>
+                <h2 id="booking-title" class="modal-title">Pilih kepesertaan dan lokasi</h2>
+            </div>
+            <div class="modal-body">
+                <div id="booking-summary">
+                    <div class="booking-cert"></div>
+                    <strong class="booking-summary-course"></strong>
+                    <div class="booking-summary-date"></div>
+                </div>
+                <p id="booking-loading" role="status"></p>
+                <div id="booking-options" hidden>
+                    <div class="form-group">
+                        <label for="booking-membership">Jenis kepesertaan</label>
+                        <select id="booking-membership" class="form-control"></select>
+                    </div>
+                    <div class="form-group">
+                        <fieldset>
+                            <legend>Lokasi ujian</legend>
+                            <div id="booking-location-list" class="booking-location-list"></div>
+                        </fieldset>
+                    </div>
+                </div>
+                <p id="booking-error" role="alert" class="text-danger"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
+                <button type="button" id="booking-validate" class="btn btn-primary" data-review-url="@Url.Action("Review", "ExamScheduleBooking")" disabled>Lanjut ke biaya dan dokumen <span aria-hidden="true">&rarr;</span></button>
+            </div>
+        </div>
+    </div>
+</div>
+@section styles {
+<style>
+.booking-page,#booking-modal { color:#182c40; }
+.booking-page { padding:12px 0 32px; }
+.booking-hero,#booking-modal .modal-header { background:linear-gradient(115deg,#12344a,#204c80); color:#fff; }
+.booking-hero { border-radius:17px; padding:26px clamp(18px,4vw,32px); border-left:4px solid #c12c45; margin-bottom:20px; }
+.booking-kicker { color:#e2ecff; font-size:12px; letter-spacing:.08em; font-weight:700; text-transform:uppercase; }
+.booking-kicker span { display:inline-block; margin-left:8px; border:1px solid #a8bfdc; border-radius:20px; padding:2px 9px; letter-spacing:0; text-transform:none; }
+.booking-hero h1 { color:#fff; font-size:clamp(26px,4vw,36px); font-weight:700; margin:10px 0 6px; }
+.booking-hero p { margin:0; color:#e7effc; }
+.booking-filters,#booking-summary { background:#f2f6fc; border:1px solid #d7e1f1; border-radius:12px; padding:14px 16px; }
+.booking-filters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.booking-filters select,#booking-membership { height:44px; border-radius:8px; }
+#booking-message:not(:empty) { padding:18px 0 0; color:#52677a; }
+.booking-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr)); gap:16px; margin:18px 0; }
+.booking-card { border:1px solid #dce5eb; border-radius:16px; padding:18px; background:#fff; box-shadow:0 3px 12px rgba(24,44,64,.05); display:flex; flex-direction:column; gap:14px; overflow-wrap:anywhere; }
+.booking-card:hover,.booking-card:focus-within { border-color:#9fb5d4; box-shadow:0 6px 18px rgba(24,44,64,.09); }
+.booking-card-heading { display:flex; align-items:flex-start; gap:12px; }
+.booking-card-title { min-width:0; }
+.booking-logo { flex:0 0 52px; height:52px; display:grid; place-items:center; position:relative; border:1px solid #d7e1f1; border-radius:12px; background:#edf3fc; color:#214f86; font-weight:700; font-size:13px; }
+.booking-logo img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; padding:5px; border-radius:inherit; background:#fff; }
+.booking-card-action { display:flex; align-items:center; justify-content:space-between; gap:10px; text-align:left; }
+.booking-card .booking-card-cert { margin:0; font-size:16px; line-height:1.35; color:#182c40; font-weight:700; }
+.booking-card-course { margin-top:8px; font-size:14px; line-height:1.4; color:#42586a; }
+.booking-card-course-label { display:block; margin-bottom:2px; font-size:12px; font-weight:600; color:#214f86; }
+.booking-cert { color:#214f86; font-size:13px; font-weight:700; }
+.booking-card-meta { background:#f5f8fa; padding:9px 12px; border-radius:8px; color:#42586a; margin-top:auto; }
+.booking-card-meta strong { display:block; color:#182c40; }
+.booking-page .btn-primary,#booking-modal .btn-primary { background:#214f86; border-color:#214f86; color:#fff; }
+.booking-page .btn-primary:hover,#booking-modal .btn-primary:not(:disabled):hover { background:#163962; }
+.booking-page .btn,.booking-page .form-control,#booking-modal .btn { border-radius:8px; }
+.booking-pages { display:flex; align-items:center; gap:12px; justify-content:center; }
+#booking-modal .modal-content { border-radius:16px; overflow:hidden; }
+#booking-modal .modal-header,#booking-modal .modal-body,#booking-modal .modal-footer { padding:18px 22px; }
+#booking-modal .modal-title { font-size:22px; color:#fff; font-weight:700; margin-top:4px; }
+#booking-modal .close { color:#fff; opacity:1; text-shadow:none; }
+#booking-summary { margin-bottom:16px; overflow-wrap:anywhere; }
+.booking-summary-course { display:block; font-size:17px; margin:3px 0; }
+.booking-summary-date { color:#42586a; }
+#booking-modal legend { font-size:14px; font-weight:700; border:0; margin-bottom:8px; }
+#booking-error:empty,#booking-loading:empty { display:none; }
+.booking-location-list { display:grid; gap:8px; }
+.booking-location-option { display:flex; align-items:center; gap:10px; border:1px solid #dce5eb; border-radius:10px; padding:12px; margin:0; cursor:pointer; }
+.booking-location-option:not(.is-full):hover,.booking-location-option:has(input:checked) { background:#eef4ff; border-color:#507bb7; }
+.booking-location-option input { flex:none; appearance:none; -webkit-appearance:none; width:19px; height:19px; border:2px solid #7792b5; border-radius:50%; margin:0; background:#fff; cursor:inherit; }
+.booking-location-option input:checked { border-color:#214f86; background:radial-gradient(circle,#214f86 0 4px,#fff 5px); }
+.booking-location-option input:focus-visible { outline:2px solid #214f86; outline-offset:3px; }
+.booking-location-option input:disabled { border-color:#aab4c1; background:#e9edf2; }
+.booking-location-option.is-full { background:#f5f5f5; color:#687280; cursor:not-allowed; }
+.booking-location-option .booking-location-info { flex:1; min-width:0; overflow-wrap:anywhere; }
+.booking-location-option small { display:block; font-weight:normal; }
+.booking-capacity { border-radius:20px; padding:4px 10px; font-size:12px; font-weight:700; border:1px solid #c8d9f4; background:#e8f0ff; color:#214f86; white-space:nowrap; }
+.booking-location-option.is-full .booking-capacity { background:#fce8eb; border-color:#f1b9c4; color:#a12138; }
+@@media(max-width:480px) {
+    .booking-filters { grid-template-columns:1fr; }
+    #booking-modal .modal-footer { display:flex; gap:8px; flex-wrap:wrap; }
+    #booking-modal .modal-footer .btn { flex:1 1 auto; margin:0; white-space:normal; }
+    .booking-pages { gap:6px; flex-wrap:wrap; }
+    .booking-location-option { flex-wrap:wrap; }
+}
+</style>
+}
+@section scripts {
+<script src="@Url.Content("~/Scripts/ExamScheduleBooking/index.js?v=8")"></script>
+}

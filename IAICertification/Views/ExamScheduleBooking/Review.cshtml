@@ -1,0 +1,107 @@
+@model IAICertification.ViewModels.ExamScheduleBooking.ReviewViewModel
+@{
+    ViewBag.Title = "Biaya dan Dokumen Ujian";
+    Layout = "~/Views/Shared/_FrontEndLayout.cshtml";
+}
+<div id="booking-review-page" class="br-page"
+     data-location="@Model.LocationId" data-membership="@Model.MembershipTypeId" data-certification="@Model.CertificationId"
+     data-validate-url="@Url.Action("CreateValidation", "ExamScheduleRegistration")"
+     data-documents-url="@Url.Action("GetNeededDocuments", "ExamScheduleRegistration")"
+     data-upload-url="@Url.Action("Upload", "Document")" data-eligible-url="@Url.Action("Eligible", "Document")"
+     data-submit-url="@Url.Action("Submit", "ExamScheduleBooking")">
+    @Html.AntiForgeryToken()
+    <a class="br-back" href="@Url.Action("Index", "ExamScheduleBooking")"><span aria-hidden="true">&larr;</span> Kembali ke jadwal</a>
+    <header class="br-header">
+        <div class="br-eyebrow">Pendaftaran ujian <span>Langkah 2 dari 2</span></div>
+        <h1>Biaya dan Dokumen Ujian</h1>
+        <p>Periksa detail ujian, lengkapi dokumen, lalu konfirmasi pendaftaran Anda.</p>
+    </header>
+    <div class="br-grid">
+            <section class="br-card br-summary">
+                <div class="br-section-heading"><span class="br-number">01</span><div><h2>Ringkasan jadwal</h2><p>Detail ujian yang Anda pilih.</p></div></div>
+                <dl class="br-details">
+                    <div><dt>Sertifikasi</dt><dd>@Model.Certification</dd></div>
+                    <div><dt>Subjek</dt><dd>@Model.Course</dd></div>
+                    <div><dt>Tanggal</dt><dd>@Model.ExamDate.ToString("dddd, dd MMMM yyyy", System.Globalization.CultureInfo.GetCultureInfo("id-ID"))</dd></div>
+                    <div><dt>Waktu</dt><dd>@Model.StartTime.ToString(@"hh\:mm") &ndash; @Model.EndTime.ToString(@"hh\:mm")</dd></div>
+                    <div><dt>Lokasi</dt><dd>@Model.Location</dd></div>
+                    <div><dt>Kepesertaan</dt><dd>@Model.MembershipType</dd></div>
+                </dl>
+            </section>
+        <aside class="br-card br-price-card" aria-label="Biaya ujian">
+            <div class="br-price-label">Biaya ujian</div>
+            <div id="review-price" class="br-price" aria-live="polite">Memuat biaya...</div>
+            <p class="br-price-note">Sesuai jadwal dan jenis kepesertaan yang dipilih.</p>
+        </aside>
+        <div class="br-main">
+            <section class="br-card">
+                <div class="br-section-heading"><span class="br-number">02</span><div><h2>Dokumen persyaratan</h2><p>Periksa status dan unggah dokumen yang diperlukan.</p></div></div>
+                <div id="review-documents" aria-live="polite">Memuat dokumen...</div>
+            </section>
+            <section class="br-card">
+                <div class="br-section-heading"><span class="br-number">03</span><div><h2>Surat pernyataan</h2><p>Baca pernyataan sebelum menyetujui.</p></div></div>
+                <div class="br-agreement-text">@Html.Raw(Model.Agreement)</div>
+                <label class="br-check"><input type="checkbox" id="review-agree" /> <span>Saya menyetujui surat pernyataan.</span></label>
+            </section>
+            <div class="br-actions">
+                <p id="review-error" class="br-error" role="alert"></p>
+                <button type="button" id="review-submit" class="br-submit" disabled>Daftar ujian <span aria-hidden="true">&rarr;</span></button>
+            </div>
+        </div>
+    </div>
+</div>
+@section styles {
+<style>
+    .br-page { --br-ink:#182c40; --br-muted:#52677a; --br-line:#dce5eb; --br-accent:#214f86; color:var(--br-ink); max-width:1120px; margin:0 auto; padding:22px 16px 42px; font-size:15px; line-height:1.55; }
+    .br-page * { box-sizing:border-box; }
+    .br-page .br-back { color:var(--br-accent); font-weight:600; display:inline-block; margin-bottom:20px; text-decoration:none; }
+    .br-page .br-back:hover { text-decoration:underline; }
+    .br-header { background:linear-gradient(115deg,#12344a,#204c80); border-radius:18px; border-left:4px solid #c12c45; padding:30px 32px; color:white; margin-bottom:24px; }
+    .br-eyebrow { display:flex; align-items:center; flex-wrap:wrap; gap:12px; font-size:12px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:#e2ecff; }
+    .br-eyebrow span { border:1px solid #a8bfdc; border-radius:20px; padding:3px 10px; letter-spacing:0; text-transform:none; font-weight:500; color:white; }
+    .br-header h1 { color:white; font-size:clamp(26px,4vw,38px); font-weight:700; line-height:1.2; margin:13px 0 8px; }
+    .br-header p { color:#e7effc; margin:0; }
+    .br-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(205px,28%); column-gap:20px; align-items:start; }
+    .br-main { min-width:0; }
+    .br-card { background:#fff; border:1px solid var(--br-line); border-radius:16px; padding:24px; margin-bottom:18px; box-shadow:0 3px 12px rgba(24,44,64,.04); }
+    .br-section-heading { display:flex; gap:13px; align-items:flex-start; margin-bottom:20px; }
+    .br-number { flex:0 0 36px; height:36px; display:grid; place-items:center; border-radius:11px; background:#e8f0ff; color:#214f86; font-size:13px; font-weight:700; }
+    .br-section-heading h2 { font-size:21px; font-weight:700; color:var(--br-ink); margin:0 0 3px; line-height:1.3; }
+    .br-section-heading p,.br-price-note,.br-action-note { color:var(--br-muted); margin:0; }
+    .br-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 22px; margin:0; }
+    .br-details div { border-top:1px solid var(--br-line); padding:12px 0; min-width:0; }
+    .br-details dt { font-size:12px; font-weight:600; color:var(--br-muted); margin-bottom:3px; }
+    .br-details dd { margin:0; font-weight:600; overflow-wrap:anywhere; }
+    .br-price-card { grid-column:2; grid-row:1 / span 2; background:#f2f6fc; border-color:#d7e1f1; border-top:3px solid var(--br-accent); }
+    .br-price-label { color:var(--br-muted); font-weight:600; }
+    .br-price { font-size:27px; font-weight:700; color:var(--br-accent); line-height:1.3; margin:6px 0; overflow-wrap:anywhere; }
+    .br-price-note,.br-action-note { font-size:13px; }
+    .br-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px; }
+    .br-submit { display:block; width:100%; background:var(--br-accent); color:white; border:0; border-radius:10px; padding:12px 16px; margin-top:15px; font-weight:700; font-size:15px; cursor:pointer; }
+    .br-submit span { float:right; }
+    .br-submit:disabled { opacity:.55; cursor:not-allowed; }
+    .br-error { color:#a12138; margin:10px 0 0; font-size:13px; overflow-wrap:anywhere; }
+    .br-error:empty { display:none; }
+    .br-agreement-text { background:#f5f8fa; border:1px solid var(--br-line); padding:16px; border-radius:10px; overflow-wrap:anywhere; }
+    .br-check { display:flex; gap:10px; align-items:flex-start; margin:16px 0 0; font-weight:600; cursor:pointer; }
+    .br-check input { margin:4px 0 0; accent-color:var(--br-accent); }
+    .br-page .booking-review-doc { border:1px solid var(--br-line); border-radius:11px; padding:14px; margin-top:10px; display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; }
+    .br-page .booking-review-doc strong { flex:1 1 100%; }
+    .br-page .br-doc-status { background:#e8f0ff; color:#214f86; border-radius:20px; padding:3px 10px; font-size:12px; }
+    .br-page .booking-review-doc input[type=file] { flex:1 1 180px; width:auto; min-width:0; height:auto; padding:7px; font-size:12px; border-radius:8px; }
+    .br-page .review-upload { border-radius:8px; color:var(--br-accent); border-color:#c8d9f4; font-weight:600; }
+    .br-upload-feedback { flex:1 1 100%; color:var(--br-muted); font-size:13px; }
+    .br-upload-feedback:has(p:empty) { display:none; }
+    .br-upload-feedback progress { width:100%; height:10px; accent-color:var(--br-accent); }
+    .br-upload-feedback p { margin:4px 0 0; }
+    .br-upload-feedback .is-success { color:#214f86; font-weight:600; }
+    .br-upload-feedback .is-error { color:#a12138; font-weight:600; }
+    .br-page a:focus-visible,.br-page button:focus-visible,.br-page input:focus-visible { outline:3px solid #507bb7; outline-offset:3px; }
+    @@media(min-width:901px) { .br-price-card { position:sticky; top:20px; } .br-submit { width:auto; min-width:180px; } }
+    @@media(max-width:900px) { .br-grid { grid-template-columns:minmax(0,1fr); gap:0; } .br-price-card { grid-column:auto; grid-row:auto; } }
+    @@media(max-width:520px) { .br-page { padding:12px 8px 24px; } .br-header,.br-card { padding:18px; border-radius:12px; } .br-details { grid-template-columns:1fr; } }
+</style>
+}
+@section scripts {
+<script src="@Url.Content("~/Scripts/ExamScheduleBooking/review.js?v=2")"></script>
+}

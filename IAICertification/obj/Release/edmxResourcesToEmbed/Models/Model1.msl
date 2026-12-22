@@ -385,6 +385,7 @@
           <ScalarProperty Name="StartTime" ColumnName="StartTime" />
           <ScalarProperty Name="EndTime" ColumnName="EndTime" />
           <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="IsBookingClosed" ColumnName="IsBookingClosed" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
@@ -458,6 +459,7 @@
           <ScalarProperty Name="Name" ColumnName="Name" />
           <ScalarProperty Name="Description" ColumnName="Description" />
           <ScalarProperty Name="IpAddress" ColumnName="IpAddress" />
+          <ScalarProperty Name="Quota" ColumnName="Quota" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>

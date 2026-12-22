@@ -34,7 +34,8 @@
                 </div>
             </div>
             <div class="col-lg-12 u-panel" name="member">
-                <table class="table group" data-id="@Model.ExamScheduleLocation.Id">
+                @Html.AntiForgeryToken()
+                <table id="attendance-table" class="table group" data-id="@Model.ExamScheduleLocation.Id">
                     <thead>
                         <tr>
                             @*<th>@Html.CheckBox("select-all")</th>*@
@@ -96,48 +97,42 @@
 @section scripts {
     <script src="~/Scripts/ExamSchedule/detail-location-script.js"></script>
     <script>
-        var tempDate1 = "@Model.ExamScheduleLocation.ExamSchedule.ExamDate.Date";
-        var tempDate2 = "@DateTime.Now.Date";
-        var needRefresh = tempDate1 == tempDate2;
+        var needRefresh = @((Model.ExamScheduleLocation.ExamSchedule.ExamDate.Date == DateTime.Today).ToString().ToLowerInvariant());
+        var attendanceTable = $('#attendance-table').DataTable({ stateSave: false, autoWidth: false });
+        var statusRequestPending = false;
 
         function getAbsentStatus() {
-            var formData = new FormData();
-            formData.set('locationId', $('table').attr('data-id'));
-
-            submit({}, {
-                url: '/ExamSchedule/GetAbsent',
-                data: formData,
-                type: 'post',
-                success: function (response) {
-                    var data = JSON.parse(response);
-
-                    $('table').DataTable().destroy();
-
-                    $.each(data, function (index, value) {
-                        $('td.absent-status[data-id="' + value.email + '"]').text(value.status);
-
-                        var color = "#e86666";
-                        if (value.status == "Sudah ujian") {
-                            color = "#4dd668";
-                        } else if (value.status == "Sudah siap ujian") {
-                            color = "#ead05b";
-                        } else if (value.status == "Sudah selesai ujian") {
-                            color = "#3468a8";
-                        }
-
-                        $('td.absent-status[data-id="' + value.email + '"]').css({
-                            'background-color': color,
-                            'color': 'white'
-                        });
-                    });
-
-                    $('table').DataTable({
-                        stateSave: false,
-                        autoWidth: false,
-                        destroy: true
-                    });
+            if (statusRequestPending) return;
+            statusRequestPending = true;
+            $.ajax({
+                url: '@Url.Action("GetAbsent", "ExamSchedule")',
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    locationId: $('#attendance-table').attr('data-id'),
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').first().val()
                 }
-            })
+            }).done(function (response) {
+                if (response.status !== 'select') return;
+                var statuses = JSON.parse(response.message);
+                var byEmail = Object.create(null);
+                $.each(statuses, function (_, item) { byEmail[item.email] = item.status; });
+                var changed = false;
+                attendanceTable.rows().every(function () {
+                    var cell = $(this.node()).find('td.absent-status');
+                    var status = byEmail[cell.attr('data-id')];
+                    if (!cell.length || status == null || cell.text() === status) return;
+                    var color = status === 'Sudah ujian' ? '#4dd668'
+                        : status === 'Sudah siap ujian' ? '#ead05b'
+                        : status === 'Sudah selesai ujian' ? '#3468a8' : '#e86666';
+                    cell.text(status).css({ 'background-color': color, color: 'white' });
+                    attendanceTable.cell(cell[0]).invalidate('dom');
+                    changed = true;
+                });
+                if (changed) attendanceTable.draw(false);
+            }).always(function () {
+                statusRequestPending = false;
+            });
         }
         getAbsentStatus();
 

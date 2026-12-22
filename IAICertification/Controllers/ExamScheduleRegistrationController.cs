@@ -179,7 +179,7 @@ namespace IAICertification.Controllers
 			return db.ExamScheduleLocations.Where(x => x.ExamSchedule.ExamDate > start
 				&& !x.ExamScheduleRegistrationDetails.Any(y => y.ExamScheduleRegistration.MemberId == memberId)
 				&& !registrations.Any(y => y.ExamScheduleLocation.ExamSchedule.CourseId == x.ExamSchedule.CourseId
-					&& y.ExamScheduleLocation.ExamSchedule.ExamDate >= DateTime.Now));
+					&& y.ExamScheduleLocation.ExamSchedule.ExamDate >= start));
 		}
 
 		[HttpPost]
@@ -204,7 +204,7 @@ namespace IAICertification.Controllers
 				query = query.Where(x => x.Location.ExamSchedule.Course.Certification.Name.Contains(search)
 					|| x.Location.ExamSchedule.Course.Name.Contains(search) || x.Membership.Name.Contains(search)
 					|| x.Location.Location.Name.Contains(search));
-			int recordsFiltered = query.Count();
+			int recordsFiltered = String.IsNullOrWhiteSpace(search) ? recordsTotal : query.Count();
 			bool descending = String.Equals(Request.Form["order[0][dir]"], "desc", StringComparison.OrdinalIgnoreCase);
 			switch (Request.Form["order[0][column]"])
 			{
@@ -237,12 +237,12 @@ namespace IAICertification.Controllers
 			CreateViewModel viewModel = new CreateViewModel { MemberEmailIAI = memberId };
 			Dictionary<int, string> statuses = viewModel.GetStatuses(page.Select(x => x.CourseId).Distinct().ToList(), memberId);
 
-			Dictionary<int, string> regionNames = base.Session["EXAM_SCHEDULE_REGISTRATION_REGIONS"] as Dictionary<int, string>;
+			Dictionary<int, string> regionNames = base.Session["EXAM_SCHEDULE_REGISTRATION_ALL_REGIONS"] as Dictionary<int, string>;
 			if (regionNames == null)
 			{
-				List<Location> pageLocations = page.Select(x => new Location { Id = x.LocationId, RegionId = x.RegionId }).ToList();
-				regionNames = (await regionRepository.GetByLocations(Request, pageLocations)).ToDictionary(x => x.Id, x => x.Name);
-				base.Session["EXAM_SCHEDULE_REGISTRATION_REGIONS"] = regionNames;
+				regionNames = (await RegionWebService.GetInstance().GetRegion(Request)).ToDictionary(x => x.Id, x => x.Name);
+				if (regionNames.Count > 0)
+					base.Session["EXAM_SCHEDULE_REGISTRATION_ALL_REGIONS"] = regionNames;
 			}
 			var rows = page.Select(x =>
 			{
@@ -268,18 +268,48 @@ namespace IAICertification.Controllers
 		[HttpPost]
 		[ValidateAntiForgeryToken]
 		[AuthorizeUser(Type = "Member")]
-		public ActionResult GetNeededDocuments(int Id)
+		public async Task<ActionResult> GetNeededDocuments(int Id)
 		{
-			Certification certification = certificationRepository.Find(Id);
 			string memberId = Member().Id;
-			var data = certification.DocumentTypes.Select((DocumentType x) => new
+			var db = DatabaseRepository.GetInstance();
+
+			var types = await db.Certifications.AsNoTracking()
+				.Where(x => x.Id == Id)
+				.SelectMany(x => x.DocumentTypes)
+				.Select(x => new { x.Id, x.Name })
+				.ToListAsync();
+
+			var documents = await db.Documents.AsNoTracking()
+				.Where(x => x.MemberId == memberId && x.CertificationId == Id)
+				.Select(x => new
+				{
+					x.Id,
+					x.DocumentTypeId,
+					x.Path,
+					x.UploadedDate,
+					Approved = x.DocumentVerifications.OrderByDescending(v => v.Date)
+						.ThenByDescending(v => v.Id).Select(v => (int?)v.Approved).FirstOrDefault()
+				})
+				.ToListAsync();
+
+			var latestDocuments = documents.GroupBy(x => x.DocumentTypeId)
+				.ToDictionary(x => x.Key, x => x.OrderByDescending(d => d.UploadedDate)
+					.ThenByDescending(d => d.Id).First());
+
+			var data = types.Select(x =>
 			{
-				Id = x.Id,
-				Name = x.Name,
-				Status = ((x.Documents.Where((Document y) => y.MemberId == memberId && y.CertificationId == Id).Count() <= 0) ? "" : ((x.Documents.Where((Document y) => y.MemberId == memberId && y.CertificationId == Id).LastOrDefault().DocumentVerifications.Count() < 1) ? "Belum Diverifikasi" : ((x.Documents.Where((Document y) => y.MemberId == memberId && y.CertificationId == Id).LastOrDefault().DocumentVerifications.OrderByDescending((DocumentVerification z) => z.Date).FirstOrDefault().Approved == -1) ? "Ditolak" : "Diterima"))),
-				Download = ((x.Documents.Where((Document y) => y.MemberId == memberId && y.CertificationId == Id).Count() <= 0) ? "" : ("/Files/" + x.Documents.Where((Document y) => y.MemberId == memberId && y.CertificationId == Id).LastOrDefault().Path)),
-				UploadDate = ((x.Documents.Where((Document y) => y.MemberId == memberId && y.CertificationId == Id).Count() <= 0) ? "" : x.Documents.Where((Document y) => y.MemberId == memberId && y.CertificationId == Id).LastOrDefault().UploadedDate.ToString("dd MMMM yyyy"))
-			});
+				latestDocuments.TryGetValue(x.Id, out var document);
+				return new
+				{
+					x.Id,
+					x.Name,
+					Status = document == null ? "" : !document.Approved.HasValue ? "Belum Diverifikasi"
+						: document.Approved.Value == -1 ? "Ditolak" : "Diterima",
+					Download = document == null ? "" : "/Files/" + document.Path,
+					UploadDate = document == null ? "" : document.UploadedDate.ToString("dd MMMM yyyy")
+				};
+			}).ToList();
+
 			return ResponseJson("success", JsonSerialize(data));
 		}
 
@@ -510,7 +540,49 @@ namespace IAICertification.Controllers
 			return ResponseJson("success", JsonSerialize(new { priceText }));
 		}
 
-		public async Task<int> CreateHandler(CreatePostViewModel data, Member member, int isPayment)
+		private int SaveWithLocationQuota(ExamScheduleRegistration registration)
+		{
+			var db = DatabaseRepository.GetInstance();
+			var requested = registration.ExamScheduleRegistrationDetails
+				.GroupBy(x => x.ExamScheduleLocationId).OrderBy(x => x.Key).ToList();
+
+			using (var transaction = db.Database.BeginTransaction(System.Data.IsolationLevel.Serializable))
+			{
+				foreach (var group in requested)
+				{
+					var closed = db.Database.SqlQuery<bool>(
+						"SELECT s.IsBookingClosed FROM dbo.ExamSchedule s WITH (UPDLOCK, HOLDLOCK) " +
+						"JOIN dbo.ExamScheduleLocation l ON l.ExamScheduleId = s.Id WHERE l.Id = @p0", group.Key).ToList();
+					if (closed.Count == 0 || closed[0])
+						return 8;
+
+					// Serialize bookings for this schedule and location until the insert commits.
+					var locked = db.Database.SqlQuery<int>(
+						"SELECT Id FROM dbo.ExamScheduleLocation WITH (UPDLOCK, HOLDLOCK) WHERE Id = @p0", group.Key).ToList();
+					if (locked.Count == 0)
+						return 7;
+
+					var quota = db.ExamScheduleLocations.Where(x => x.Id == group.Key)
+						.Select(x => x.Location.Quota).FirstOrDefault();
+					if (!quota.HasValue)
+						continue;
+
+					int taken = db.ExamScheduleRegistrationDetails.Count(x => x.ExamScheduleLocationId == group.Key
+						&& (!x.ExamScheduleVerifications.Any() || x.ExamScheduleVerifications
+							.OrderByDescending(v => v.Date).ThenByDescending(v => v.Id)
+							.Select(v => (int?)v.Approved).FirstOrDefault() != -1));
+					if (taken + group.Count() > quota.Value)
+						return 7;
+				}
+
+				db.ExamScheduleRegistrations.Add(registration);
+				db.SaveChanges();
+				transaction.Commit();
+				return 0;
+			}
+		}
+
+		public async Task<int> CreateHandler(CreatePostViewModel data, Member member, int isPayment, bool enforceLocationQuota = false)
 		{
 			if ((from x in data.Ids
 				 where x.Value
@@ -580,7 +652,16 @@ namespace IAICertification.Controllers
 				Agreed = (data.Agreement ? 1 : (-1)),
 				ExamScheduleRegistrationDetails = list
 			};
-			examScheduleRegistrationRepository.Add(examScheduleRegistration);
+			if (enforceLocationQuota)
+			{
+				int quotaResult = SaveWithLocationQuota(examScheduleRegistration);
+				if (quotaResult != 0)
+					return quotaResult;
+			}
+			else
+			{
+				examScheduleRegistrationRepository.Add(examScheduleRegistration);
+			}
 			decimal amount = default(decimal);
 			DetailViewModel temp = new DetailViewModel();
 			foreach (ExamScheduleRegistrationDetail examScheduleRegistrationDetail in examScheduleRegistration.ExamScheduleRegistrationDetails)
@@ -1743,35 +1824,40 @@ namespace IAICertification.Controllers
 		[AuthorizeUser(Type = "Admin")]
 		public ActionResult Cancel(int detailId)
 		{
-			ExamScheduleRegistrationDetail examScheduleRegistrationDetail = examScheduleRegistrationRepository.GetRegistrationDetails((ExamScheduleRegistrationDetail x) => x.Id == detailId).FirstOrDefault();
-			if (examScheduleRegistrationDetail != null)
+			var db = DatabaseRepository.GetInstance();
+			using (var transaction = db.Database.BeginTransaction(System.Data.IsolationLevel.Serializable))
 			{
-				if (examScheduleRegistrationDetail.ExamCorrectors.Count() > 0 || examScheduleRegistrationDetail.ExamResults.Count() > 0 || examScheduleRegistrationDetail.ExamResultVerificationDetails.Count() > 0 || examScheduleRegistrationDetail.Yudisiums.Count() > 0)
-				{
-					return ResponseJson("error", "Registrasi ujian tidak dapat dibatalkan karena nilai sudah diproses");
-				}
-				if (examScheduleRegistrationDetail.ExamLogs.Count() > 0)
-				{
-					return ResponseJson("error", "Registrasi ujian tidak dapat dibatalkan karena ujian sudah diproses");
-				}
-				int examScheduleId = examScheduleRegistrationDetail.ExamScheduleLocation.ExamScheduleId;
-				foreach (ExamCase item in examScheduleRegistrationDetail.ExamCases.ToList())
-				{
-					examCaseRepository.Delete(item);
-				}
-				foreach (ExamScheduleVerification item2 in examScheduleRegistrationDetail.ExamScheduleVerifications.ToList())
-				{
-					examScheduleRegistrationRepository.RemoveVerification(item2);
-				}
-				ExamScheduleRegistration examScheduleRegistration = examScheduleRegistrationDetail.ExamScheduleRegistration;
-				examScheduleRegistrationRepository.RemoveRegistrationDetail(examScheduleRegistrationDetail);
-				if (examScheduleRegistration.ExamScheduleRegistrationDetails.Count() <= 0)
-				{
-					examScheduleRegistrationRepository.Delete(examScheduleRegistration);
-				}
-				return ResponseJson("successAndRedirect", "Registrasi ujian sudah dibatalkan", base.Url.Action("Detail", "ExamSchedule") + "?id=" + examScheduleId);
+				var locked = db.Database.SqlQuery<int>(
+					"SELECT Id FROM dbo.ExamScheduleRegistrationDetail WITH (UPDLOCK, HOLDLOCK) WHERE Id = @p0",
+					detailId).ToList();
+				if (locked.Count == 0)
+					return ResponseJson("error", "Registrasi ujian tidak ditemukan");
+
+				var detail = db.ExamScheduleRegistrationDetails.Single(x => x.Id == detailId);
+				if (detail.ExamCorrectors.Any() || detail.ExamResults.Any()
+					|| detail.ExamResultVerificationDetails.Any() || detail.Yudisiums.Any()
+					|| detail.ExamLogs.Any() || detail.TimeExtensions.Any())
+					return ResponseJson("error", "Registrasi ujian tidak dapat dibatalkan karena ujian atau nilai sudah diproses");
+
+				int scheduleId = detail.ExamScheduleLocation.ExamScheduleId;
+				var registration = detail.ExamScheduleRegistration;
+				bool lastDetail = !db.ExamScheduleRegistrationDetails.Any(x =>
+					x.ExamScheduleRegistrationId == detail.ExamScheduleRegistrationId && x.Id != detailId);
+
+				// A verification can be shared by several registrations. Remove only this link.
+				foreach (var verification in detail.ExamScheduleVerifications.ToList())
+					detail.ExamScheduleVerifications.Remove(verification);
+
+				db.ExamCases.RemoveRange(detail.ExamCases.ToList());
+				db.ExamScheduleRegistrationDetails.Remove(detail);
+				if (lastDetail)
+					db.ExamScheduleRegistrations.Remove(registration);
+
+				db.SaveChanges();
+				transaction.Commit();
+				return ResponseJson("successAndRedirect", "Registrasi ujian sudah dibatalkan",
+					Url.Action("Detail", "ExamSchedule", new { id = scheduleId }));
 			}
-			return ResponseJson("error", "Registrasi ujian tidak ditemukan");
 		}
 	}
 }

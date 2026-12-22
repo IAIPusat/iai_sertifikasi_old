@@ -290,6 +290,7 @@
     <Compile Include="Controllers\ExamReportController.cs" />
     <Compile Include="Controllers\ExamResultController.cs" />
     <Compile Include="Controllers\ExamScheduleController.cs" />
+    <Compile Include="Controllers\ExamScheduleBookingController.cs" />
     <Compile Include="Controllers\ExamScheduleRegistrationController.cs" />
     <Compile Include="Controllers\ExamScoreController.cs" />
     <Compile Include="Controllers\ExerciseController.cs" />
@@ -579,6 +580,7 @@
     <Compile Include="Repositories\ExamScoreRepository.cs" />
     <Compile Include="Repositories\LoginExamRepository.cs" />
     <Compile Include="Repositories\DeviceTransferHistoryRepository.cs" />
+    <Compile Include="Repositories\MembershipDirectoryRepository.cs" />
     <Compile Include="Repositories\MembershipStatusRepository.cs" />
     <Compile Include="Repositories\MembershipTypeRepository.cs" />
     <Compile Include="Repositories\NotificationRepository.cs" />
@@ -633,6 +635,7 @@
     <Compile Include="ViewModels\ExamReport\TrackingViewModel.cs" />
     <Compile Include="ViewModels\ExamResult\IndexPostViewModel.cs" />
     <Compile Include="ViewModels\ExamResult\IndexViewModel.cs" />
+    <Compile Include="ViewModels\ExamScheduleBooking\ReviewViewModel.cs" />
     <Compile Include="ViewModels\ExamScheduleRegistration\CreatePostViewModel.cs" />
     <Compile Include="ViewModels\ExamScheduleRegistration\CreateViewModel.cs" />
     <Compile Include="ViewModels\ExamScheduleRegistration\DetailViewModel.cs" />
@@ -1518,6 +1521,8 @@
     <Content Include="Scripts\ExamScore\approval-script.js" />
     <Content Include="Scripts\Marking\tracking-detail-script.js" />
     <Content Include="Scripts\ExamScore\yudisium-script.js" />
+    <Content Include="Scripts\ExamScheduleBooking\review.js" />
+    <Content Include="Scripts\ExamScheduleBooking\index.js" />
     <Content Include="Scripts\ExamScheduleRegistration\create-script.js" />
     <Content Include="Scripts\ExamScheduleRegistration\index-script.js" />
     <Content Include="Scripts\ExamScheduleRegistration\previewed-script.js" />
@@ -1530,6 +1535,7 @@
     <Content Include="Scripts\Exam\exam-script.js" />
     <Content Include="Scripts\Exam\exam-timer.js" />
     <Content Include="Scripts\Exam\double-login-warning.js" />
+    <Content Include="Database\AddExamScheduleBookingStatus.sql" />
     <Content Include="Database\CreateDeviceTransferHistory.sql" />
     <Content Include="Scripts\Exam\intro-script.js" />
     <Content Include="Scripts\ExamReport\create-script.js" />
@@ -1671,6 +1677,8 @@
     <Content Include="Views\CaseMaking\ReviewTracking.cshtml" />
     <Content Include="Views\Email\Edit.cshtml" />
     <Content Include="Views\Email\Index.cshtml" />
+    <Content Include="Views\ExamScheduleBooking\Review.cshtml" />
+    <Content Include="Views\ExamScheduleBooking\Index.cshtml" />
     <Content Include="Views\ExamScheduleRegistration\Create.cshtml" />
     <Content Include="Views\ExamScheduleRegistration\Detail.cshtml" />
     <Content Include="Views\ExamScheduleRegistration\Index.cshtml" />

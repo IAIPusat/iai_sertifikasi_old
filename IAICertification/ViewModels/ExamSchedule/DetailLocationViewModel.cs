@@ -1,18 +1,15 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
+using System;
 using System.Web;
 using IAICertification.Models;
 using IAICertification.Repositories;
-using IAICertification.WebServices;
 
 namespace IAICertification.ViewModels.ExamSchedule
 {
 
 	public class DetailLocationViewModel
 	{
-		private MemberWebService memberWebService;
-
 		private CertificationRepository certificationRepository;
 
 		private MembershipStatusRepository membershipStatusRepository;
@@ -25,7 +22,6 @@ namespace IAICertification.ViewModels.ExamSchedule
 
 		public DetailLocationViewModel()
 		{
-			memberWebService = MemberWebService.GetInstance();
 			certificationRepository = CertificationRepository.GetInstance();
 			membershipStatusRepository = MembershipStatusRepository.GetInstance();
 		}
@@ -44,12 +40,7 @@ namespace IAICertification.ViewModels.ExamSchedule
 
 		public IAICertification.Models.Member GetMember(string email)
 		{
-			return Members.Where((IAICertification.Models.Member x) => x.EmailIAI == email).FirstOrDefault();
-		}
-
-		public async Task<IAICertification.Models.Member> GetMemberIn(string email)
-		{
-			return await memberWebService.GetMember(Request, email);
+			return Members.FirstOrDefault(x => String.Equals(x.EmailIAI, email, StringComparison.OrdinalIgnoreCase));
 		}
 	}
 }

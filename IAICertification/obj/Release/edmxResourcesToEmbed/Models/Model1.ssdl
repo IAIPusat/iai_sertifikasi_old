@@ -372,6 +372,7 @@
     <Property Name="StartTime" Type="time" Precision="7" Nullable="false" />
     <Property Name="EndTime" Type="time" Precision="7" Nullable="false" />
     <Property Name="Date" Type="datetime" Nullable="false" />
+    <Property Name="IsBookingClosed" Type="bit" Nullable="false" />
   </EntityType>
   <EntityType Name="ExamScheduleCorrector">
     <Key>
@@ -457,6 +458,7 @@
     <Property Name="Name" Type="varchar(max)" />
     <Property Name="Description" Type="varchar(max)" />
     <Property Name="IpAddress" Type="varchar(max)" />
+    <Property Name="Quota" Type="int" />
   </EntityType>
   <EntityType Name="LoginExam">
     <Key>

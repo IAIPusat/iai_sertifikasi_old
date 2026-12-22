@@ -453,6 +453,7 @@
     <Property Name="StartTime" Type="Time" Nullable="false" Precision="7" />
     <Property Name="EndTime" Type="Time" Nullable="false" Precision="7" />
     <Property Name="Date" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="IsBookingClosed" Type="Boolean" Nullable="false" />
     <NavigationProperty Name="Course" Relationship="Self.FK_ExamSchedule_Course" FromRole="ExamSchedule" ToRole="Course" />
     <NavigationProperty Name="Period" Relationship="Self.FK_ExamSchedule_Period" FromRole="ExamSchedule" ToRole="Period" />
     <NavigationProperty Name="User" Relationship="Self.FK_ExamSchedule_User" FromRole="ExamSchedule" ToRole="User" />
@@ -550,6 +551,7 @@
     <Property Name="Name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
     <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
     <Property Name="IpAddress" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="Quota" Type="Int32" />
     <NavigationProperty Name="ExamScheduleLocations" Relationship="Self.FK_ExamScheduleLocation_Location" FromRole="Location" ToRole="ExamScheduleLocation" />
     <NavigationProperty Name="Region" Relationship="Self.FK_Location_Region" FromRole="Location" ToRole="Region" />
   </EntityType>
